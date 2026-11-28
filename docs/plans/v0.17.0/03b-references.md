@@ -17,9 +17,9 @@ The second pillar. Etymology, synonyms, antonyms and German inflection are writt
 
 | Facet | German selection | Foreign selection | How it is read |
 | --- | --- | --- | --- |
-| Etymology | de.wiktionary: Herkunft | en.wiktionary: Etymology, in the selection's language section | live, MediaWiki API |
-| Synonyms | OpenThesaurus, plus de.wiktionary's Synonyme | en.wiktionary: Synonyms | OpenThesaurus from a local copy; Wiktionary live |
-| Antonyms | de.wiktionary: Gegenwörter first, then OpenThesaurus's antonyms to fill gaps | en.wiktionary: Antonyms | as above |
+| Etymology | de.wiktionary: Herkunft | de.wiktionary or en.wiktionary, in the selection's language section: which comes first is decided by the coverage run | live, MediaWiki API |
+| Synonyms | OpenThesaurus, plus de.wiktionary's Synonyme | de.wiktionary's Synonyme or en.wiktionary's Synonyms, as for etymology | OpenThesaurus from a local copy; Wiktionary live |
+| Antonyms | de.wiktionary: Gegenwörter first, then OpenThesaurus's antonyms to fill gaps | de.wiktionary's Gegenwörter or en.wiktionary's Antonyms, as for etymology | as above |
 | Article, declension, conjugation, comparison | de.wiktionary: the Übersicht templates and the Flexion page | none (D374) | live, templates expanded by Wiktionary |
 
 Case (which case a preposition takes) is small and rarely wrong, so it stays unassisted.
@@ -52,7 +52,7 @@ One module per source under `src/server/references/`, each taking the selection 
 
 - **One request to each host per card,** in parallel: de.wiktionary for the selection's page, and its `Flexion:` page when the German entry is a verb or an adjective (`action=query` with several titles), and en.wiktionary for the selection's page. A third request expands the inflection templates (`action=expandtemplates`), as `golden-draft.mjs` does. So a card makes three or four requests, well under the 200 a minute.
 - **Every entry on the page, with its heading.** A page can hold several words: der Kiefer and die Kiefer, Bank as a seat and as a bank, a German and an English *Bank*. Each entry carries its language, part of speech and gender, and its sections: etymology, synonyms, antonyms and inflection. Wiktionary's sense numbers ("[1]", "[2]") are kept, so the model can match a synonym to a sense.
-- **On en.wiktionary, every language section except German,** up to 6 sections and 1,500 characters of etymology each. The selection's language is known only once the core is written, so the request carries the candidates and the model uses the one for the language it names. Generation then drops an etymology whose entry's language is not the core's `language`.
+- **For a foreign selection, both Wiktionaries** (owner, 2026-11-28). The German Wiktionary also has entries for foreign words, with their Herkunft already in German, so the model doesn't translate; the English one covers more words. Both pages are fetched anyway. Which one comes first, with the other as the fallback, is decided by the prototype's coverage run (part 1). From each, every language section except German, up to 6 sections and 1,500 characters of etymology each. The selection's language is known only once the core is written, so the request carries the candidates and the model uses the one for the language it names. Generation then drops an etymology whose entry's language is not the core's `language`.
 - **Time limit:** 2 seconds per request by default (`VOCABULARIUM_REFERENCE_TIMEOUT_MS`). A timeout is `failed`.
 
 **OpenThesaurus** (`openthesaurus.mjs`):
@@ -80,7 +80,7 @@ One module per source under `src/server/references/`, each taking the selection 
 
 Before any lookup is built into generation, the prototype shows whether references help enough. It runs as a script (`scripts/references-prototype.mjs`). It composes the German module's request for a key as generation does, adds the references block and the facet instructions above, and sends it to Haiku 5.5 through Go, one sample per key. The prompt wording lives in the script until step 7 moves it into the catalog, so no shipped prompt changes. It uses the golden set's dev split (132 items) and the calibration set's dev cards. The golden test split and the calibration held-out part are kept for step 4.
 
-1. **Coverage and speed.** For every golden and calibration key, each source's `found`, `none` or `failed`, per facet, with the time each request took (median and 95th percentile) and the requests per card. This gives the share of words with no entry, which sets how much the "without reference" case matters.
+1. **Coverage and speed.** For every golden and calibration key, each source's `found`, `none` or `failed`, per facet, with the time each request took (median and 95th percentile) and the requests per card. This gives the share of words with no entry, which sets how much the "without reference" case matters. Every foreign key is looked up in both de.wiktionary and en.wiktionary, recording for each whether it has an etymology, synonyms and antonyms. If de.wiktionary covers foreign words about as well (within 10 points on etymology), it comes first and en.wiktionary is the fallback; otherwise en.wiktionary comes first.
 2. **Inflection.** Every dev item with a German noun, verb or adjective, both ways ((a) and (b)), scored against the golden references by the step 1 scorer. Because those references came from Wiktionary, every mismatch is listed with its cause: the parser, a dispute the code didn't decide as the golden set did, or a page changed since the draft.
 3. **Etymology.** Every dev key, German and foreign. The judge, given the entries, rates whether each etymology agrees with its entry and adds nothing. The owner reads 20 of them, chosen at random and including at least 5 foreign ones, and marks each as agreeing or not.
 4. **Synonyms and antonyms.** A script checks that every listed word is in the entries' lists. The judge checks that each fits the card's meaning. The calibration dev cards whose synonyms or antonyms are labelled fail are rerun (6 and 5 in step 3's dev report, before D374 changed some foreign cards' labels), and so are as many that passed.
@@ -125,10 +125,9 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 ## Defaults taken
 
 - **The OpenThesaurus copy lives in PostgreSQL,** loaded by a script from the pinned dump, and is not committed to git. The server already runs PostgreSQL, so no second database engine is added, and the 22 MB of data stays out of the repository. A read-only SQLite file through `node:sqlite` would also work.
-- **A foreign selection's etymology, synonyms and antonyms come from en.wiktionary,** as the [selection facets plan](../selection-facets.md) says, not from that language's own Wiktionary. One source, one parser, and the widest coverage.
 - **Both sources' lists are given** for German synonyms and antonyms when both have one.
 - **Wiktionary facets link to their page** as their credit.
-- **2 seconds per request,** up to 6 language sections and 1,500 characters each from en.wiktionary, and 8 words for a copied run.
+- **2 seconds per request,** up to 6 language sections and 1,500 characters each from a Wiktionary page, and 8 words for a copied run.
 - **One sample per key** in the prototype. Step 4 measures the spread.
 - **The owner reads 20 etymologies and 10 cards.**
 
@@ -136,4 +135,4 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 
 - 2026-11-26: references are looked up live; with no entry, there is no etymology.
 - 2026-11-27: facets describe the selection (D374); etymology is checked against its entry, not for truth.
-- 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API. A card on a foreign selection hides the headings of the facets it leaves out; step 7 does it in the same `screens-changed` PR as the credit links.
+- 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API. For a foreign selection, both Wiktionaries are measured and the coverage run decides which comes first. A card on a foreign selection hides the headings of the facets it leaves out; step 7 does it in the same `screens-changed` PR as the credit links.
