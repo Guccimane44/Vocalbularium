@@ -2,8 +2,16 @@
 // no test reaches the network.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import pg from 'pg';
+import databaseTest, { createTestDatabase } from './helpers/database.mjs';
 import { USER_AGENT, lookUp, plain } from '../src/server/references/wiktionary.mjs';
+import { bare, lookUpOpenThesaurus } from '../src/server/references/openthesaurus.mjs';
+import { load, row, trim } from '../scripts/references-openthesaurus.mjs';
 
 const RECORDED = 'tests/fixtures/references/wiktionary';
 const offline = { cache: RECORDED, offline: true };
@@ -88,4 +96,57 @@ test('a lookup sends only the selection and the User-Agent naming the repository
 test('expanded wiki markup becomes plain text', () => {
   assert.equal(plain('From <span class="etyl">[[w:Old English|Old English]][[Category:English terms derived from Old English|BANK]]</span> <i>[[:banc#Old&#95;English|banc]]</i> &#42;bankô.'), 'From Old English banc *bankô.');
   assert.equal(plain('<div class="interproject-box"><div>[[File:Wikipedia-logo-v2.svg|x40px]]Wikipedia has an article on:</div></div>Various origins.'), 'Various origins.');
+});
+
+test('a dump row reads strings with escapes, NULL and bits', () => {
+  assert.deepEqual(row(String.raw`(23,0,2,NULL,NULL,NULL,4,NULL,'it\'s ''quoted''',0x01),`), [23, 0, 2, null, null, null, 4, null, "it's 'quoted'", 1]);
+  assert.equal(row('/*!40000 ALTER TABLE x */;'), null);
+  assert.deepEqual(['nah (räumlich)', 'sich freuen', '(die) See'].map(bare), ['nah', 'freuen', 'See']);
+});
+
+test('the trimmed copy keeps visible senses and German terms, with levels, categories and broader senses', () => {
+  const copy = trim(readFileSync('tests/fixtures/references/openthesaurus-mini.sql', 'utf8'));
+  // Sense 3 is hidden and term 17 is English.
+  assert.deepEqual(copy.senses.map(sense => sense.id), [1, 2, 4, 5]);
+  assert.ok(!copy.terms.some(term => term.id === 15 || term.id === 17));
+  assert.equal(copy.terms.find(term => term.id === 14)?.level, 'umgangssprachlich');
+  assert.equal(copy.terms.find(term => term.id === 23)?.word, "it's 'quoted'");
+  assert.deepEqual(copy.senses.find(sense => sense.id === 2)?.categories, ['Ökonomie']);
+  assert.deepEqual(copy.senses.find(sense => sense.id === 1)?.broader, ['Sitzmöbel']);
+  assert.deepEqual(copy.antonyms, [{ term: 22, antonym: 20 }]);
+});
+
+databaseTest('the local copy gives every sense of a word, and its antonyms read both ways', async t => {
+  const database = await createTestDatabase(t);
+  const client = new pg.Client({ connectionString: database.databaseUrl });
+  await client.connect();
+  database.resources.push({ close: () => client.end() });
+  assert.equal((await lookUpOpenThesaurus('Bank', client)).status, 'none', 'nothing is found before the copy is loaded');
+  const copy = () => trim(readFileSync('tests/fixtures/references/openthesaurus-mini.sql', 'utf8'));
+  await load(client, copy(), { exported: '2026-11-27T23:15:02Z', sha256: 'test' });
+  const bank = await lookUpOpenThesaurus('Bank', client);
+  assert.equal(bank.status, 'found');
+  assert.equal(bank.source.exported, '2026-11-27T23:15:02Z');
+  assert.deepEqual(bank.senses.map(sense => sense.words.map(term => term.word)), [['Sitzbank'], ['Geldhaus', 'Moneten-Laden']]);
+  assert.deepEqual(bank.senses[1].words[1], { word: 'Moneten-Laden', level: 'umgangssprachlich' });
+  assert.deepEqual(bank.senses[0].broader, ['Sitzmöbel']);
+  // "nah (räumlich)" is found as nah, and the link stored from "weit weg" to it counts for it too.
+  const nah = await lookUpOpenThesaurus('nah', client);
+  assert.deepEqual(nah.senses[0].antonyms, ['weit weg']);
+  assert.equal((await lookUpOpenThesaurus('Quatschwort', client)).status, 'none');
+  // Loading again replaces the copy rather than adding to it.
+  await load(client, copy(), { exported: '2026-11-27T23:15:02Z', sha256: 'test' });
+  assert.equal((await lookUpOpenThesaurus('Bank', client)).senses.length, 2);
+});
+
+test('a lookup on a database that cannot answer is "failed"', async () => {
+  const broken = { query: async () => { throw new Error('connection refused'); } };
+  assert.deepEqual(await lookUpOpenThesaurus('Bank', broken), { status: 'failed', senses: [], source: { url: 'https://www.openthesaurus.de', exported: null }, reason: 'connection refused' });
+});
+
+test('the import refuses a dump whose SHA-256 is not the pinned one', async () => {
+  const file = join(tmpdir(), `openthesaurus-${process.pid}.tar.bz2`);
+  writeFileSync(file, 'not the dump');
+  const run = promisify(execFile)('node', ['scripts/references-openthesaurus.mjs', '--file', file], { env: { ...process.env, MIGRATION_DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/none' } });
+  await assert.rejects(run, /SHA-256 is .*, not the pinned 02e58962/);
 });
