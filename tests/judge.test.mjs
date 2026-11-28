@@ -265,26 +265,20 @@ test('the report matches a card to its own module\'s results, since card IDs rep
 });
 
 test('a card judged with a reference gets the reference and a note on it; one without gets neither', async () => {
-  const { etymologyWord } = await import('../scripts/judge.mjs');
-  // The selection itself (2026-11-27); a foreign selection waits for its own language's Wiktionary (step 3b).
-  assert.equal(etymologyWord({ key: 'Ufer', card: { core: { kind: 'word', language: 'Deutsch' } } }), 'Ufer');
-  assert.equal(etymologyWord({ key: 'sich freuen', card: { core: { kind: 'word', language: 'Deutsch' } } }), 'freuen');
-  assert.equal(etymologyWord({ key: 'bank', card: { core: { kind: 'word', language: 'Englisch', contextual: 'das Ufer eines Flusses', meanings: ['Geldinstitut'] } } }), null);
-  assert.equal(etymologyWord({ key: 'Wir saßen.', card: { core: { kind: 'sentence', language: 'Deutsch', meanings: ['…'] } } }), null);
+  const { referenceWord } = await import('../scripts/judge.mjs');
+  // The selection itself (D374), without a German article or "sich".
+  assert.equal(referenceWord({ key: 'Ufer', card: { core: { kind: 'word', language: 'Deutsch' } } }), 'Ufer');
+  assert.equal(referenceWord({ key: 'sich freuen', card: { core: { kind: 'word', language: 'Deutsch' } } }), 'freuen');
+  // A foreign selection is looked up as it is, in its own language's entries.
+  assert.equal(referenceWord({ key: 'bank', card: { core: { kind: 'word', language: 'Englisch' } } }), 'bank');
+  assert.equal(referenceWord({ key: 'Wir saßen.', card: { core: { kind: 'sentence', language: 'Deutsch', meanings: ['…'] } } }), null);
   const criteria = await rubricOf('german');
   const seen = [];
   const provider = { complete: async request => { seen.push(request); return Object.fromEntries(criteria.map(criterion => [criterion.id, { verdict: 'pass', reason: 'fine' }])); } };
   const card = { core: { kind: 'word', language: 'Deutsch', key: 'Ufer', meanings: ['Rand'] } };
   await judgeCard(provider, 'german', criteria, { selection: 'Ufer', language: 'en', card });
-  await judgeCard(provider, 'german', criteria, { selection: 'Ufer', language: 'en', card, reference: { word: 'Ufer', etymology: 'mhd. uover', source: 'de.wiktionary.org' } });
+  await judgeCard(provider, 'german', criteria, { selection: 'Ufer', language: 'en', card, reference: { word: 'Ufer', wiktionary: { de: [{ language: 'Deutsch', etymology: 'mhd. uover' }], en: [] }, openthesaurus: [] } });
   assert.doesNotMatch(seen[0].instructions, /"reference"/);
-  assert.match(seen[1].instructions, /"reference" is a dictionary's etymology/);
-  assert.equal(seen[1].input.reference.etymology, 'mhd. uover');
-});
-
-test('Wiktionary\'s Herkunft is read from the German entries only, as plain text', async () => {
-  const { herkunft } = await import('../scripts/wiktionary.mjs');
-  const page = `== Haus ({{Sprache|Deutsch}}) ==\n{{Herkunft}}\n:althochdeutsche Form ''{{Ü|goh|hūs}}''<ref name="Kluge"/>, [[Erbwort|ein Erbwort]]<ref>{{Lit-Kluge}}</ref>.\n\n{{Synonyme}}\n:[1] [[Gebäude]]\n== house ({{Sprache|Englisch}}) ==\n{{Herkunft}}\n:Old English hūs\n`;
-  assert.equal(herkunft(page), 'althochdeutsche Form hūs, ein Erbwort.');
-  assert.equal(herkunft('== wegen ({{Sprache|Deutsch}}) ==\n{{Bedeutungen}}\n:[1] x'), null);
+  assert.match(seen[1].instructions, /"reference" holds the dictionary entries/);
+  assert.equal(seen[1].input.reference.wiktionary.de[0].etymology, 'mhd. uover');
 });
