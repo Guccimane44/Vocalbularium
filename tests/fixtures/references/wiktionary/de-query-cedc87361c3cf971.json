@@ -1,0 +1,1 @@
+{"host":"de","params":{"action":"query","prop":"revisions","rvprop":"ids|content","rvslots":"main","redirects":"1","titles":"经济"},"fetched":"2026-11-28T15:28:18.191Z","response":{"batchcomplete":true,"query":{"pages":[{"ns":0,"title":"经济","missing":true}]}}}
