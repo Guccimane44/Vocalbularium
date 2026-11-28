@@ -19,7 +19,7 @@ The second pillar. Etymology, synonyms, antonyms and German inflection are writt
 | --- | --- | --- | --- |
 | Etymology | de.wiktionary: Herkunft | en.wiktionary: Etymology, in the selection's language section | live, MediaWiki API |
 | Synonyms | OpenThesaurus, plus de.wiktionary's Synonyme | en.wiktionary: Synonyms | OpenThesaurus from a local copy; Wiktionary live |
-| Antonyms | de.wiktionary: Gegenwörter, plus OpenThesaurus's antonyms | en.wiktionary: Antonyms | as above |
+| Antonyms | de.wiktionary: Gegenwörter first, then OpenThesaurus's antonyms to fill gaps | en.wiktionary: Antonyms | as above |
 | Article, declension, conjugation, comparison | de.wiktionary: the Übersicht templates and the Flexion page | none (D374) | live, templates expanded by Wiktionary |
 
 Case (which case a preposition takes) is small and rarely wrong, so it stays unassisted.
@@ -61,6 +61,7 @@ One module per source under `src/server/references/`, each taking the selection 
 - **Stored in PostgreSQL,** in tables a migration creates: senses, terms with their register level, antonym links, and the copy's date and hash. `npm run references:openthesaurus` downloads the pinned dump, checks its hash, trims it to those tables (about 50,000 senses and 204,000 terms) and loads them. If the tables are empty, the lookup returns `none` and the server says so once at start.
 - **Matching:** the selection, then the selection with a parenthetical or "sich" removed ("nah (räumlich)", "(die) See"). Hidden senses are left out, and register levels (ugs., derb, vulgär) are kept as labels. Antonym links are read in both directions. Every sense comes back with its synonyms and any broader term or category, since there is no gloss and the order is not by frequency. The model picks the sense from the Context.
 - **Updating the copy** is a deliberate change: a PR that changes the pinned date and hash, with the coverage numbers rerun.
+- **Not a cache of generated content.** The code standards say no generated content is cached. The copy is source data, not generated, and so is the test-run cache below. Task 4 adds that note to the standard's row, so a reviewer doesn't flag either.
 
 **The cache for test runs** (owner, 2026-11-28). Scripts that run many cards (the gate, the judge, the bench and the prototype) set `VOCABULARIUM_REFERENCE_CACHE` to a folder under `.data/references/`. Each response is then kept there under its host and title with the date it was fetched, so a rerun asks Wikimedia again only for what it lacks. The server never sets it: a user's card always looks up live. Unit tests use recorded pages under `tests/fixtures/references/` (a few, among them Bank, Kiefer, gehen, gut, *fridge* and 经济), with a credit file, and never reach the network.
 
@@ -99,7 +100,7 @@ A bar that is missed is reported with its numbers. The owner then decides whethe
 1. **Stop the DWDS fetch.** `golden:draft --check` stops reading dwds.de. It prints the cells to compare by hand, with each word's DWDS link. The quality-gate page and the step 1 plan say so.
 2. **The Wiktionary lookup**, `src/server/references/wiktionary.mjs`, with the parsing from `scripts/wiktionary.mjs` and `golden-draft.mjs`, the User-Agent, the time limit, the test-run cache and recorded fixtures. The two scripts then import it.
 3. **The OpenThesaurus copy:** the migration, `npm run references:openthesaurus`, the pinned date and hash, the licence and credit file, and `openthesaurus.mjs`, with a small fixture for tests.
-4. **The privacy row** in the code standards, and its test: a lookup's requests carry only the selection and the User-Agent.
+4. **The code standards:** the privacy row and its test (a lookup's requests carry only the selection and the User-Agent), and a note on the "no generated content is cached" row that reference data and the test-run cache are not generated content.
 5. **The judge's references:** `--reference all` gives the judge every source's entries for the selection, in place of step 3's German-only etymology.
 6. **The prototype script,** then the runs above, the report, and the owner's 20 etymologies and 10 cards.
 7. **Results** written into this plan, and the master plan updated with what step 4 runs.
@@ -130,6 +131,10 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 - **2 seconds per request,** up to 6 language sections and 1,500 characters each from en.wiktionary, and 8 words for a copied run.
 - **One sample per key** in the prototype. Step 4 measures the spread.
 - **The owner reads 20 etymologies and 10 cards.**
+
+## Open questions for the owner
+
+1. **Empty headings on foreign cards.** A card on a foreign selection shows headings for the facets it leaves out (seen in PR 375's screens). Should they be hidden? It touches the card screen that step 7 changes for the credit links, so one PR with the `screens-changed` label could cover both.
 
 ## Owner answers
 
