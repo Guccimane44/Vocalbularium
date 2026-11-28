@@ -150,3 +150,13 @@ test('the import refuses a dump whose SHA-256 is not the pinned one', async () =
   const run = promisify(execFile)('node', ['scripts/references-openthesaurus.mjs', '--file', file], { env: { ...process.env, MIGRATION_DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/none' } });
   await assert.rejects(run, /SHA-256 is .*, not the pinned 02e58962/);
 });
+
+test('an inflected form is looked up by the lemma its page points to', async () => {
+  const begann = await lookUp('begann', offline);
+  assert.equal(begann.de.lemma, 'beginnen');
+  assert.match(begann.de.entries[0].etymology ?? '', /mittelhochdeutsch beginnen/);
+  assert.equal(begann.de.sources[0].url, 'https://de.wiktionary.org/wiki/beginnen');
+  const writings = await lookUp('writings', offline);
+  assert.equal(writings.en.lemma, 'writing');
+  assert.match(writings.en.entries[0].etymology ?? '', /^From Middle English writing, .*equivalent to write \+ -ing\.$/);
+});

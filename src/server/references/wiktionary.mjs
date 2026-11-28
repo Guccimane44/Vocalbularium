@@ -27,7 +27,7 @@ const EN_PARTS = ['Noun', 'Proper noun', 'Verb', 'Adjective', 'Adverb', 'Preposi
  *   inflection?: Record<string, unknown>, decisions?: string[]
  * }} Entry
  */
-/** @typedef {{ status: 'found' | 'none' | 'failed', entries: Entry[], sources: { url: string, revision: number }[], reason?: string }} Result */
+/** @typedef {{ status: 'found' | 'none' | 'failed', entries: Entry[], sources: { url: string, revision: number }[], lemma?: string, reason?: string }} Result */
 /** @typedef {{ fetch?: typeof fetch, timeoutMs?: number, cache?: string, offline?: boolean }} Options */
 
 /**
@@ -92,12 +92,30 @@ async function lookUpOn(host, selection, options) {
     const see = page && host === 'en' && /\{\{zh-see\|([^|}]+)/.exec(page.text)?.[1];
     if (page && see) page = await client.page(see) ?? page;
     if (!page) return { status: 'none', entries: [], sources: [] };
-    const entries = host === 'de' ? await germanWiktionary(page, client) : await englishWiktionary(page, client);
+    const read = /** @param {{ title: string, revision: number, text: string }} each */ each => host === 'de' ? germanWiktionary(each, client) : englishWiktionary(each, client);
+    let entries = await read(page);
+    /** @type {string | undefined} */
+    let lemma;
+    // An inflected form's page ("begann", "writings") only points to its lemma: follow it once.
+    const pointer = entries.length ? undefined : lemmaOf(page.text, host);
+    const lemmaPage = pointer && pointer !== page.title ? await client.page(pointer) : null;
+    if (lemmaPage) { page = lemmaPage; lemma = lemmaPage.title; entries = await read(lemmaPage); }
     const sources = [{ url: client.url(page.title), revision: page.revision }];
-    return entries.length ? { status: 'found', entries, sources } : { status: 'none', entries: [], sources };
+    return entries.length ? { status: 'found', entries, sources, ...(lemma ? { lemma } : {}) } : { status: 'none', entries: [], sources };
   } catch (error) {
     return { status: 'failed', entries: [], sources: [], reason: error instanceof Error ? error.message : String(error) };
   }
+}
+
+/**
+ * The lemma an inflected form's page points to: the German Wiktionary's
+ * {{Grundformverweis …|beginnen}}, the English one's {{plural of|en|writing}}
+ * or {{infl of|en|run||spast}}, outside German on the English one.
+ * @param {string} text @param {'de' | 'en'} host @returns {string | undefined}
+ */
+function lemmaOf(text, host) {
+  if (host === 'de') return /\{\{Grundformverweis[^|}]*\|([^|}#]+)/.exec(text)?.[1]?.trim();
+  return /\{\{(?:[a-z ]+ of|infl of|inflection of)\|(?!de\|)[a-z-]+\|([^|}]+)/.exec(text)?.[1]?.trim();
 }
 
 /**
@@ -216,6 +234,7 @@ function inline(body, name) {
 /** Expanded wiki markup as plain text. @param {string} text */
 export function plain(text) {
   return withoutBoxes(text)
+    .replace(/<templatestyles[^>]*>(?:<\/templatestyles>)?/g, '')
     .replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g, '')
     // Categories (whose sort key would show: "Old EnglishBANK"), files, and the
     // arrow links to other Wiktionaries carry no fact.
@@ -226,7 +245,7 @@ export function plain(text) {
     .replace(/\{\{[^{}]*\}\}/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&(?:lrm|rlm|shy|zwj|zwnj);/g, '')
     .replace(/'''?/g, '')
     .split('\n').map(line => line.replace(/^[:*#]+\s*/, '').trim()).filter(Boolean).join(' ')
     // The German Wiktionary's {{Ü|it|banco}} leaves an arrow to the Italian one: "banco → it".
@@ -234,9 +253,9 @@ export function plain(text) {
     .replace(/\s+([,.;:])/g, '$1').replace(/\s+/g, ' ').trim();
 }
 
-/** Expanded HTML without the boxes that point to other projects ("Wikipedia has an article on"). @param {string} text */
+/** Expanded HTML without the boxes that point to other projects ("Wikipedia has an article on") or draw an etymology tree. @param {string} text */
 function withoutBoxes(text) {
-  const box = /<div[^>]*class="[^"]*(?:interproject|sister-project|noprint)/;
+  const box = /<div[^>]*class="[^"]*(?:interproject|sister-project|noprint|etytree)/;
   let out = text;
   for (let start = out.search(box); start >= 0; start = out.search(box)) {
     let depth = 0;
