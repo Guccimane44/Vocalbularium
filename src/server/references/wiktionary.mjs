@@ -59,7 +59,8 @@ function wiktionaryClient(host, { fetch: fetchImpl = fetch, timeoutMs = Number(p
     /** @param {string} title @returns {Promise<{ title: string, revision: number, text: string } | null>} */
     async page(title) {
       const { query } = await call({ action: 'query', prop: 'revisions', rvprop: 'ids|content', rvslots: 'main', redirects: '1', titles: title });
-      const found = query.pages[0];
+      // A title Wiktionary cannot have ("#Fernweh") comes back as invalid, with no page.
+      const found = query?.pages?.[0];
       return found?.revisions ? { title: found.title, revision: found.revisions[0].revid, text: found.revisions[0].slots.main.content } : null;
     },
     /** @param {string} text @param {string} title @returns {Promise<string>} */
@@ -96,10 +97,16 @@ async function lookUpOn(host, selection, options) {
     let entries = await read(page);
     /** @type {string | undefined} */
     let lemma;
-    // An inflected form's page ("begann", "writings") only points to its lemma: follow it once.
-    const pointer = entries.length ? undefined : lemmaOf(page.text, host);
+    // An inflected form's page ("begann", "writings", "war") points to its lemma: follow it once.
+    // On the German Wiktionary that is whenever no German entry has an etymology,
+    // keeping the page's own entries in other languages (the English "war").
+    const followed = host === 'de' ? !entries.some(entry => entry.language === 'Deutsch' && entry.etymology) : !entries.length;
+    const pointer = followed ? lemmaOf(page.text, host) : undefined;
     const lemmaPage = pointer && pointer !== page.title ? await client.page(pointer) : null;
-    if (lemmaPage) { page = lemmaPage; lemma = lemmaPage.title; entries = await read(lemmaPage); }
+    if (lemmaPage) {
+      const own = host === 'de' ? entries.filter(entry => entry.language !== 'Deutsch') : [];
+      page = lemmaPage; lemma = lemmaPage.title; entries = [...await read(lemmaPage), ...own];
+    }
     const sources = [{ url: client.url(page.title), revision: page.revision }];
     return entries.length ? { status: 'found', entries, sources, ...(lemma ? { lemma } : {}) } : { status: 'none', entries: [], sources };
   } catch (error) {

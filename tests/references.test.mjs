@@ -160,3 +160,12 @@ test('an inflected form is looked up by the lemma its page points to', async () 
   assert.equal(writings.en.lemma, 'writing');
   assert.match(writings.en.entries[0].etymology ?? '', /^From Middle English writing, .*equivalent to write \+ -ing\.$/);
 });
+
+test('a form whose page has entries in other languages still finds its German lemma, and an impossible title is "none"', async () => {
+  const war = await lookUp('war', offline);
+  assert.equal(war.de.lemma, 'sein');
+  assert.ok(war.de.entries.some(entry => entry.language === 'Deutsch' && entry.etymology));
+  assert.ok(war.de.entries.some(entry => entry.language === 'Englisch'), 'the page\'s own English entry stays');
+  const hashed = await lookUp('#Fernweh', offline);
+  assert.deepEqual([hashed.de.status, hashed.en.status], ['none', 'none']);
+});
