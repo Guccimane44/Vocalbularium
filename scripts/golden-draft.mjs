@@ -8,10 +8,13 @@
 // a decision. --diff compares stored references with Wiktionary today.
 // --check compares their key cells with DWDS's grammar line, prints each
 // disagreement no dispute decides, and fails if one remains; it writes nothing.
-// Usage: npm run golden:draft -- german [words…] [--diff | --check] [--folder <dir>]
+// No script fetches dwds.de (its terms need permission for automated queries,
+// v0.17.0 step 3b), so --check reads entry pages a person saved from the
+// browser into --pages <dir> as <lemma>.html, and lists the links of the rest.
+// Usage: npm run golden:draft -- german [words…] [--diff | --check --pages <dir>] [--folder <dir>]
 //   With no words: every word an item names that has no reference yet
 //   (with --diff or --check, every stored reference).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { moduleSet } from './golden-sets.mjs';
 import { decides, disagreements, grammarLines } from './golden-dwds.mjs';
@@ -60,20 +63,8 @@ async function expand(call, title) {
   return (await wiktionary({ action: 'expandtemplates', prop: 'wikitext', text: call, title })).expandtemplates.wikitext;
 }
 
-/** @param {string} word @returns {Promise<number>} */
-async function frequencyClass(word) {
-  const response = await request(`${DWDS}api/frequency/?q=${encodeURIComponent(word)}`);
-  if (!response.ok) throw new Error(`DWDS answered ${response.status} for ${word}`);
-  return (await response.json()).frequency;
-}
-
-/** The grammar lines of a lemma's DWDS entry page, none if it has no page. @param {string} lemma @returns {Promise<string[]>} */
-async function dwdsGrammar(lemma) {
-  const response = await request(`${DWDS}wb/${encodeURIComponent(lemma)}`);
-  if (response.status === 404) return [];
-  if (!response.ok) throw new Error(`DWDS answered ${response.status} for ${lemma}`);
-  return grammarLines(await response.text());
-}
+/** The DWDS entry page a person opens to check a lemma. @param {string} lemma */
+const dwdsLink = lemma => `${DWDS}wb/${encodeURIComponent(lemma)}`;
 
 /** The whole template call starting at `start`, braces balanced. @param {string} text @param {number} start */
 function callAt(text, start) {
@@ -269,9 +260,9 @@ function differences(a, b, path) {
   return [`${path.trim()}: stored ${JSON.stringify(a) ?? 'nothing'}, Wiktionary today ${JSON.stringify(b) ?? 'nothing'}`];
 }
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { diff: { type: 'boolean', default: false }, check: { type: 'boolean', default: false }, folder: { type: 'string' } } });
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { diff: { type: 'boolean', default: false }, check: { type: 'boolean', default: false }, pages: { type: 'string' }, folder: { type: 'string' } } });
 const [module, ...asked] = positionals;
-if (module !== 'german') throw new Error('golden:draft knows German\'s sources only: npm run golden:draft -- german [words…] [--diff | --check] [--folder <dir>]');
+if (module !== 'german') throw new Error('golden:draft knows German\'s sources only: npm run golden:draft -- german [words…] [--diff | --check --pages <dir>] [--folder <dir>]');
 const folder = values.folder ?? 'tests/golden/german';
 const files = { items: `${folder}/items.json`, references: `${folder}/references.json` };
 const raw = { items: JSON.parse(readFileSync(files.items, 'utf8')), references: JSON.parse(readFileSync(files.references, 'utf8')) };
@@ -281,22 +272,24 @@ const words = asked.length ? asked : values.diff || values.check ? Object.keys(r
 const decisions = /** @type {string[]} */ ([]);
 
 if (values.check) {
-  /** @type {Map<string, string[]>} */
-  const pages = new Map();
+  if (!values.pages) throw new Error('--check reads DWDS entry pages saved by hand: --pages <dir> with <lemma>.html for each word.');
   let undecided = 0;
   let decided = 0;
+  const unsaved = /** @type {string[]} */ ([]);
   for (const word of words) {
     const stored = raw.references.words[word];
     if (!stored) { console.log(`${word}: no stored reference.`); undecided++; continue; }
     const lemma = word.split('#')[0];
-    if (!pages.has(lemma)) { pages.set(lemma, await dwdsGrammar(lemma)); await pause(300); }
-    for (const disagreement of disagreements(word, stored, pages.get(lemma) ?? [])) {
+    const saved = `${values.pages}/${lemma}.html`;
+    if (!existsSync(saved)) { unsaved.push(`${word}: ${dwdsLink(lemma)}`); continue; }
+    for (const disagreement of disagreements(word, stored, grammarLines(readFileSync(saved, 'utf8')))) {
       if ((stored.disputes ?? []).some((/** @type {{ facet: string, cell: string }} */ dispute) => decides(dispute, disagreement))) { decided++; continue; }
       console.log(`${word} ${disagreement.facet} ${disagreement.cell}: ${disagreement.note}`);
       undecided++;
     }
   }
-  console.log(`\n${words.length} references against DWDS: ${undecided} disagreements no dispute decides, ${decided} decided by disputes. Prepositions are not compared.`);
+  if (unsaved.length) console.log(`\nNo saved page, so not compared; save each from the browser as <lemma>.html:\n${unsaved.join('\n')}`);
+  console.log(`\n${words.length - unsaved.length} references against DWDS: ${undecided} disagreements no dispute decides, ${decided} decided by disputes, ${unsaved.length} not compared. Prepositions are not compared.`);
   process.exit(undecided ? 1 : 0);
 }
 
@@ -317,15 +310,11 @@ if (values.diff) {
     if (entry) { raw.references.words[word] = entry; console.log(`${word}: drafted from ${entry.source.page} revision ${entry.source.revision}.`); }
   }
   const lemmas = new Set(words.map(word => word.split('#')[0]));
-  let filled = 0;
-  for (const item of raw.items.items.filter((/** @type {any} */ each) => each.part === 'knowledge' && each.frequency === undefined && (!asked.length || lemmas.has(each.word.split('#')[0])))) {
-    item.frequency = await frequencyClass(item.word.split('#')[0]);
-    filled++;
-  }
+  // A knowledge item's frequency class is read from DWDS by a person, not fetched.
+  const unfilled = raw.items.items.filter((/** @type {any} */ each) => each.part === 'knowledge' && each.frequency === undefined && (!asked.length || lemmas.has(each.word.split('#')[0])));
   // Parsing the result again proves the draft fits the plan before it is written.
   moduleSet(module, raw);
   writeFileSync(files.references, JSON.stringify(raw.references, null, 2) + '\n');
-  if (filled) writeFileSync(files.items, JSON.stringify(raw.items, null, 2) + '\n');
-  console.log(`${filled} frequency classes filled from DWDS.`);
+  for (const item of unfilled) decisions.push(`${item.word}: no frequency class; read it on ${dwdsLink(item.word.split('#')[0])} and write it into ${files.items}.`);
 }
 console.log(decisions.length ? `\nDecisions needed:\n${decisions.map(each => `- ${each}`).join('\n')}` : '\nNo decisions needed.');

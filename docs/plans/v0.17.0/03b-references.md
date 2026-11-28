@@ -34,7 +34,7 @@ Case (which case a preposition takes) is small and rarely wrong, so it stays una
 
 The sample was picked by hand, not at random. The prototype measures coverage on the whole golden set. Both sources' lists are given to the model when both have one, since the page is fetched anyway.
 
-**Not used.** Pfeifer's *Etymologisches Wörterbuch* on DWDS is better than Wiktionary, but DWDS's terms need explicit permission for automated queries and for reuse, and the owner decided not to ask the BBAW (2026-11-28). So no script fetches dwds.de, and a check against Pfeifer is done by a person in a browser. One script still does: `npm run golden:draft -- german --check` reads DWDS's grammar line for each word. Task 1 stops that.
+**Not used.** Pfeifer's *Etymologisches Wörterbuch* on DWDS is better than Wiktionary, but DWDS's terms need explicit permission for automated queries and for reuse, and the owner decided not to ask the BBAW (2026-11-28). So no script fetches dwds.de, and a check against Pfeifer is done by a person in a browser. Until 2026-11-28 one script did: `golden:draft` read DWDS's grammar line for `--check` and its frequency API for new items. Task 1 stopped both: `--check` now reads entry pages a person saved from the browser, and a missing frequency class is listed for a person to fill.
 
 ## Terms, credit and privacy (owner, 2026-11-28)
 
