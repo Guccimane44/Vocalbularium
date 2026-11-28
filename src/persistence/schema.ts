@@ -127,3 +127,31 @@ export const reports = pgTable('reports', {
   issue: integer()
 }, table => [index('reports_unfiled').on(table.created_at).where(sql`${table.issue} IS NULL`),
   check('report_text', sql`length(${table.text}) between 1 and 2000`)]);
+
+// OpenThesaurus (v0.17.0 step 3b), the one reference kept on this computer:
+// its API requires a contact in every request, so a pinned copy of its dump is
+// loaded by `npm run references:openthesaurus`. It is source data under CC BY-SA
+// 4.0 (credited in src/server/references/openthesaurus-LICENSE.md), not
+// generated content. One row per sense, one per word in a sense, one per antonym link.
+export const openthesaurusSenses = pgTable('openthesaurus_senses', {
+  id: bigint({ mode: 'number' }).primaryKey(),
+  // Subject labels and broader senses' first words, as JSON arrays of text.
+  categories: text().notNull(), broader: text().notNull()
+});
+export const openthesaurusTerms = pgTable('openthesaurus_terms', {
+  id: bigint({ mode: 'number' }).primaryKey(),
+  sense_id: bigint({ mode: 'number' }).notNull().references(() => openthesaurusSenses.id, { onDelete: 'cascade' }),
+  word: text().notNull(),
+  // "nah (räumlich)" and "sich freuen" are found as nah and freuen.
+  bare: text().notNull(),
+  // umgangssprachlich, derb, gehoben… or null.
+  level: text()
+}, table => [index('openthesaurus_terms_word').on(table.word), index('openthesaurus_terms_bare').on(table.bare), index('openthesaurus_terms_sense').on(table.sense_id)]);
+export const openthesaurusAntonyms = pgTable('openthesaurus_antonyms', {
+  term_id: bigint({ mode: 'number' }).notNull().references(() => openthesaurusTerms.id, { onDelete: 'cascade' }),
+  antonym_id: bigint({ mode: 'number' }).notNull().references(() => openthesaurusTerms.id, { onDelete: 'cascade' })
+}, table => [primaryKey({ columns: [table.term_id, table.antonym_id] })]);
+// The copy loaded: its export date and the SHA-256 of the dump it came from.
+export const openthesaurusCopy = pgTable('openthesaurus_copy', {
+  id: integer().primaryKey(), exported: text().notNull(), sha256: text().notNull(), loaded_at: text().notNull()
+}, table => [check('openthesaurus_copy_singleton', sql`${table.id} = 1`)]);

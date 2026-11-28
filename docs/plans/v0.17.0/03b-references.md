@@ -34,7 +34,7 @@ Case (which case a preposition takes) is small and rarely wrong, so it stays una
 
 The sample was picked by hand, not at random. The prototype measures coverage on the whole golden set. Both sources' lists are given to the model when both have one, since the page is fetched anyway.
 
-**Not used.** Pfeifer's *Etymologisches Wörterbuch* on DWDS is better than Wiktionary, but DWDS's terms need explicit permission for automated queries and for reuse, and the owner decided not to ask the BBAW (2026-11-28). So no script fetches dwds.de, and a check against Pfeifer is done by a person in a browser. One script still does: `npm run golden:draft -- german --check` reads DWDS's grammar line for each word. Task 1 stops that.
+**Not used.** Pfeifer's *Etymologisches Wörterbuch* on DWDS is better than Wiktionary, but DWDS's terms need explicit permission for automated queries and for reuse, and the owner decided not to ask the BBAW (2026-11-28). So no script fetches dwds.de, and a check against Pfeifer is done by a person in a browser. Until 2026-11-28 one script did: `golden:draft` read DWDS's grammar line for `--check` and its frequency API for new items. Task 1 stopped both: `--check` now reads entry pages a person saved from the browser, and a missing frequency class is listed for a person to fill.
 
 ## Terms, credit and privacy (owner, 2026-11-28)
 
@@ -58,7 +58,7 @@ One module per source under `src/server/references/`, each taking the selection 
 **OpenThesaurus** (`openthesaurus.mjs`):
 
 - **A local copy** (owner, 2026-11-28), because the API requires a contact in every request's User-Agent and sends bulk use to the download. The copy is the MySQL dump from <https://www.openthesaurus.de/export/openthesaurus_dump.tar.bz2>, pinned by its export date and SHA-256 in `src/server/references/openthesaurus.json`. The 2026-11-27 dump is 6.4 MB, and its SHA-256 is `02e58962…4790` (the full hash is in the research report).
-- **Stored in PostgreSQL,** in tables a migration creates: senses, terms with their register level, antonym links, and the copy's date and hash. `npm run references:openthesaurus` downloads the pinned dump, checks its hash, trims it to those tables (about 50,000 senses and 204,000 terms) and loads them. If the tables are empty, the lookup returns `none` and the server says so once at start.
+- **Stored in PostgreSQL,** in tables a migration creates: senses, terms with their register level, antonym links, and the copy's date and hash. `npm run references:openthesaurus` downloads the pinned dump, checks its hash, trims it to those tables and loads them. The 2026-11-27 dump gives 50,275 senses, 203,872 terms and 2,951 antonym links: 79 MB in PostgreSQL with its indexes, loaded in about 5 seconds, and about 20 ms a lookup (measured 2026-11-28). If the tables are empty, the lookup returns `none` and the server says so once at start.
 - **Matching:** the selection, then the selection with a parenthetical or "sich" removed ("nah (räumlich)", "(die) See"). Hidden senses are left out, and register levels (ugs., derb, vulgär) are kept as labels. Antonym links are read in both directions. Every sense comes back with its synonyms and any broader term or category, since there is no gloss and the order is not by frequency. The model picks the sense from the Context.
 - **Updating the copy** is a deliberate change: a PR that changes the pinned date and hash, with the coverage numbers rerun.
 - **Not a cache of generated content.** The code standards say no generated content is cached. The copy is source data, not generated, and so is the test-run cache below. Task 4 adds that note to the standard's row, so a reviewer doesn't flag either.
@@ -124,7 +124,7 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 
 ## Defaults taken
 
-- **The OpenThesaurus copy lives in PostgreSQL,** loaded by a script from the pinned dump, and is not committed to git. The server already runs PostgreSQL, so no second database engine is added, and the 22 MB of data stays out of the repository. A read-only SQLite file through `node:sqlite` would also work.
+- **The OpenThesaurus copy lives in PostgreSQL,** loaded by a script from the pinned dump, and is not committed to git. The server already runs PostgreSQL, so no second database engine is added, and the data stays out of the repository. A read-only SQLite file through `node:sqlite` would also work.
 - **Both sources' lists are given** for German synonyms and antonyms when both have one.
 - **Wiktionary facets link to their page** as their credit.
 - **2 seconds per request,** up to 6 language sections and 1,500 characters each from a Wiktionary page, and 8 words for a copied run.

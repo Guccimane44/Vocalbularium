@@ -1,0 +1,1 @@
+{"host":"de","params":{"action":"query","prop":"revisions","rvprop":"ids|content","rvslots":"main","redirects":"1","titles":"#Fernweh"},"fetched":"2026-11-28T18:44:34.228Z","response":{"batchcomplete":true,"query":{"normalized":[{"fromencoded":false,"from":"#Fernweh","to":""}]}}}
