@@ -50,7 +50,7 @@ Decided by the owner on 2026-11-28: the picker is built only if the evidence sti
 
 **The rule.** Step 4 measures Haiku with every reference. Then:
 
-- **Every facet meets the bar** (no fail, at most 10% weak): no picker. Steps 5 to 7 shrink to building the references into generation; step 6 is dropped.
+- **Every facet meets the bar** (no fail, at most 10% weak; over step 4's 675 cards, at most 2% fail and 10% weak per facet, [step 4](04-baseline.md#the-bar-and-the-decision), to be confirmed by the owner): no picker. Steps 5 to 7 shrink to building the references into generation; step 6 is dropped.
 - **Only one or two facets fall short:** fix those facets instead, by a stronger model for that facet's request alone, a narrower facet, or prompt work. That choice is a decision record in step 7.
 - **Several facets fall short:** the picker as planned, steps 5 to 7.
 
@@ -107,7 +107,7 @@ Step 3b was added on 2026-11-26 without renumbering the steps after it, which ot
 | 2 | [Rework the calibration set](02-calibration-set.md) | German cards with verified verdicts, real defects, weak cases and a held-out part, reviewed by the owner |
 | 3 | [Measure the judge](03-judge.md) | A per-facet report of the headless Opus judge on German's held-out cards, and the facets its verdicts do not cover |
 | 3b | [References](03b-references.md) | A source for each assisted facet (etymology, synonyms, antonyms, German inflection) with its licence settled, the lookup, and a prototype showing how much a reference helps |
-| 4 | [Baseline the current model](04-baseline.md) | Haiku's per-facet fail and weak rates, time and cost, with their run-to-run spread, with and without references, and whether the picker is needed |
+| 4 | [Baseline the current model](04-baseline.md) | Haiku's per-facet fail and weak rates, time and cost, with the spread between three samples, with and without every reference on all 225 golden keys, and whether the picker is needed |
 | 5 | [Benchmark the candidate models](05-benchmark.md) | The same numbers for Argon, Kimi and Qwen on Go, for the facets step 4 leaves short; skipped if none |
 | 6 | [Derive the difficulty table](06-difficulty-table.md) | Only if the picker is built: a difficulty on each German facet in the catalog, with a second one for assisted facets without a reference |
 | 7 | [Decide, then build](07-picker.md) | A decision record, then the references in generation, and the picker or the per-facet fix that step 4 calls for, with tests |
