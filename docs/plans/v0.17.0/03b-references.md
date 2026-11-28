@@ -120,7 +120,7 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 
 - Step 4 runs Haiku with every reference on the whole golden set, and decides whether the picker is needed ([master plan](README.md#is-the-picker-still-needed)).
 - Steps 5 and 6 run only if it is.
-- Step 7 builds the lookups into generation: the request, the `entry` field, inflection by (a) or (b), dropping an etymology in another language, Retry on a failed lookup, the credit on the card, and the rubric change.
+- Step 7 builds the lookups into generation: the request, the `entry` field, inflection by (a) or (b), dropping an etymology in another language, Retry on a failed lookup, the credit on the card, hiding a foreign card's empty facet headings (owner, 2026-11-28), and the rubric change.
 
 ## Defaults taken
 
@@ -132,12 +132,8 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 - **One sample per key** in the prototype. Step 4 measures the spread.
 - **The owner reads 20 etymologies and 10 cards.**
 
-## Open questions for the owner
-
-1. **Empty headings on foreign cards.** A card on a foreign selection shows headings for the facets it leaves out (seen in PR 375's screens). Should they be hidden? It touches the card screen that step 7 changes for the credit links, so one PR with the `screens-changed` label could cover both.
-
 ## Owner answers
 
 - 2026-11-26: references are looked up live; with no entry, there is no etymology.
 - 2026-11-27: facets describe the selection (D374); etymology is checked against its entry, not for truth.
-- 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API.
+- 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API. A card on a foreign selection hides the headings of the facets it leaves out; step 7 does it in the same `screens-changed` PR as the credit links.
