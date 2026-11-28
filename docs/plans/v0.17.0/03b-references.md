@@ -1,117 +1,138 @@
 # Step 3b: References (German)
 
-Scope agreed in the [master plan](README.md) (owner, 2026-11-26). The full plan is written when this step starts; the research below was done early, because its answers decide the step's shape.
+Scope agreed in the [master plan](README.md) (owner, 2026-11-26). Full plan written on 2026-11-28, after the owner settled every source question.
 
-The second pillar. Etymology, synonyms, antonyms and German inflection are written with a dictionary entry beside the request, as facts for the model to draw on. A reference is never copied into a card. This step settles a source for each of these facets, builds the lookup, and shows how much a reference helps, so steps 4 to 6 can measure each facet with and without one.
+The second pillar. Etymology, synonyms, antonyms and German inflection are written with a dictionary entry beside the request, as facts for the model to draw on. A reference is never copied into a card. This step builds the lookups for those facets and a prototype showing how much a reference helps, so step 4 can measure Haiku with every reference and decide whether the picker is needed ([master plan](README.md#is-the-picker-still-needed)). Building the lookups into generation is step 7's work; nothing here changes what a user's card gets.
 
-## Why these facets
+## What we start from
 
-- **Etymology** is the hardest facet for every model, and the one the judge is worst at catching (see the [master plan](README.md#what-we-know-already)). Haiku invents histories that read like dictionary entries: Ufer "related to über", Plan from Latin "planum".
-- **Synonyms** are often weak: near-synonyms, or synonyms of another sense.
-- **Antonyms** fail when a merely related word is given as an opposite.
+- **Facets describe the selection** ([D374](../../decisions/d374-selection-facets.md)). The word to look up is always the selection, known before generation, so a card stays one request. For a foreign selection, the etymology is the selection's own, and synonyms and antonyms are in its own language. Grammar facets appear only on a German selection.
+- **Etymology is checked against its entry, not for truth** (owner, 2026-11-27). Step 3 showed even Opus misses most invented histories from memory ([step 3](03-judge.md#held-out-results-2026-11-27)). So a card's etymology says what its Wiktionary entry says and adds nothing, and with no entry the card has no etymology.
+- **Inflection becomes a reference** (owner, 2026-11-28). The step 1 scorer's fail rates for Haiku: declension 19%, conjugation 14%, article 13%.
+- **Tools already built.** `scripts/wiktionary.mjs` (step 3) reads a German page's Herkunft through the MediaWiki API. `scripts/golden-draft.mjs` (step 1) reads a German page and its Flexion page and expands the inflection templates through Wiktionary itself (`action=expandtemplates`). Both are measuring scripts. The lookups below take their parsing, not their caching.
+- **The golden set's inflection references were drafted from the German Wiktionary**, then checked against DWDS. 33 of the 150 words needed a decision against Wiktionary: several genders, several plurals, forms Wiktionary calls uncommon, or a form DWDS doesn't give as standard (`disputes` in `tests/golden/german/references.json`). So comparing a table from Wiktionary with the golden references mostly measures the parser and those decisions, not Wiktionary against an independent source.
+- **D32** (German tables filled from an imported Wiktionary) was built only on the `claude/german-tables` branch. That branch is no longer in this repository or on GitHub, so nothing is reused from it.
 
-- **Inflection** (article, declension, conjugation, comparison), added on 2026-11-28: Haiku gets it wrong often (the step 1 scorer: declension 19%, conjugation 14%, article 13%), and since [D374](../../decisions/d374-selection-facets.md) it appears only on a German selection. The German Wiktionary's inflection tables give each form, so the card takes its forms from the table instead of from the model's memory. If this works, the [picker may not be needed](README.md#is-the-picker-still-needed).
+## Sources (owner, 2026-11-26 to 28)
 
-Etymology, synonyms and antonyms are open lists or free text, which the step 1 scorer cannot check. Inflection has one right answer, so the scorer keeps checking it, now against the table as well as against the golden set. Case (which case a preposition takes) is small and rarely wrong, so it stays unassisted.
-
-## Inflection tables
-
-- **Source:** the German Wiktionary's Flexion templates (Deutsch Substantiv Übersicht, Deutsch Verb Übersicht, Deutsch Adjektiv Übersicht) on the selection's page, read through the MediaWiki API like its Herkunft section. CC BY-SA, as for etymology.
-- **Use:** the forms go into the request as the facts the table must show; the model arranges them into the facet's shape and writes nothing the table lacks. A form the table does not give is left as "—", as now.
-- **No entry:** the model writes the facet as today, and the step 1 scorer checks it.
-- **To settle in the full plan:** whether the forms could fill the facet directly, with no model, since they are data rather than prose; D32 (German tables from an imported Wiktionary, on the `claude/german-tables` branch) did that from a local import, which the owner's live-lookup decision of 2026-11-26 replaces.
-
-## Sources, and what their terms allow (read 2026-11-26)
-
-| Facet | Source | Licence | Can we use it? |
+| Facet | German selection | Foreign selection | How it is read |
 | --- | --- | --- | --- |
-| Etymology | Wiktionary: the German Wiktionary's "Herkunft" section, then the English Wiktionary's "Etymology" | CC BY-SA | yes, with credit and the same licence; the source for now (owner, 2026-11-26) |
-| Etymology, later | Pfeifer, *Etymologisches Wörterbuch des Deutschen*, on DWDS | rights lie with the BBAW | only with the BBAW's written permission; replaces Wiktionary if they say yes |
-| Synonyms | OpenThesaurus | LGPL or CC BY-SA 4.0 | yes, with a link to openthesaurus.de |
-| Antonyms | OpenThesaurus (some), Wiktionary (more) | as above | yes; coverage not yet checked |
+| Etymology | de.wiktionary: Herkunft | en.wiktionary: Etymology, in the selection's language section | live, MediaWiki API |
+| Synonyms | OpenThesaurus, plus de.wiktionary's Synonyme | en.wiktionary: Synonyms | OpenThesaurus from a local copy; Wiktionary live |
+| Antonyms | de.wiktionary: Gegenwörter, plus OpenThesaurus's antonyms | en.wiktionary: Antonyms | as above |
+| Article, declension, conjugation, comparison | de.wiktionary: the Übersicht templates and the Flexion page | none (D374) | live, templates expanded by Wiktionary |
 
-**DWDS and Pfeifer**, from [Nutzungsbedingungen](https://www.dwds.de/d/nutzungsbedingungen), [Urheberrechte im DWDS](https://www.dwds.de/d/urheberrechte) and [Zitieren des DWDS](https://www.dwds.de/d/zitieren):
+Case (which case a preposition takes) is small and rarely wrong, so it stays unassisted.
 
-- Reading the site is free for anyone.
-- Any use of DWDS content, "including but not limited to automated queries and evaluation (crawling, parsing, text and data mining)", needs explicit permission, unless § 60d UrhG (text and data mining for non-commercial scientific research) covers it. The BBAW reserves its rights under § 44b, the general text-and-data-mining exception.
-- Any other reuse, whole or in part, also needs permission. Results taken from DWDS name their source and stay within the size of a normal quotation.
-- The rights to Pfeifer's dictionary lie with the BBAW; only content DWDS wrote itself is free.
-- DWDS has no etymology API: its API page says much of its data cannot be opened that way for legal reasons.
-- Requests go through <https://www.dwds.de/kontakt>.
-- The citation for one entry: „<Stichwort>“, in: Wolfgang Pfeifer et al., Etymologisches Wörterbuch des Deutschen (1993), digitalisierte und von Wolfgang Pfeifer überarbeitete Version im Digitalen Wörterbuch der deutschen Sprache, <URL>, abgerufen am <Datum>.
+**Why these sources.** The OpenThesaurus research (2026-11-28) looked up 60 common German words from the golden set:
 
-**What follows for work already done.** Step 2's grading subagents and a timing test fetched DWDS pages with scripts: a few hundred pages, for our own checking, with nothing published. That is at best a grey area under § 60d. From now on no script fetches DWDS until permission covers it; a check against Pfeifer is done by a person in a browser.
+| | Synonyms | Antonyms |
+| --- | --- | --- |
+| OpenThesaurus | 59 of 60 | 22 of 60 |
+| German Wiktionary | 48 of 60 | 47 of 60 |
+| Either | 59 of 60 | 50 of 60 |
 
-**Wiktionary** is the etymology source for now (owner, 2026-11-26). Its text is under CC BY-SA (and the GFDL): free to use, change and pass on, with credit and the same licence. It is read through the MediaWiki API, which asks automated clients for a descriptive User-Agent and a modest request rate; the lookup keeps to both, with a generic client name and the project's URL rather than anyone's personal details. Its etymologies are less reliable than Pfeifer's: they are written by volunteers, are sometimes missing or thin, and German Wiktionary's "Herkunft" sections often cite Pfeifer or Kluge without their detail. So numbers measured with Wiktionary are a floor: Pfeifer would do at least as well.
+The sample was picked by hand, not at random. The prototype measures coverage on the whole golden set. Both sources' lists are given to the model when both have one, since the page is fetched anyway.
 
-**OpenThesaurus**, also shown on DWDS for synonyms, is a separate project under a free licence. Its data may be used, changed and passed on, as long as what is passed on stays under the same licence and names openthesaurus.de with a link. It offers its own downloads and API, so nothing comes through DWDS.
+**Not used.** Pfeifer's *Etymologisches Wörterbuch* on DWDS is better than Wiktionary, but DWDS's terms need explicit permission for automated queries and for reuse, and the owner decided not to ask the BBAW (2026-11-28). So no script fetches dwds.de, and a check against Pfeifer is done by a person in a browser. One script still does: `npm run golden:draft -- german --check` reads DWDS's grammar line for each word. Task 1 stops that.
 
-## Permission from the BBAW
+## Terms, credit and privacy (owner, 2026-11-28)
 
-This no longer blocks development (owner, 2026-11-26): the step is built and measured with Wiktionary, and Pfeifer replaces it only if the BBAW says yes. The owner writes to the BBAW in parallel and asks:
+- **No share-alike on cards.** A card states facts from a reference in its own words, so it is not put under the source's licence. This holds for synonym lists too, which repeat a source's words.
+- **Credit on the card.** Each assisted facet shows its source. Synonyms from OpenThesaurus show a visible, followed link to <https://www.openthesaurus.de> (no `nofollow`), as its API page asks. A facet from Wiktionary links to the page it came from. The credit text is an interface string, in every interface language. This changes the card screen, so step 7 updates the screen reference and the screens check with it.
+- **The OpenThesaurus copy keeps its licence.** It is used under CC BY-SA 4.0 (OpenThesaurus also offers the LGPL). It ships as its own data with its own licence and credit file. That file names Daniel Naber and openthesaurus.de, links CC BY-SA 4.0, and says what was changed ("converted to PostgreSQL tables and trimmed"). The form-to-base-form table comes from Morphy, also CC BY-SA 4.0, and is credited the same way if it is used.
+- **The Wiktionary User-Agent** is `Vocabularium/<version> (https://github.com/Guccimane44/Vocalbularium)`. Wikimedia's User-Agent policy asks for a contact, and limits a client without one to 10 requests a minute, against 200 with one. No email or other personal details go in it.
+- **What leaves the computer.** A lookup sends the selected word and that User-Agent, and nothing else: never the user's sentence, page or account. The code standards' privacy table gets a row saying so, enforced by a test that inspects every request a lookup makes.
 
-1. May the tool look up the Etymologie section of a word when a user saves it, and show a short version in its own words, with the citation, in that user's card?
-2. If not, is there a licence or a data export (the TEI version) of Pfeifer's dictionary for this use, and on what terms?
-3. May we fetch a few hundred entries by script to check our own test cards (nothing published)?
+## The lookups
 
-A draft of the message is at the end of this plan.
+One module per source under `src/server/references/`, each taking the selection and returning `{ status: 'found' | 'none' | 'failed', entries, source }`. `entries` is everything the source has for the selection, in order, and `source` says where it came from: the page URL and revision, or the OpenThesaurus copy's date. `failed` (a timeout, a 429, a server error) is kept apart from `none`, so step 7 can offer Retry on a facet whose lookup failed but not on one whose source has nothing. Like every provider call, a lookup never runs inside a database transaction or the ordered executor.
 
-**If they say no,** etymology stays on Wiktionary. Nothing waits for this answer.
+**Wiktionary** (`wiktionary.mjs`):
 
-## The lookup
+- **One request to each host per card,** in parallel: de.wiktionary for the selection's page, and its `Flexion:` page when the German entry is a verb or an adjective (`action=query` with several titles), and en.wiktionary for the selection's page. A third request expands the inflection templates (`action=expandtemplates`), as `golden-draft.mjs` does. So a card makes three or four requests, well under the 200 a minute.
+- **Every entry on the page, with its heading.** A page can hold several words: der Kiefer and die Kiefer, Bank as a seat and as a bank, a German and an English *Bank*. Each entry carries its language, part of speech and gender, and its sections: etymology, synonyms, antonyms and inflection. Wiktionary's sense numbers ("[1]", "[2]") are kept, so the model can match a synonym to a sense.
+- **On en.wiktionary, every language section except German,** up to 6 sections and 1,500 characters of etymology each. The selection's language is known only once the core is written, so the request carries the candidates and the model uses the one for the language it names. Generation then drops an etymology whose entry's language is not the core's `language`.
+- **Time limit:** 2 seconds per request by default (`VOCABULARIUM_REFERENCE_TIMEOUT_MS`). A timeout is `failed`.
 
-- **Live** (owner, 2026-11-26). Each card looks its selection up at generation time, so it always uses the source's current entry, and nothing is copied onto the computer. A lookup has a short time limit (2 seconds by default); one that times out counts as "no entry found".
-- **Privacy.** The selected word, never the user's sentence, goes to the source. The privacy rules in the code standards get a line naming each source.
-- **One function per source**: the selection and its language in, its entries or "none" out. It runs outside any database transaction, like every provider call. For OpenThesaurus it uses its public API, within the API's stated limits; for Wiktionary, the MediaWiki API within its limits; for Pfeifer, only what the BBAW allows. Each source sits behind the same function, so Pfeifer can replace Wiktionary without changing anything else.
-- **When no entry is found** (owner, 2026-11-26): synonyms and antonyms are written by the model their "without reference" difficulty calls for; etymology is left out.
-- **The word to look up is the selection** (owner, 2026-11-27, [selection facets](../selection-facets.md)), in its own language: a German selection in the German Wiktionary, a foreign one in its language's entry in the English Wiktionary. OpenThesaurus covers only German selections. The lookup always runs before generation, so a card is one request (see the [master plan](README.md#how-the-pillars-fit-together)).
-- **Credit on the card.** Each assisted facet carries its source's credit line (for example "nach OpenThesaurus"). This changes the card screen, so the screen reference and the screens check follow.
+**OpenThesaurus** (`openthesaurus.mjs`):
+
+- **A local copy** (owner, 2026-11-28), because the API requires a contact in every request's User-Agent and sends bulk use to the download. The copy is the MySQL dump from <https://www.openthesaurus.de/export/openthesaurus_dump.tar.bz2>, pinned by its export date and SHA-256 in `src/server/references/openthesaurus.json`. The 2026-11-27 dump is 6.4 MB, and its SHA-256 is `02e58962…4790` (the full hash is in the research report).
+- **Stored in PostgreSQL,** in tables a migration creates: senses, terms with their register level, antonym links, and the copy's date and hash. `npm run references:openthesaurus` downloads the pinned dump, checks its hash, trims it to those tables (about 50,000 senses and 204,000 terms) and loads them. If the tables are empty, the lookup returns `none` and the server says so once at start.
+- **Matching:** the selection, then the selection with a parenthetical or "sich" removed ("nah (räumlich)", "(die) See"). Hidden senses are left out, and register levels (ugs., derb, vulgär) are kept as labels. Antonym links are read in both directions. Every sense comes back with its synonyms and any broader term or category, since there is no gloss and the order is not by frequency. The model picks the sense from the Context.
+- **Updating the copy** is a deliberate change: a PR that changes the pinned date and hash, with the coverage numbers rerun.
+
+**The cache for test runs** (owner, 2026-11-28). Scripts that run many cards (the gate, the judge, the bench and the prototype) set `VOCABULARIUM_REFERENCE_CACHE` to a folder under `.data/references/`. Each response is then kept there under its host and title with the date it was fetched, so a rerun asks Wikimedia again only for what it lacks. The server never sets it: a user's card always looks up live. Unit tests use recorded pages under `tests/fixtures/references/` (a few, among them Bank, Kiefer, gehen, gut, *fridge* and 经济), with a credit file, and never reach the network.
 
 ## Reference, not copy
 
-- **The prompt** for each assisted facet: take facts from the reference; write the card's own plain German; add nothing the reference does not support; keep its uncertainty ("wohl", "unklar"). For synonyms and antonyms: choose the entries that fit the card's meanings, never the whole list.
-- **A content check** compares each assisted facet with its reference and flags a long word-for-word run.
-- **The rubric** for each assisted facet: it agrees with its reference; an added fact fails.
-- **The judge** is given the reference with the card. Step 3 measures the judge both ways on etymology, so we know what the reference adds to judging too.
+- **The request.** The entries go into the request as numbered facts with their headings. The model names the entry its card describes (a new `entry` field in the core, a number), and writes each assisted facet only from that entry: in the card's own plain German, adding nothing the entry lacks, keeping its doubts ("wohl", "unklar"). Synonyms and antonyms come only from the entries' lists, and only those that fit the card's meaning in its Context, never the whole list.
+- **When no entry is found** (owner, 2026-11-26), etymology is not requested. Synonyms and antonyms are written by the model as today. Inflection is written by the model as today, and the step 1 scorer checks it.
+- **Inflection, two ways, measured in the prototype:**
+  - **(a) Written from the table.** The model writes the facet from the table, as the other facets do.
+  - **(b) Filled by code.** The forms are data, so after the core returns, code fills the article, declension, conjugation and comparison from the table of the entry the core names, and the model doesn't write them at all. That saves tokens and leaves the model no room to miswrite a form. It needs rules for what Wiktionary marks: several genders or plurals, forms it calls uncommon, a verb with both auxiliaries. Those are the rules `golden-draft.mjs` already asks a person to decide. The prototype says whether code can decide them as the golden set's disputes did.
+- **A content check** compares each written facet with its entry, and flags a run of 8 or more words copied as they stand. Synonyms and antonyms are exempt, since they are single words.
+- **The rubric** (German's `rubric.md`): an assisted facet agrees with its entry. A fact the entry lacks fails, and so does a synonym or antonym absent from the entries' lists. With no entry, a card without an etymology is right. This replaces the step 2 ruling that an etymology left out fails. Step 7 makes the rubric change with the generation change, since cards without references are still judged by the current rubric until then.
+- **The judge** gets the entries with the card (`npm run judge -- --reference all`), and checks agreement instead of truth. Agreement is a reading task, not a memory one, but it isn't measured yet. The prototype measures it on a sample the owner reads.
 
 ## Prototype
 
-Before any of this is built, a prototype shows whether references help enough. Nothing is shipped.
+Before any lookup is built into generation, the prototype shows whether references help enough. It runs as a script (`scripts/references-prototype.mjs`). It composes the German module's request for a key as generation does, adds the references block and the facet instructions above, and sends it to Haiku 5.5 through Go, one sample per key. The prompt wording lives in the script until step 7 moves it into the catalog, so no shipped prompt changes. It uses the golden set's dev split (132 items) and the calibration set's dev cards. The golden test split and the calibration held-out part are kept for step 4.
 
-1. **Synonyms and antonyms** from OpenThesaurus, within its API's limits: German's calibration cards with a synonyms or antonyms fault, and as many that pass. Haiku writes the facet from the entries; the new facets are graded against DWDS by hand, as in step 2.
-2. **Etymology** from Wiktionary, looked up by the selection in its own language: German calibration cards with a German key, and foreign keys such as *window*, *refrigerator*, 经济 and тоска. The facet is judged only for agreeing with its entry, not for being true (owner, 2026-11-27): step 3 showed even Opus cannot verify an etymology from memory. A card says what the entry says and adds nothing; no entry means no etymology. Where the facet and its entry disagree, a person checks it in a browser. No script fetches DWDS.
+1. **Coverage and speed.** For every golden and calibration key, each source's `found`, `none` or `failed`, per facet, with the time each request took (median and 95th percentile) and the requests per card. This gives the share of words with no entry, which sets how much the "without reference" case matters.
+2. **Inflection.** Every dev item with a German noun, verb or adjective, both ways ((a) and (b)), scored against the golden references by the step 1 scorer. Because those references came from Wiktionary, every mismatch is listed with its cause: the parser, a dispute the code didn't decide as the golden set did, or a page changed since the draft.
+3. **Etymology.** Every dev key, German and foreign. The judge, given the entries, rates whether each etymology agrees with its entry and adds nothing. The owner reads 20 of them, chosen at random and including at least 5 foreign ones, and marks each as agreeing or not.
+4. **Synonyms and antonyms.** A script checks that every listed word is in the entries' lists. The judge checks that each fits the card's meaning. The calibration dev cards whose synonyms or antonyms are labelled fail are rerun (6 and 5 in step 3's dev report, before D374 changed some foreign cards' labels), and so are as many that passed.
+5. **Reading.** The owner reads 10 whole cards for how they read to a learner.
 
-3. **Inflection** from the Wiktionary tables: the golden set's German nouns, verbs and adjectives. The step 1 scorer checks every form against the golden references, so no hand grading is needed.
+**Worth building if:**
 
-**Worth building if:** inflection from a table matches the golden references on at least 98% of forms where the table exists; the etymology says what its entry says on at least 90% of the cards, with no fact the entry lacks; the synonyms and antonyms pass on at least 90% of the former fails, with no former pass now failing; and the text reads well for a learner (the owner checks a sample).
+- inflection by the better of (a) and (b) matches the golden references on at least 98% of forms where Wiktionary has a table, with no mismatch the parser causes;
+- at least 90% of etymologies agree with their entry, with no added fact, and the judge's call matches the owner's on at least 18 of the 20;
+- no synonym or antonym is missing from the entries' lists, at least 90% of the former fails now pass, and no former pass now fails;
+- the owner finds the cards read well.
 
-**Also measured:** how often a selection has no entry (Wiktionary has no etymology for many words), which sets how much the "without reference" difficulty matters.
+A bar that is missed is reported with its numbers. The owner then decides whether that facet stays assisted.
+
+## Tasks
+
+1. **Stop the DWDS fetch.** `golden:draft --check` stops reading dwds.de. It prints the cells to compare by hand, with each word's DWDS link. The quality-gate page and the step 1 plan say so.
+2. **The Wiktionary lookup**, `src/server/references/wiktionary.mjs`, with the parsing from `scripts/wiktionary.mjs` and `golden-draft.mjs`, the User-Agent, the time limit, the test-run cache and recorded fixtures. The two scripts then import it.
+3. **The OpenThesaurus copy:** the migration, `npm run references:openthesaurus`, the pinned date and hash, the licence and credit file, and `openthesaurus.mjs`, with a small fixture for tests.
+4. **The privacy row** in the code standards, and its test: a lookup's requests carry only the selection and the User-Agent.
+5. **The judge's references:** `--reference all` gives the judge every source's entries for the selection, in place of step 3's German-only etymology.
+6. **The prototype script,** then the runs above, the report, and the owner's 20 etymologies and 10 cards.
+7. **Results** written into this plan, and the master plan updated with what step 4 runs.
+8. `npm run check`, `npm test`, and the database tests for the migration.
+
+Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1 to 5 (the lookups, no change to generation) and one for the prototype and its results.
+
+## Check
+
+- Each lookup returns `found`, `none` or `failed` for a recorded page in its tests, and no test reaches the network.
+- The privacy test fails if a lookup sends anything but the selection and the User-Agent.
+- The OpenThesaurus tables load from the pinned dump, and the import refuses a dump whose hash differs.
+- No script fetches dwds.de: a search of `scripts/` and `src/` for the host finds only links shown to a person.
+- The prototype's report gives each number above, and this plan records whether each bar was met.
 
 ## What this step hands on
 
-- Step 4 runs Haiku with and without references on every assisted facet, and decides whether the picker is needed ([master plan](README.md#is-the-picker-still-needed)).
+- Step 4 runs Haiku with every reference on the whole golden set, and decides whether the picker is needed ([master plan](README.md#is-the-picker-still-needed)).
 - Steps 5 and 6 run only if it is.
-- Step 7 builds the lookups into generation, and the picker or the per-facet fix step 4 calls for.
+- Step 7 builds the lookups into generation: the request, the `entry` field, inflection by (a) or (b), dropping an etymology in another language, Retry on a failed lookup, the credit on the card, and the rubric change.
 
-## Open questions for the owner
+## Defaults taken
 
-1. Will you write to the BBAW? It no longer blocks anything.
+- **The OpenThesaurus copy lives in PostgreSQL,** loaded by a script from the pinned dump, and is not committed to git. The server already runs PostgreSQL, so no second database engine is added, and the 22 MB of data stays out of the repository. A read-only SQLite file through `node:sqlite` would also work.
+- **A foreign selection's etymology, synonyms and antonyms come from en.wiktionary,** as the [selection facets plan](../selection-facets.md) says, not from that language's own Wiktionary. One source, one parser, and the widest coverage.
+- **Both sources' lists are given** for German synonyms and antonyms when both have one.
+- **Wiktionary facets link to their page** as their credit.
+- **2 seconds per request,** up to 6 language sections and 1,500 characters each from en.wiktionary, and 8 words for a copied run.
+- **One sample per key** in the prototype. Step 4 measures the spread.
+- **The owner reads 20 etymologies and 10 cards.**
 
-## Draft message to the BBAW (German)
+## Owner answers
 
-> Betreff: Anfrage zur Nutzung des Etymologischen Wörterbuchs (Pfeifer) in einem nichtkommerziellen Vokabeltrainer
->
-> Sehr geehrte Damen und Herren,
->
-> ich entwickle Vocabularium, eine nichtkommerzielle Browser-Erweiterung zum Vokabellernen. Nutzerinnen und Nutzer markieren ein Wort auf einer Webseite und erhalten eine Lernkarte, unter anderem mit einer kurzen Wortgeschichte. Diese Wortgeschichten erzeugt derzeit ein Sprachmodell, das dabei häufig Herkünfte erfindet.
->
-> Ich möchte die Wortgeschichte stattdessen auf das Etymologische Wörterbuch des Deutschen stützen. Der Eintrag diente dem Modell nur als Quelle; in der Karte stünde eine kurze, eigenständig formulierte Fassung mit vollständiger Quellenangabe. Daher frage ich:
->
-> 1. Darf die Erweiterung beim Erstellen einer Karte den Etymologie-Abschnitt des betreffenden Wortes abrufen und so verwenden?
-> 2. Falls nicht: Gibt es eine Lizenz oder einen Datenexport (etwa die TEI-Fassung) des Etymologischen Wörterbuchs für eine solche Nutzung, und zu welchen Bedingungen?
-> 3. Dürfen wir zur Prüfung unserer eigenen Testkarten einige Hundert Einträge automatisiert abrufen? Die Ergebnisse werden nicht veröffentlicht.
->
-> Die Abfragen wären gering: ein Abruf pro gespeichertem Wort, zum Zeitpunkt des Speicherns. Gern beschreibe ich das Vorhaben genauer.
->
-> Mit freundlichen Grüßen
-> <Name>
+- 2026-11-26: references are looked up live; with no entry, there is no etymology.
+- 2026-11-27: facets describe the selection (D374); etymology is checked against its entry, not for truth.
+- 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API.

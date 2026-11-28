@@ -34,7 +34,7 @@ Both need two things we do not have yet: per-facet quality numbers we can trust,
 - A content check compares each assisted facet with its reference and flags long word-for-word runs.
 - The judge is given the reference too, and checks the card against it instead of against its own memory.
 
-**Live lookups** (owner, 2026-11-26). Each card looks its selection up in the source at generation time, with a short time limit, so the cards always use the source's current entry and nothing is copied onto the computer. The selected word, never the user's sentence, goes to the source; the privacy rules in the code standards say so. A lookup that times out counts as "no entry found".
+**Live lookups** (owner, 2026-11-26). Each card looks its selection up in Wiktionary at generation time, with a short time limit, so the cards always use the current entry. OpenThesaurus is the exception: its API requires a contact in every request, so it is a local copy, pinned by date and hash (owner, 2026-11-28). The selected word and a User-Agent naming the repository, never the user's sentence, go to Wiktionary; the privacy rules in the code standards say so. A lookup that times out counts as failed, kept apart from "no entry found" so Retry can try it again ([step 3b](03b-references.md#the-lookups)).
 
 **When no entry is found.** Synonyms and antonyms are written by the model the "without reference" difficulty calls for. Etymology is left out (the rubric already accepts a missing etymology when the history is unknown), because a confident invented history is the fault this solves (owner, 2026-11-26).
 
@@ -67,8 +67,8 @@ Decided by the owner on 2026-11-28: the picker is built only if the evidence sti
   The graded-card counts show where faults occur, not how often, because those cards were chosen partly for their faults. Only the scorer's numbers are rates.
 - **Sources for references** (2026-11-26):
   - **Etymology:** Wiktionary for now (CC BY-SA, through the MediaWiki API): free to use with credit, but less reliable than Pfeifer. Pfeifer's Etymologisches Wörterbuch, read on DWDS, is better, but its rights lie with the BBAW, and DWDS's terms allow automated queries or any reuse only with explicit permission. DWDS has no etymology API.
-  - **Synonyms:** OpenThesaurus, under LGPL or CC BY-SA 4.0, free to reuse with a link to openthesaurus.de, with its own downloads.
-  - **Antonyms:** OpenThesaurus has some; Wiktionary has more. Not yet checked.
+  - **Synonyms:** OpenThesaurus, under LGPL or CC BY-SA 4.0, free to reuse with a link to openthesaurus.de, with its own downloads. On 60 common German words (2026-11-28) it had synonyms for 59, the German Wiktionary for 48.
+  - **Antonyms:** the German Wiktionary had antonyms for 47 of the 60 words, OpenThesaurus for 22.
 - **Go's strongest models**, on the Artificial Analysis Intelligence Index (ModelGrep, November 2026): Gemini 4 Argon 50.4, Kimi K3.1 Pro 46.5, Qwen4 Max 42.9, then Haiku 5.5 at 36.5. Opus 5.5 scores 59.1.
 
 ## Decisions taken (owner)
@@ -81,12 +81,13 @@ Decided by the owner on 2026-11-28: the picker is built only if the evidence sti
 6. **Argon is the audit model** (2026-11-25). Gemini 4 Argon replaces GPT-6 Luna as the second judge, which only informs.
 7. **Two pillars** (2026-11-26). The model picker and references. Etymology, synonyms and antonyms use references as an aid; a reference is never copied into a card.
 8. **The judge signs in with the owner's Claude plan** (2026-11-26), through `claude setup-token`.
-9. **Live lookups** (2026-11-26). References are looked up at generation time, not kept as local data.
+9. **Live lookups** (2026-11-26). References are looked up at generation time, not kept as local data; OpenThesaurus, whose API needs a contact, is the one local copy (2026-11-28).
 10. **When no entry is found** (2026-11-26). Synonyms and antonyms are written by the model their "without reference" difficulty calls for; etymology is left out.
-11. **Wiktionary for etymology, for now** (2026-11-26). Development does not wait for the BBAW; Pfeifer replaces Wiktionary only if they give permission.
+11. **Wiktionary for etymology** (2026-11-26; 2026-11-28: no letter to the BBAW, so Pfeifer is not used and no script fetches DWDS).
 12. **Facets describe the selection** (2026-11-27, [D374](../../decisions/d374-selection-facets.md)), in every language module. The "grammar word" is gone; grammar facets appear only when the selection is in the module's language; Pronunciation leaves the language modules.
 13. **Etymology is checked against its entry, not for truth** (2026-11-27). Step 3 showed even Opus cannot verify an etymology from memory.
 14. **The picker only on evidence** (2026-11-28). Inflection becomes a reference, and step 4 decides whether the picker is built ([above](#is-the-picker-still-needed)).
+15. **Sources and terms for references** (2026-11-28, [step 3b](03b-references.md#terms-credit-and-privacy-owner-2026-11-28)). The Wiktionary User-Agent names the repository as its contact; a cache for test runs only; OpenThesaurus as a local copy; no share-alike on cards, which credit their source with a visible link.
 
 ## German first
 
@@ -120,6 +121,6 @@ Build these as scripts, not one-off runs. Each step's plan says which one it bui
 - A golden-set coverage report, and a scorer that checks the closed facets (article, declension, conjugation, comparison, case) against reference answers (step 1).
 - Calibration cards graded per criterion, with missed fails counted per criterion, a structure test, and a review file for the messy cards (step 2).
 - Calibration that reports held-out agreement and pass/weak agreement, a judge adapter for headless Claude Code, and output files named so that parallel runs cannot overwrite each other (step 3).
-- A live lookup per source that finds a selection's entries, with a time limit (step 3b).
+- A lookup per source that finds a selection's entries (Wiktionary live with a time limit, OpenThesaurus from its local copy), a cache for test runs, and a prototype script (step 3b).
 - A bench script that takes the model, effort, sample count and references on or off, and records tokens, time and cost per card (step 4).
 - A per-criterion and per-facet report across runs (`.data/bench/opus/compare.mjs` is the sketch) (step 4).
