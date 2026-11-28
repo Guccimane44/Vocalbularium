@@ -5,6 +5,7 @@
 //        npm run references:prototype -- generate [--fill model|code] [--part golden|calibration] [--limit <n>]
 //        npm run references:prototype -- lists <golden run .json>
 //        npm run references:prototype -- review <golden run .json> <judge run .json>
+//        npm run references:prototype -- origins <golden run .json>
 //   Looks up every golden and calibration key of German in every source and
 //   reports, per source and facet, how often it has an entry, and how fast it
 //   answered. Wiktionary's answers are kept under .data/references/ (a rerun
@@ -349,9 +350,55 @@ async function review() {
   console.log(`${sample.length} etymologies (${foreign.length} foreign) and 10 cards. Wrote ${out}.`);
 }
 
+/**
+ * The ways an entry may write an origin: Urgermanisch as urgermanisch, germanisch,
+ * Proto-Germanic; Altfranzösisch as altfranzösisch, afr., Old French.
+ * @param {string} name @param {Record<string, string[]>} names
+ */
+function namesOf(name, names) {
+  const prefixes = /** @type {[string, string][]} */ ([['urwest', 'proto-west '], ['urindo', 'proto-indo'], ['ur', 'proto-'], ['alt', 'old '], ['mittel', 'middle '], ['früh', 'early '], ['spät', 'late ']]);
+  const [prefix, english] = prefixes.find(([each]) => name.startsWith(each) && name.length > each.length + 3) ?? ['', ''];
+  const base = prefix ? name.slice(prefix.length) : name;
+  const baseNames = [base, base.replace(/isch$/, ''), ...(names[base] ?? [])];
+  return [name, name.replace(/isch$/, ''), ...(names[name] ?? []), ...baseNames, ...(english ? (names[base] ?? []).map(each => english + each) : [])];
+}
+
+/**
+ * Whether every language a card's etymology names in its origins appears in
+ * the entry it was written from: a check that needs no judge. "Althochdeutsch"
+ * is found as althochdeutsch, ahd. or Old High German.
+ */
+async function origins() {
+  const [file] = process.argv.slice(3);
+  if (!file) throw new Error('Usage: npm run references:prototype -- origins <golden run .json>');
+  const run = JSON.parse(await readFile(file, 'utf8'));
+  const NAMES = /** @type {Record<string, string[]>} */ ({ althochdeutsch: ['ahd', 'old high german'], mittelhochdeutsch: ['mhd', 'middle high german'], mittelniederdeutsch: ['mnd', 'middle low german'], altenglisch: ['old english'], mittelenglisch: ['middle english'], germanisch: ['proto-germanic', 'urgermanisch', 'gemeingermanisch'], indogermanisch: ['proto-indo-european', 'indoeuropäisch'], lateinisch: ['latin', 'lat'], griechisch: ['greek', 'altgriechisch'], latein: ['latin', 'lat'], nordisch: ['norse'], westgermanisch: ['west germanic'], normannisch: ['norman'], anglonormannisch: ['anglo-norman'], französisch: ['french', 'altfranzösisch'], englisch: ['english'], italienisch: ['italian'], spanisch: ['spanish'], niederländisch: ['dutch', 'mittelniederländisch'], arabisch: ['arabic'], türkisch: ['turkish'], japanisch: ['japanese'], chinesisch: ['chinese'], russisch: ['russian'], gotisch: ['gothic'] });
+  let checked = 0;
+  const outside = /** @type {string[]} */ ([]);
+  for (const result of run.results.filter((/** @type {any} */ each) => each.json && !each.error && each.facets?.includes('etymology') && Number(each.json.core.entry ?? 0) > 0)) {
+    const references = await referencesFor(result.key.trim().replace(/^(der|die|das|sich)\s+/i, ''), null, false);
+    const entry = /** @type {any} */ (references.entries[Number(result.json.core.entry) - 1]);
+    if (!entry?.etymology) continue;
+    checked++;
+    const text = entry.etymology.toLowerCase();
+    const missing = (/** @type {string[]} */ (result.json.facets.etymology.origins ?? [])).filter(origin => {
+      const name = origin.toLowerCase();
+      // The selection's own language ("Deutsch" for a German formation) an entry need not say.
+      if (name === 'deutsch' || name === 'neuhochdeutsch' || name === String(result.json.core.language).toLowerCase()) return false;
+      return !namesOf(name, NAMES).some(each => text.includes(each));
+    });
+    if (missing.length) outside.push(`${result.key}: ${missing.join(', ')}`);
+  }
+  const lines = [`# Origins against their entries: ${file}`, '', `Every origin named in the entry on ${pct(checked - outside.length, checked)} of the cards with an entry's etymology.`, '', ...outside.map(line => `- ${line}`), ''];
+  const out = file.replace(/\.json$/, '-origins.md');
+  await writeFile(out, lines.join('\n'));
+  console.log(`${lines[2]}\n${outside.join('\n')}\nWrote ${out}.`);
+}
+
 const [command] = process.argv.slice(2);
 if (command === 'coverage') await coverage();
 else if (command === 'generate') await generate();
 else if (command === 'lists') await lists();
 else if (command === 'review') await review();
+else if (command === 'origins') await origins();
 else throw new Error('Usage: npm run references:prototype -- coverage | generate | lists | review (see the head of scripts/references-prototype.mjs)');

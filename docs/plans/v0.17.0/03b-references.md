@@ -93,6 +93,8 @@ Before any lookup is built into generation, the prototype shows whether referenc
 - no synonym or antonym is missing from the entries' lists, at least 90% of the former fails now pass, and no former pass now fails;
 - the owner finds the cards read well.
 
+The second bar's "the judge's call matches the owner's on at least 18 of the 20" is replaced by the origins check (owner, 2026-11-28).
+
 A bar that is missed is reported with its numbers. The owner then decides whether that facet stays assisted.
 
 ## Prototype results (2026-11-28)
@@ -138,7 +140,8 @@ Haiku 5.5 through Go, one sample per key, on the golden set's 132 dev items, twi
   - *Fernwhe*: an etymology with no entry.
   - した: the etymology of する.
 - **20 weak:** most are faithful but thin. About 4 add a claim the entry lacks (*anfangen*, *schwimmen*, *serendipity*, Dirne), which this plan's rule counts as a fail. So about 116 of 124 (94%) agree with their entry and add nothing, above the 90% bar.
-- **Your 20:** whether the judge's calls match yours waits for your reading.
+- **The judge decides agreement, not the owner** (owner, 2026-11-28: "I'm not an expert on etymology. I have to trust the judge"). Checking that a text says what its entry says is a reading task, not a memory one, so this is a fitter job for the judge than truth was in step 3. The 20-etymology sample is dropped.
+- **A mechanical check beside it.** `npm run references:prototype -- origins <run>` checks that every language a card names in its origins appears in the entry it was written from, with German and English names and their prefixes matched (Urgermanisch, Proto-Germanic). The selection's own language is not required. It passes 88 of 91 cards. Of the 3 it flags, 2 are false alarms (Kaffee's entry says *aus den Niederlanden*; the second See entry refers to the first). The third is real: *zerbrechen*'s card adds an Old High German stage (*zibrëhhan*) its entry lacks, and the judge passed it, because the fact is true. **So the judge still leans on its memory,** and step 7 adds this check to the gate as a content check with the reference, beside the judge.
 
 **4. Synonyms and antonyms**
 
@@ -149,7 +152,7 @@ Haiku 5.5 through Go, one sample per key, on the golden set's 132 dev items, twi
   - Of the 6 former passes, 4 still pass and 2 errored.
   - Every synonym and antonym came from a list.
 
-**5. Reading:** waits for you.
+**5. Reading:** the owner reads the 10 whole cards for how they read to a learner, which needs no expertise in etymology.
 
 **Errors.** 8 of the 132 code-filled cards and 3 of the 12 calibration cards came back unusable:
 - 4 an etymology with empty origins, where the prompt said to leave it out;
@@ -200,4 +203,5 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 
 - 2026-11-26: references are looked up live; with no entry, there is no etymology.
 - 2026-11-27: facets describe the selection (D374); etymology is checked against its entry, not for truth.
+- 2026-11-28: the owner relies on the judge for whether an etymology agrees with its entry, with the origins check beside it.
 - 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API. For a foreign selection, both Wiktionaries are measured and the coverage run decides which comes first. A card on a foreign selection hides the headings of the facets it leaves out; step 7 does it in the same `screens-changed` PR as the credit links.
