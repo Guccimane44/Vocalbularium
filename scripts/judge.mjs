@@ -139,7 +139,8 @@ export function referenceWord({ key, card }) {
 async function referencesOf(word, database) {
   const cache = process.env.VOCABULARIUM_REFERENCE_CACHE ?? '.data/references';
   const wiktionary = await lookUp(word, { cache, timeoutMs: 15000 });
-  const thesaurus = database ? await lookUpOpenThesaurus(word, database) : { status: 'none', senses: [] };
+  // OpenThesaurus lists lemmas: an inflected form is looked up as the lemma Wiktionary found.
+  const thesaurus = database ? await lookUpOpenThesaurus(wiktionary.de.lemma ?? word, database) : { status: 'none', senses: [] };
   const found = { de: wiktionary.de.status, en: wiktionary.en.status, openthesaurus: thesaurus.status };
   const entries = { de: wiktionary.de.entries, en: wiktionary.en.entries };
   const any = entries.de.length || entries.en.length || thesaurus.senses.length;
