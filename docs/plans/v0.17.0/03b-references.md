@@ -91,7 +91,7 @@ Before any lookup is built into generation, the prototype shows whether referenc
 - inflection by the better of (a) and (b) matches the golden references on at least 98% of forms where Wiktionary has a table, with no mismatch the parser causes;
 - at least 90% of etymologies agree with their entry, with no added fact, and the judge's call matches the owner's on at least 18 of the 20;
 - no synonym or antonym is missing from the entries' lists, at least 90% of the former fails now pass, and no former pass now fails;
-- the owner finds the cards read well.
+- the cards read well (the judge's German and Examples criteria, owner, 2026-11-28).
 
 The second bar's "the judge's call matches the owner's on at least 18 of the 20" is replaced by the origins check (owner, 2026-11-28).
 
@@ -152,7 +152,7 @@ Haiku 5.5 through Go, one sample per key, on the golden set's 132 dev items, twi
   - Of the 6 former passes, 4 still pass and 2 errored.
   - Every synonym and antonym came from a list.
 
-**5. Reading:** the owner reads the 10 whole cards for how they read to a learner, which needs no expertise in etymology.
+**5. Reading:** left to the judge (owner, 2026-11-28: "Trust the judge"). Its German and Examples criteria cover how a card reads. On the code-filled run, it fails German on 12 of 124 judged cards and Examples on 10, without saying whether the references caused any of it; step 4 compares the same criteria with and without references.
 
 **Errors.** 8 of the 132 code-filled cards and 3 of the 12 calibration cards came back unusable:
 - 4 an etymology with empty origins, where the prompt said to leave it out;
@@ -161,7 +161,7 @@ Haiku 5.5 through Go, one sample per key, on the golden set's 132 dev items, twi
 
 Step 7's prompt has to say how to leave a facet out, and code must not fill an empty table.
 
-**So far.** The references help most on etymology, from 27 fails in 84 graded cards to about 8 in 124 by the plan's rule, and help on inflection. They hold synonyms and antonyms to their lists on 9 cards in 10. Inflection and the lists miss their bars, for reasons step 7 can fix: decisions for alternatives, and a rule for inflected forms of a listed word. The owner's reading decides whether the text reads well.
+**So far.** The references help most on etymology, from 27 fails in 84 graded cards to about 8 in 124 by the plan's rule, and help on inflection. They hold synonyms and antonyms to their lists on 9 cards in 10. Inflection and the lists miss their bars, for reasons step 7 can fix: decisions for alternatives, and a rule for inflected forms of a listed word. Whether the text reads well is left to the judge's German and Examples criteria, which step 4 compares with and without references.
 
 ## Tasks
 
@@ -203,5 +203,5 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 
 - 2026-11-26: references are looked up live; with no entry, there is no etymology.
 - 2026-11-27: facets describe the selection (D374); etymology is checked against its entry, not for truth.
-- 2026-11-28: the owner relies on the judge for whether an etymology agrees with its entry, with the origins check beside it.
+- 2026-11-28: the owner relies on the judge for whether an etymology agrees with its entry, with the origins check beside it, and for how the cards read.
 - 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API. For a foreign selection, both Wiktionaries are measured and the coverage run decides which comes first. A card on a foreign selection hides the headings of the facets it leaves out; step 7 does it in the same `screens-changed` PR as the credit links.
