@@ -2,7 +2,7 @@
 
 Scope agreed in the [master plan](README.md) (owner, 2026-11-26). Full plan written on 2026-11-28, after the owner settled every source question.
 
-The second pillar. Etymology, synonyms, antonyms and German inflection are written with a dictionary entry beside the request, as facts for the model to draw on. A reference is never copied into a card. This step builds the lookups for those facets and a prototype showing how much a reference helps, so step 4 can measure Haiku with every reference and decide whether the picker is needed ([master plan](README.md#is-the-picker-still-needed)). Building the lookups into generation is step 7's work; nothing here changes what a user's card gets.
+The second pillar. Etymology, synonyms, antonyms and German inflection are written with a dictionary entry beside the request, as facts for the model to draw on. A reference is never copied into a card. This step builds the lookups for those facets and a prototype showing how much a reference helps, so the next steps can build them into generation and measure them ([master plan](README.md#routing-by-lookup)). Building the lookups into generation is step 4's work (step 7's until the master plan was rewritten on 2026-11-29); nothing here changes what a user's card gets.
 
 ## What we start from
 
@@ -171,7 +171,7 @@ Step 7's prompt has to say how to leave a facet out, and code must not fill an e
 4. **The code standards:** the privacy row and its test (a lookup's requests carry only the selection and the User-Agent), and a note on the "no generated content is cached" row that reference data and the test-run cache are not generated content.
 5. **The judge's references:** `--reference all` gives the judge every source's entries for the selection, in place of step 3's German-only etymology.
 6. **The prototype script,** then the runs above, the report, and the owner's 20 etymologies and 10 cards.
-7. **Results** written into this plan, and the master plan updated with what step 4 runs.
+7. **Results** written into this plan, and the master plan updated with what comes next.
 8. `npm run check`, `npm test`, and the database tests for the migration.
 
 Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1 to 5 (the lookups, no change to generation) and one for the prototype and its results.
@@ -186,9 +186,10 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 
 ## What this step hands on
 
-- Step 4 runs Haiku with every reference on the whole golden set, and decides whether the picker is needed ([master plan](README.md#is-the-picker-still-needed)).
-- Steps 5 and 6 run only if it is.
-- Step 7 builds the lookups into generation: the request, the `entry` field, inflection by (a) or (b), dropping an etymology in another language, Retry on a failed lookup, the credit on the card, hiding a foreign card's empty facet headings (owner, 2026-11-28), and the rubric change.
+Since the master plan was rewritten on 2026-11-29 ([routing by lookup](README.md#routing-by-lookup)):
+
+- [Step 4](04-generation.md) builds the lookups into generation: the request, the `entry` field, inflection filled by code with rules for alternatives, the gate's checks with the reference, Retry on a failed lookup, the credit on the card, and the routing to Argon when a needed lookup finds nothing.
+- [Step 5](05-measure.md) measures Haiku with every reference on the whole golden set, and Haiku against Argon on the cards whose lookups miss.
 
 ## Defaults taken
 
@@ -196,7 +197,7 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 - **Both sources' lists are given** for German synonyms and antonyms when both have one.
 - **Wiktionary facets link to their page** as their credit.
 - **2 seconds per request,** up to 6 language sections and 1,500 characters each from a Wiktionary page, and 8 words for a copied run.
-- **One sample per key** in the prototype. Step 4 measures the spread.
+- **One sample per key** in the prototype. Step 5 measures the spread.
 - **The owner reads 20 etymologies and 10 cards.**
 
 ## Owner answers
@@ -204,4 +205,4 @@ Tasks 1 to 4 can run in parallel; tasks 5 and 6 need 2 and 3. One PR for tasks 1
 - 2026-11-26: references are looked up live; with no entry, there is no etymology.
 - 2026-11-27: facets describe the selection (D374); etymology is checked against its entry, not for truth.
 - 2026-11-28: the owner relies on the judge for whether an etymology agrees with its entry, with the origins check beside it, and for how the cards read.
-- 2026-11-28: inflection becomes a reference, and the picker is built only if step 4 needs it. The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API. For a foreign selection, both Wiktionaries are measured and the coverage run decides which comes first. A card on a foreign selection hides the headings of the facets it leaves out; step 7 does it in the same `screens-changed` PR as the credit links.
+- 2026-11-28: inflection becomes a reference, and the picker is built only if the next measurement needs it (replaced on 2026-11-29 by routing by lookup). The Wiktionary User-Agent names the repository as its contact. There is a cache for test runs only. No letter to the BBAW. No share-alike on cards, with a visible link as credit. OpenThesaurus is a local copy, not the API. For a foreign selection, both Wiktionaries are measured and the coverage run decides which comes first. A card on a foreign selection hides the headings of the facets it leaves out; step 7 does it in the same `screens-changed` PR as the credit links.

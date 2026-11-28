@@ -1,58 +1,50 @@
-# v0.17.0 master plan: better cards from two pillars, a model picker and references
+# v0.17.0 master plan: better cards from references, with a stronger model where they are missing
 
 Each step has its own plan in this folder. A step's plan is written in full when the step starts; until then its file holds the scope agreed here.
 
+**Rewritten on 2026-11-29** (owner): the model picker gave way to routing by lookup. Steps 1 to 3b are done and stay as they were. Steps 4 to 7 (a per-facet baseline, a three-model benchmark, a difficulty table and the picker) became two steps: build the references and the routing into generation, then measure them. Steps 8 and 9 keep their numbers. The old steps' scope is in this file's history.
+
 ## Why
 
-Generation quality depends on which facets a card has. Some facets need knowledge a small model lacks: etymology, German inflection forms, and the grammar tip's claims. Others do not, such as the article. The goal is to give each card the cheapest setup that writes all of its facets well.
+Generation quality depends on which facets a card has. Some facets need knowledge a small model lacks: etymology, German inflection forms, synonyms of the right sense, and the grammar tip's claims. The goal is to write every facet well at the lowest cost.
 
-Two pillars get us there (owner, 2026-11-26):
+**References do most of it** ([step 3b](03b-references.md#prototype-results-2026-11-28)). Etymology, synonyms, antonyms and German inflection are written from a dictionary entry beside the request, never copied into the card. In the prototype, Haiku with references cut etymology fails from 27 in 84 graded cards to about 8 in 124, and declension fails from 10 of 45 to 3 of 44.
 
-1. **The model picker**, only if step 4 shows it is still needed (owner, 2026-11-28; see [is the picker still needed?](#is-the-picker-still-needed)). Each facet gets a difficulty, and a card goes to the cheapest model that handles its hardest facet.
-2. **References.** Etymology, synonyms, antonyms and German inflection are written with a dictionary entry beside the request. The entry is a reference the model reads for facts. It is never copied into the card.
+**A stronger model covers what references miss** (owner, 2026-11-29). When a lookup the card needs finds nothing, the card goes to Gemini 4 Argon on Go instead of Haiku. That is one fallback, decided by a fact known before the request, instead of a difficulty for every facet.
 
-Both need two things we do not have yet: per-facet quality numbers we can trust, and a judge that can tell a plausible fault from a correct answer. Steps 1 to 3 build those.
+## How a card is made
 
-## How the pillars fit together
+1. **The word to look up is the selection** ([D374](../../decisions/d374-selection-facets.md)), whatever its language, so it is known before generation.
+2. **Look up references:** the German and the English Wiktionary live, and OpenThesaurus from its local copy ([step 3b](03b-references.md#the-lookups)). Each lookup finds an entry, none, or fails.
+3. **Choose the model** by [the routing rule](#routing-by-lookup).
+4. **Generate, in one request:** the references go into the request as numbered facts, the core names the entry it describes, and the German forms are filled by code from that entry's table.
+5. **Check:** the gate's content checks with the references (the origins check, no word-for-word copy, no synonym outside its lists), then the judge given the entries.
 
-**References come first, and the picker is measured on top of them.** A reference changes how hard a facet is. Measured without one, etymology looks hard, and every card would go to the expensive model for that one facet. So a facet's difficulty is measured *with its reference*, and the picker reads that difficulty.
+**Reference, not copy.** The prompt says to take facts from the entry and write the card's own plain German, adding nothing the entry lacks. The judge checks agreement with the entry, not truth (owner, 2026-11-27).
 
-**A facet with a reference has two difficulties**: with a reference, and without one, for words the source does not cover. The picker uses whichever applies to the card in hand.
+**Live lookups** (owner, 2026-11-26). Each card looks its selection up in Wiktionary at generation time, with a short time limit, so the cards always use the current entry. OpenThesaurus is the exception: its API requires a contact in every request, so it is a local copy, pinned by date and hash (owner, 2026-11-28). The selected word and a User-Agent naming the repository, never the user's sentence, go to Wiktionary; the privacy rules in the code standards say so.
 
-**One card, step by step:**
+**When no entry is found,** etymology is left out (owner, 2026-11-26): a confident invented history is the fault references solve, and a stronger model invents them too (Argon failed 10 of 22 graded etymologies in step 1).
 
-1. **The word to look up is the selection** (owner, 2026-11-27, [selection facets](../selection-facets.md)). Every facet describes the selection itself, so the word is known before generation, whatever its language.
-2. **Look up references** for that word in its own language's source: etymology from that language's Wiktionary entry, synonyms and antonyms (OpenThesaurus covers only German selections). Each lookup finds an entry or none.
-3. **Pick the model.** The card's difficulty is its hardest facet, an assisted facet counting at its "with reference" difficulty when an entry was found and at its "without" difficulty when not. The cheapest model that handles that difficulty writes the card.
-4. **Generate.** The references go into the request as facts to draw on.
+## Routing by lookup
 
-**One request.** Since the word to look up is the selection, every lookup runs before generation and the card is one request, as today. (Until 2026-11-27 a foreign selection's facets described a German "grammar word" that existed only after the core was written, which needed a second request; that rule is gone.)
+Owner, 2026-11-29: "if there is a lookup then it is great. If there is no such a lookup, we use stronger model." Argon is the stronger model.
 
-**Reference, not copy.**
+**The rule.** A card goes to Argon when a lookup it needs found nothing, or failed:
 
-- The prompt says to take facts from the reference and write in plain German of the card's own.
-- A content check compares each assisted facet with its reference and flags long word-for-word runs.
-- The judge is given the reference too, and checks the card against it instead of against its own memory.
+| Selection | Needed lookups | Share missing (step 3b coverage) |
+| --- | --- | --- |
+| German noun, verb or adjective | its inflection table, and a synonym list in OpenThesaurus or the German Wiktionary | table 11%, synonyms 4% |
+| German, another part of speech | a synonym list | 4% |
+| Foreign | a synonym list in the English or German Wiktionary | about 51% |
 
-**Live lookups** (owner, 2026-11-26). Each card looks its selection up in Wiktionary at generation time, with a short time limit, so the cards always use the current entry. OpenThesaurus is the exception: its API requires a contact in every request, so it is a local copy, pinned by date and hash (owner, 2026-11-28). The selected word and a User-Agent naming the repository, never the user's sentence, go to Wiktionary; the privacy rules in the code standards say so. A lookup that times out counts as failed, kept apart from "no entry found" so Retry can try it again ([step 3b](03b-references.md#the-lookups)).
+- **Etymology does not route.** With no entry, there is no etymology on any model.
+- **Antonyms do not route** for now: a third of German words have no antonym list, and sending those cards to Argon for one small facet would cost more than it gains. Step 5 checks whether Haiku's antonyms fail without a list.
+- **Facets with no lookup** (meaning, examples, simple translation, the grammar tip) stay with whichever model the card goes to. Step 5 shows whether Haiku meets the bar on them.
+- **What the part of speech is** comes from the Wiktionary entries before generation: a German entry that is a noun, verb or adjective needs a table.
+- **A facet's Retry** looks the selection up again and routes by the same rule.
 
-**When no entry is found.** Synonyms and antonyms are written by the model the "without reference" difficulty calls for. Etymology is left out (the rubric already accepts a missing etymology when the history is unknown), because a confident invented history is the fault this solves (owner, 2026-11-26).
-
-## Is the picker still needed?
-
-Decided by the owner on 2026-11-28: the picker is built only if the evidence still calls for it.
-
-**Why it may not be.** The picker exists to send cards with hard facets to a stronger model. Since 2026-11-27 the hard facets have mostly gone:
-
-- **Etymology** is written from a Wiktionary entry and checked only for agreeing with it, so any model that summarises faithfully can write it.
-- **Inflection** (article, declension, conjugation, comparison) now appears only on a German selection ([D374](../../decisions/d374-selection-facets.md)). Its forms have one right answer, and Wiktionary has tables for them, so they become a reference too ([step 3b](03b-references.md)). D32 took the same route on the `claude/german-tables` branch.
-- **What would remain** is the grammar tip, where Haiku states false facts, and whatever step 4 finds.
-
-**The rule.** Step 4 measures Haiku with every reference. Then:
-
-- **Every facet meets the bar** (no fail, at most 10% weak): no picker. Steps 5 to 7 shrink to building the references into generation; step 6 is dropped.
-- **Only one or two facets fall short:** fix those facets instead, by a stronger model for that facet's request alone, a narrower facet, or prompt work. That choice is a decision record in step 7.
-- **Several facets fall short:** the picker as planned, steps 5 to 7.
+**Settled already** (owner, 2026-11-24): no tier cap for users or decks (they get a fixed allowance), no Zen models, and no link to the deferred deck-level effort setting.
 
 ## What we know already
 
@@ -79,19 +71,20 @@ Decided by the owner on 2026-11-28: the picker is built only if the evidence sti
 4. **No tier cap for users or decks** (2026-11-24). Users get a fixed allowance; the picker's cost is ours to manage.
 5. **The older v0.17 plan is deferred** (2026-11-24, [incrementv17.md](../incrementv17.md)): no deck-level effort setting, no reflection, no language expansion in this release.
 6. **Argon is the audit model** (2026-11-25). Gemini 4 Argon replaces GPT-6 Luna as the second judge, which only informs.
-7. **Two pillars** (2026-11-26). The model picker and references. Etymology, synonyms and antonyms use references as an aid; a reference is never copied into a card.
+7. **Two pillars** (2026-11-26). The model picker and references. Etymology, synonyms and antonyms use references as an aid; a reference is never copied into a card. The picker gave way to routing by lookup (decision 16).
 8. **The judge signs in with the owner's Claude plan** (2026-11-26), through `claude setup-token`.
 9. **Live lookups** (2026-11-26). References are looked up at generation time, not kept as local data; OpenThesaurus, whose API needs a contact, is the one local copy (2026-11-28).
 10. **When no entry is found** (2026-11-26). Synonyms and antonyms are written by the model their "without reference" difficulty calls for; etymology is left out.
 11. **Wiktionary for etymology** (2026-11-26; 2026-11-28: no letter to the BBAW, so Pfeifer is not used and no script fetches DWDS).
 12. **Facets describe the selection** (2026-11-27, [D374](../../decisions/d374-selection-facets.md)), in every language module. The "grammar word" is gone; grammar facets appear only when the selection is in the module's language; Pronunciation leaves the language modules.
 13. **Etymology is checked against its entry, not for truth** (2026-11-27). Step 3 showed even Opus cannot verify an etymology from memory.
-14. **The picker only on evidence** (2026-11-28). Inflection becomes a reference, and step 4 decides whether the picker is built ([above](#is-the-picker-still-needed)).
+14. **The picker only on evidence** (2026-11-28). Inflection becomes a reference. Replaced by decision 16.
 15. **Sources and terms for references** (2026-11-28, [step 3b](03b-references.md#terms-credit-and-privacy-owner-2026-11-28)). The Wiktionary User-Agent names the repository as its contact; a cache for test runs only; OpenThesaurus as a local copy; no share-alike on cards, which credit their source with a visible link.
+16. **Routing by lookup, with Argon as the one stronger model** (2026-11-29, [above](#routing-by-lookup)). A card whose needed lookups found something goes to Haiku; one whose lookups found nothing goes to Gemini 4 Argon. The picker, its difficulty table and the three-model benchmark are dropped, and the master plan's steps 4 to 7 become two.
 
 ## German first
 
-Every step runs on the German module first, through to a working picker with references for German. Other modules then repeat the per-module steps (step 9).
+Every step runs on the German module first, through to working references and routing for German. Other modules then repeat the per-module steps (step 9).
 
 ## The loop
 
@@ -99,7 +92,7 @@ golden set → look up references → generate → score closed facets against r
 
 ## Steps
 
-Step 3b was added on 2026-11-26 without renumbering the steps after it, which other plans already name.
+Step 3b was added on 2026-11-26 without renumbering. On 2026-11-29 steps 4 to 7 were replaced by two steps; steps 8 and 9 keep their numbers, which other plans name, and 6 and 7 are retired.
 
 | Step | Plan | Ends with |
 | --- | --- | --- |
@@ -107,11 +100,9 @@ Step 3b was added on 2026-11-26 without renumbering the steps after it, which ot
 | 2 | [Rework the calibration set](02-calibration-set.md) | German cards with verified verdicts, real defects, weak cases and a held-out part, reviewed by the owner |
 | 3 | [Measure the judge](03-judge.md) | A per-facet report of the headless Opus judge on German's held-out cards, and the facets its verdicts do not cover |
 | 3b | [References](03b-references.md) | A source for each assisted facet (etymology, synonyms, antonyms, German inflection) with its licence settled, the lookup, and a prototype showing how much a reference helps |
-| 4 | [Baseline the current model](04-baseline.md) | Haiku's per-facet fail and weak rates, time and cost, with their run-to-run spread, with and without references, and whether the picker is needed |
-| 5 | [Benchmark the candidate models](05-benchmark.md) | The same numbers for Argon, Kimi and Qwen on Go, for the facets step 4 leaves short; skipped if none |
-| 6 | [Derive the difficulty table](06-difficulty-table.md) | Only if the picker is built: a difficulty on each German facet in the catalog, with a second one for assisted facets without a reference |
-| 7 | [Decide, then build](07-picker.md) | A decision record, then the references in generation, and the picker or the per-facet fix that step 4 calls for, with tests |
-| 8 | [Verify end to end](08-verify.md) | The gate and a real capture on each tier, with and without a reference found, against the baseline |
+| 4 | [References and routing in generation](04-generation.md) | A decision record, then the lookups, the references in the request, inflection filled by code, the routing rule, the credit links on the card, Retry, and the gate's checks with references, with tests |
+| 5 | [Measure](05-measure.md) | Haiku's per-facet rates with references on the whole golden set, and Haiku against Argon on the cards whose lookups miss, with cost and time; whether Argon earns its place |
+| 8 | [Verify end to end](08-verify.md) | The gate and a real capture routed each way, with and without a reference found |
 | 9 | [Roll out module by module](09-rollout.md) | English and Chinese, then Expertise, then Creativity, each with its own sources |
 
 ## Tooling to build along the way
@@ -122,5 +113,4 @@ Build these as scripts, not one-off runs. Each step's plan says which one it bui
 - Calibration cards graded per criterion, with missed fails counted per criterion, a structure test, and a review file for the messy cards (step 2).
 - Calibration that reports held-out agreement and pass/weak agreement, a judge adapter for headless Claude Code, and output files named so that parallel runs cannot overwrite each other (step 3).
 - A lookup per source that finds a selection's entries (Wiktionary live with a time limit, OpenThesaurus from its local copy), a cache for test runs, and a prototype script (step 3b).
-- A bench script that takes the model, effort, sample count and references on or off, and records tokens, time and cost per card (step 4).
-- A per-criterion and per-facet report across runs (`.data/bench/opus/compare.mjs` is the sketch) (step 4).
+- A bench script that runs the golden set through generation as built, or on one model, with tokens, time and cost per card, and a per-facet report across runs (`.data/bench/opus/compare.mjs` is the sketch) (step 5).
