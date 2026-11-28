@@ -39,6 +39,7 @@
     "gate": "npm run build:packages && node --env-file-if-exists=.env scripts/gate.mjs",
     "samples": "npm run build:packages && node --env-file-if-exists=.env scripts/samples.mjs",
     "smoke:reading": "npm run build:packages && node --env-file-if-exists=.env scripts/reading-check.mjs",
+    "references:prototype": "node --env-file-if-exists=.env --env-file-if-exists=.env.postgres scripts/references-prototype.mjs",
     "references:openthesaurus": "node --env-file-if-exists=.env.postgres scripts/references-openthesaurus.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env.postgres scripts/migrate.mjs",

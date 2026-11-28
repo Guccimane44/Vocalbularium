@@ -10,7 +10,7 @@
 // Usage: npm run judge -- <module> [golden run .json]   judge a golden run (the latest for the module by default)
 //        npm run judge -- --calibrate [module] [--part dev|held-out]
 //                                                        score the calibration set, or one part of it, and report agreement and missed fails
-//        --calibrate also takes --reference all: every source's entries for each card's selection go beside it (v0.17.0 step 3b):
+//        Either takes --reference all: every source's entries for each card's selection go beside it (v0.17.0 step 3b):
 //        the German and English Wiktionary, cached under .data/references/, and the OpenThesaurus copy when DATABASE_URL has one.
 //        Either takes --runs <n> (one output file per run, for judge:report) and --parallel <n> (cards at once; 4 through Claude Code, else 1).
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -167,7 +167,7 @@ async function main() {
   const parallelGiven = option(args, '--parallel');
   const reference = option(args, '--reference');
   const [first, second] = args;
-  if (reference !== undefined && (reference !== 'all' || first !== '--calibrate')) throw new Error('--reference is all, with --calibrate.');
+  if (reference !== undefined && reference !== 'all') throw new Error('--reference is all.');
   // The OpenThesaurus copy is read from the database when one is configured; without it, Wiktionary alone.
   const database = reference && process.env.DATABASE_URL ? new pg.Client({ connectionString: process.env.DATABASE_URL }) : null;
   await database?.connect();
@@ -209,12 +209,15 @@ async function main() {
     if (!file) throw new Error(`No golden run for ${first}; run npm run smoke:generation -- ${first} first.`);
     const run = JSON.parse(await readFile(new URL(file, golden), 'utf8'));
     const criteria = await rubricOf(first);
-    job = { title: `Judgement of ${file}`, tasks: run.results.filter((/** @type {any} */ each) => each.parent === first).map((/** @type {any} */ result) => async () => {
+    job = { title: `Judgement of ${file}${reference ? ', with every reference' : ''}`, tasks: run.results.filter((/** @type {any} */ each) => each.parent === first).map((/** @type {any} */ result) => async () => {
       if (!result.json?.core) return { module: first, key: result.key, verdict: 'fail', checks: [], scores: [], error: result.error ?? 'no card' };
       // Only the facets the card shows: one its flags rule out was dropped and never reaches the user (D17).
       const card = { ...result.json, facets: Object.fromEntries(Object.entries(result.json.facets ?? {}).filter(([facet]) => !result.facets || result.facets.includes(facet))) };
+      const word = reference ? referenceWord({ key: result.key, card }) : null;
+      const { found, given } = word ? await referencesOf(word, database) : { found: null, given: undefined };
       const started = Date.now();
-      return { module: first, key: result.key, ...await judgeSafely(provider, first, criteria, { selection: result.key, context: result.context, language: run.language, card }), ms: Date.now() - started };
+      return { module: first, key: result.key, ...(result.id ? { id: result.id } : {}), ...await judgeSafely(provider, first, criteria, { selection: result.key, context: result.context, language: run.language, card, ...(given ? { reference: given } : {}) }), ms: Date.now() - started,
+        ...(reference ? { reference: { word, found } } : {}) };
     }) };
   }
   for (let index = 1; index <= runs; index++) {
@@ -224,7 +227,7 @@ async function main() {
     const title = `${job.title}${runs > 1 ? `, run ${index} of ${runs}` : ''}`;
     // A random part keeps runs started together apart (three were lost to a clash on 2026-11-24). One part is named
     // apart too, so the gate, which reads only "-calibration.json", never takes it for the whole set.
-    const stamp = `${date.replace(/[:.]/g, '-')}-${randomUUID().slice(0, 8)}${first === '--calibrate' ? `-calibration${reference ? '-reference' : ''}${part ? `-${part}` : ''}` : `-${first}`}`;
+    const stamp = `${date.replace(/[:.]/g, '-')}-${randomUUID().slice(0, 8)}${first === '--calibrate' ? `-calibration${reference ? '-reference' : ''}${part ? `-${part}` : ''}` : `-${first}${reference ? '-reference' : ''}`}`;
     await mkdir('.data/judge', { recursive: true });
     await writeFile(`.data/judge/${stamp}.json`, JSON.stringify({ date, model, cost: cost.spent(), title, part: part ?? null, reference: reference ?? null, ...(reference ? { credit: CREDIT } : {}), results }, null, 2) + '\n');
     const count = (/** @type {string} */ verdict) => results.filter(result => result.verdict === verdict).length;
