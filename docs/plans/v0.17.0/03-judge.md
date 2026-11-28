@@ -122,19 +122,19 @@ The held-out part was run twice, as planned, three runs each, on its 93 cards (6
 
 ## What's left, and what checks it instead
 
-For each part where Opus still misses fails, or where the held-out count is too small to show anything, this is what checks it in steps 4 to 6:
+For each part where Opus still misses fails, or where the held-out count is too small to show anything, this is what checks it in the steps after (since 2026-11-29, [step 5](05-measure.md)):
 
 | Part | The judge's held-out record | Checked instead by |
 | --- | --- | --- |
-| Etymology | misses 12 of 23 fails, and marks down 7 of 38 right ones, some on wrong facts of its own, as with Hängematte on dev | references (step 3b) in generation, and the judge given the reference; until then, the owner reads a sample in step 4 |
+| Etymology | misses 12 of 23 fails, and marks down 7 of 38 right ones, some on wrong facts of its own, as with Hängematte on dev | references (step 3b) in generation, and the judge given the reference; until then, the judge given the entry, with the origins check (step 3b) |
 | A left-out Etymology | the judge cannot tell it from a facet never asked for | a structural check in the gate: requested facets against the card's |
 | Article, declension, conjugation, comparison, case | unproven (2 to 4 fails each); misses 2 of 4 declension fails | the step 1 scorer, which needs no judge |
-| Grammar tip | misses 3 of 7, all false facts stated confidently | the owner, by sample in step 4 |
-| Synonyms, antonyms, pronunciation | unproven (2 fails each), 1 synonym miss | the owner, by sample in step 4; references for synonyms and antonyms in step 3b |
+| Grammar tip | misses 3 of 7, all false facts stated confidently | the owner by sample, or the judge alone, in step 5 |
+| Synonyms, antonyms, pronunciation | unproven (2 fails each), 1 synonym miss | the owner by sample, or the judge alone, in step 5; references for synonyms and antonyms in step 3b |
 | Meaning, German, examples, simple translation | unproven (2 or 3 fails each), few misses | the judge, with the owner's sample as a check |
 | Messy captures | 2 fails, 1 missed (ruf: the wrong verb table) | the judge; rated a sign only, since Claude graded these cards |
 
-The list is written into this plan, and steps 4 to 6 read it.
+The list is written into this plan, and [step 5](05-measure.md) reads it.
 
 ## Second check on closed facets
 
@@ -149,7 +149,7 @@ The comparison is reported per closed facet: how often judge and scorer agree, a
 
 Gemini 4 Argon is the second judge, which only informs (owner, 2026-11-25). The gate's `AUDIT_MODEL` default moves from GPT-6 Luna to Argon, and the [quality gate](../../subsystems/quality-gate.md) page says so.
 
-Argon is run once on the held-out part, with the same report. This is not a choice of judge: it tells steps 4 to 6 how much an Argon disagreement means. Argon wrote 25 of the held-out graded cards, so its agreement on its own cards is reported apart.
+Argon is run once on the held-out part, with the same report. This is not a choice of judge: it tells the later steps how much an Argon disagreement means. Argon wrote 25 of the held-out graded cards, so its agreement on its own cards is reported apart.
 
 **Argon's held-out run** (2026-11-27, one run, through OpenCode, with the rubric after fix round 2): the card agrees on 66 of 93 (71%), against Opus's 83%, and it misses 35 fails, against 23. It misses 19 of 23 etymology fails and every article, declension and synonym fail. On the 25 cards Argon itself wrote it agrees on 12 and misses 15 fails, against 25 of 36 on Haiku's: it is kinder to its own cards. So an Argon disagreement is worth reading when Argon fails a card Opus passed; an Argon pass says little, least of all on Argon's own cards.
 

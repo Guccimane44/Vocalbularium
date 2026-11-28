@@ -2,6 +2,6 @@
 
 Scope agreed in the [master plan](README.md). The full plan is written when this step starts.
 
-Run the gate with the picker on. Compare quality, cost per card and time against the [step 4](04-baseline.md) baseline. Drive a real capture in the browser for a card on each tier, one whose word has references and one whose word has none, and check it routes, renders its credit lines and retries correctly.
+Run the gate with step 4's generation. Compare quality, cost per card and time against [step 5](05-measure.md)'s numbers. Drive a real capture in the browser for a card routed each way: one whose lookups found entries (Haiku), and one whose lookups found none (Argon). Check that each routes, renders its credit links, hides a foreign card's empty headings, and retries correctly, a failed lookup included.
 
-**Check:** quality at or above the strongest single model on hard facets, and cost below running everything on it.
+**Check:** quality at or above step 5's, and cost per card no higher than step 5 measured.
