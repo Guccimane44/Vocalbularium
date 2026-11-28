@@ -36,7 +36,7 @@ const EN_PARTS = ['Noun', 'Proper noun', 'Verb', 'Adjective', 'Adverb', 'Preposi
  * only, as the unit tests do with recorded responses.
  * @param {'de' | 'en'} host @param {Options} options
  */
-export function wiktionaryClient(host, { fetch: fetchImpl = fetch, timeoutMs = Number(process.env.VOCABULARIUM_REFERENCE_TIMEOUT_MS) || 2000, cache = process.env.VOCABULARIUM_REFERENCE_CACHE, offline = false } = {}) {
+function wiktionaryClient(host, { fetch: fetchImpl = fetch, timeoutMs = Number(process.env.VOCABULARIUM_REFERENCE_TIMEOUT_MS) || 2000, cache = process.env.VOCABULARIUM_REFERENCE_CACHE, offline = false } = {}) {
   const api = `https://${host}.wiktionary.org/w/api.php`;
   /** @param {Record<string, string>} params */
   async function call(params) {
