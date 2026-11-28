@@ -95,6 +95,71 @@ Before any lookup is built into generation, the prototype shows whether referenc
 
 A bar that is missed is reported with its numbers. The owner then decides whether that facet stays assisted.
 
+## Prototype results (2026-11-28)
+
+Haiku 5.5 through Go, one sample per key, on the golden set's 132 dev items, twice: inflection filled by code from the entry the core names, and written by the model from the table. The judge is Opus 5.5 with every reference beside the card (`npm run judge -- german <run> --reference all`). Runs and reports are in `.data/golden/`, `.data/golden-score/`, `.data/judge/` and `.data/references-prototype/`.
+
+**1. Coverage and speed** (226 German golden and calibration words: 138 German, 88 foreign)
+
+| German words | Found |
+| --- | --- |
+| Etymology (de.wiktionary) | 121 of 138 (88%) |
+| Synonyms: OpenThesaurus / de.wiktionary / either | 92% / 75% / 96% |
+| Antonyms: de.wiktionary / OpenThesaurus / either | 62% / 23% / 66% |
+| An inflection table | 123 of 138 (89%) |
+
+- **Foreign words:** de.wiktionary has an etymology for 15 of 88 (17%), en.wiktionary for 58 (66%). By the rule above, **the English Wiktionary comes first** for a foreign selection, the German one second.
+- **Decisions:** Wiktionary needs one (several genders or plurals, uncommon forms, two conjugations) for 36 of the 138 German words (26%).
+- **Speed:** a whole lookup takes 1.0 s at the median and 2.1 s at the 95th percentile, with 4.3 requests a word. A request takes 220 ms at the median and 780 ms at the 95th.
+- **The run found two bugs, both fixed:** a form like *war* whose page also has other languages' entries didn't follow its pointer to sein, and *#Fernweh* crashed the lookup. In that first run, one lookup timed out at 2 s (*bank*).
+
+**2. Inflection** (dev items with a German noun, verb or adjective; the golden references' own scorer)
+
+| Facet | Haiku, no references (step 1) | References, model writes | References, code fills |
+| --- | --- | --- | --- |
+| Article | 3 fail of 31 | 1 of 30 | 2 of 30 |
+| Declension | 10 of 45 | 5 of 44 | 3 of 44 |
+| Conjugation | 4 of 22 | 3 of 19 | 3 of 15 |
+| Comparison | 1 of 14 | 0 of 14 | 1 of 14 |
+
+- **Every code-filled fail is a word where Wiktionary needs a decision,** and code took its first alternative:
+  - Keks and Stelldichein: a second plural.
+  - *übersetzen* and *umfliegen*: separable or inseparable, and code took the wrong table.
+  - verbleichen: its weak Präteritum.
+  - haushoch and prima: a table the golden set rules out.
+- **The model-filled fails** add the model's own copying slips, such as pronouns in schämen's cells and *verbleichte*.
+- **The 98% bar is not met either way.** It can be met only if the decisions are made: by rules for alternatives (a plural or auxiliary DWDS marks as standard), and by the core naming which conjugation a separable verb takes.
+
+**3. Etymology** (the judge, given the entries, on the code-filled run)
+
+- **4 fail of 124 judged cards** (Haiku without references, step 1: 27 fails in 84 graded cards):
+  - *started*: a wrong gloss.
+  - Gott: Gothic written as a stage.
+  - *Fernwhe*: an etymology with no entry.
+  - した: the etymology of する.
+- **20 weak:** most are faithful but thin. About 4 add a claim the entry lacks (*anfangen*, *schwimmen*, *serendipity*, Dirne), which this plan's rule counts as a fail. So about 116 of 124 (94%) agree with their entry and add nothing, above the 90% bar.
+- **Your 20:** whether the judge's calls match yours waits for your reading.
+
+**4. Synonyms and antonyms**
+
+- **Every listed word came from the entries' lists** on 91% of the cards that had a list for synonyms (83 of 91), and on 91% for antonyms (51 of 56). The bar of none outside a list is not met.
+- **The misses are of two kinds:** inflected forms of a listed word (*schlechter* for besser, *niedriger* for höher), and words from memory (*sprint, dash, jog* for run).
+- **The calibration cards whose synonyms or antonyms were labelled, regenerated (6 fails and 6 passes):**
+  - Of the 6 former fails, 4 now pass. *übersetzen* still fails on its conjugation, and one card errored.
+  - Of the 6 former passes, 4 still pass and 2 errored.
+  - Every synonym and antonym came from a list.
+
+**5. Reading:** waits for you.
+
+**Errors.** 8 of the 132 code-filled cards and 3 of the 12 calibration cards came back unusable:
+- 4 an etymology with empty origins, where the prompt said to leave it out;
+- 3 answers that didn't fit the schema;
+- 1 empty conjugation table from code (*sich freuen*).
+
+Step 7's prompt has to say how to leave a facet out, and code must not fill an empty table.
+
+**So far.** The references help most on etymology, from 27 fails in 84 graded cards to about 8 in 124 by the plan's rule, and help on inflection. They hold synonyms and antonyms to their lists on 9 cards in 10. Inflection and the lists miss their bars, for reasons step 7 can fix: decisions for alternatives, and a rule for inflected forms of a listed word. The owner's reading decides whether the text reads well.
+
 ## Tasks
 
 1. **Stop the DWDS fetch.** `golden:draft --check` stops reading dwds.de. It prints the cells to compare by hand, with each word's DWDS link. The quality-gate page and the step 1 plan say so.
