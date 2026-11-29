@@ -46,7 +46,7 @@ const latest = async (directory, keep) => (await readdir(directory).catch(() => 
 let golden;
 {
   const before = await latest('.data/golden', name => name.endsWith(`-${module}.json`));
-  const result = run(process.execPath, ['--env-file-if-exists=.env', 'scripts/golden-set.mjs', module]);
+  const result = run(process.execPath, ['--env-file-if-exists=.env', '--env-file-if-exists=.env.postgres', 'scripts/golden-set.mjs', module]);
   const file = await latest('.data/golden', name => name.endsWith(`-${module}.json`));
   if (result.status !== 0 || !file || file === before) {
     steps.push({ step: 'Golden set', passed: false, summary: 'did not run', details: [(result.stderr || result.stdout).trim().split('\n').slice(-3).join(' ')] });

@@ -9429,7 +9429,7 @@
         "german": "pass",
         "facets": "pass",
         "examples": "pass",
-        "etymology": "fail",
+        "etymology": "pass",
         "simple-translation": "weak",
         "grammar-teacher": "pass"
       },
@@ -9438,12 +9438,6 @@
           {
             "why": "Line 2 says \"um einer Person oder einer Sache willen\", a genitive construction far above A2, where \"für jemanden\" or \"wegen einer Person\" in plain words would do.",
             "source": "rubric: simple-translation at A2"
-          }
-        ],
-        "etymology": [
-          {
-            "why": "The card has no Etymology, yet Pfeifer gives one: spätmhd. wegen, shortened from mhd. von ... wegen, dative plural of wec \"Weg\". The rubric allows no Etymology only when it is unknown.",
-            "source": "DWDS, Pfeifer: wegen"
           }
         ]
       },

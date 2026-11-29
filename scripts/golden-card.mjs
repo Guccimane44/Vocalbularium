@@ -7,6 +7,8 @@ import { facetsOf } from '@vocabularium/domain/parents';
 import { filledFacets } from '@vocabularium/domain/content';
 import { checkCard } from '@vocabularium/domain/checks';
 import { checkTools } from './check-tools.mjs';
+import { appliesTo } from '@vocabularium/domain/parents';
+import { referencedWriter } from '../src/server/references/writer.mjs';
 
 // A transient service error (such as a rate limit) is tried once more after a
 // pause, so the review shows the prompt's results rather than the service's.
@@ -44,21 +46,45 @@ export function unexpected(type, flags, expect = {}, context, shown = []) {
 
 // The result the golden set records for one input on one module: the card and
 // what was found wrong with it, or the error that stopped it.
-export async function runCard({ provider, input, type, language, sample, sessionId }) {
+// What the reference checks read from a card's references (D385): the
+// etymology of the entry its core named, and every word of its lists.
+function checkReferences(references, entry) {
+  const entries = references.request.references;
+  const thesaurus = references.request.thesaurus ?? [];
+  const words = list => list.flatMap(each => each.words);
+  return { ...(entry > 0 && entries[entry - 1]?.etymology ? { etymology: entries[entry - 1].etymology } : {}),
+    synonyms: [...entries.flatMap(each => words(each.synonyms ?? [])), ...thesaurus.flatMap(sense => sense.words)],
+    antonyms: [...entries.flatMap(each => words(each.antonyms ?? [])), ...thesaurus.flatMap(sense => sense.antonyms ?? [])] };
+}
+
+// With `references` (the service generation is given) the card is written as
+// generation writes it (D385): from its references, by the fallback when a
+// lookup it needs found nothing, its forms from the entry's table.
+export async function runCard({ provider, input, type, language, sample, sessionId, references = null, fallback = null }) {
   const module = { id: `golden-${type}`, type, facets: facetsOf(type) };
   // Kept so a failed output can be read in the review, not only its error.
   let raw = null;
   const mismatches = [];
+  const found = references && type === 'german' ? await references.forSelection(input.key) : null;
+  let current = null;
+  const written = referencedWriter({ references: found, asked: module.facets, provider, fallback,
+    send: (writer, extra) => steady(() => writer.generate({ ...current, context: input.context, language, ...extra, sessionId })) });
   try {
     // One request writes the card (D17): the model's JSON (D09), and the markdown per facet it is stored as.
     const content = await generateComponent({ mainKey: input.key, module, onMismatch: ({ facet }) => mismatches.push(facet),
-      generate: async request => (raw = await steady(() => provider.generate({ ...request, context: input.context, language, sessionId }))) });
+      generate: async request => { current = request; return (raw = await written.generate(request)); } });
     const flags = { ...flagsOf(content.header), ...(content.header.kind === 'word' || content.header.kind === 'sentence' ? { contextual: Boolean(raw?.core?.contextual) } : {}) };
     // The catalog's content checks on the card as the model wrote it (0.16.0), its
     // dropped facets aside: a facet its flags rule out never reaches the user (D17).
     const shown = filledFacets(type, content);
-    const { failures: checks, skipped } = await checkCard(type, { ...raw, facets: Object.fromEntries(Object.entries(raw.facets ?? {}).filter(([facet]) => shown.includes(facet))) }, checkTools);
-    return { ...input, sample, parent: type, flags, unexpected: unexpected(type, flags, input.expect, input.context, shown), mismatches, checks, skipped, json: raw, content, facets: shown };
+    const given = found ? checkReferences(found, written.state.entry) : undefined;
+    const { failures, skipped } = await checkCard(type, { ...raw, facets: Object.fromEntries(Object.entries(raw.facets ?? {}).filter(([facet]) => shown.includes(facet))), ...(given ? { references: given } : {}) }, checkTools);
+    // The structural check step 3 asked for (D385): an etymology asked for and left out although its entry has one.
+    // Other facets may be left out where the word has none (no antonyms for Weter).
+    const missing = given?.etymology && module.facets.includes('etymology') && !shown.includes('etymology') && appliesTo(type, 'etymology', raw.core);
+    const checks = [...failures, ...(missing ? [{ part: 'etymology', check: 'requested-facet-present', message: 'asked for, its entry has an etymology, and the card left it out' }] : [])];
+    const routed = found ? { model: written.state.wrote.model ?? null, reasons: written.state.routed.reasons, lookups: found.status, entry: written.state.entry, filled: written.state.filled } : undefined;
+    return { ...input, sample, parent: type, flags, unexpected: unexpected(type, flags, input.expect, input.context, shown), mismatches, checks, skipped, json: raw, content, facets: shown, ...(routed ? { references: routed } : {}) };
   } catch (error) {
     return { ...input, sample, parent: type, error: error.message, ...(raw ? { content: raw } : {}) };
   }
