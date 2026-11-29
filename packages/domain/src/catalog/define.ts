@@ -27,10 +27,15 @@ type Spoken = Readonly<{ language: string }>;
 // A check that needs a tool the domain cannot run, such as a Python parser,
 // asks for it through `tools`, and is skipped when the tool is missing.
 export type CheckTools = Readonly<{ pythonParses?: (code: string) => Promise<boolean> }>;
+// What a card was written from (D385), for the checks that compare a facet
+// with its reference: the etymology of the entry its core named, and every word
+// its synonym and antonym lists held. Absent for a card written without them,
+// whose reference checks then pass.
+export type CardReferences = Readonly<{ etymology?: string; synonyms: readonly string[]; antonyms: readonly string[] }>;
 export type Check<T = any> = Readonly<{
   id: string;
   description: string;
-  test: (value: T, card: Readonly<{ core: CoreValue }>, tools: CheckTools) => string | null | undefined | Promise<string | null | undefined>;
+  test: (value: T, card: Readonly<{ core: CoreValue; references?: CardReferences }>, tools: CheckTools) => string | null | undefined | Promise<string | null | undefined>;
 }>;
 
 export type FacetDefinition<Id extends string = string, T = any> = Readonly<{

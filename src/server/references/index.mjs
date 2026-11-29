@@ -27,9 +27,10 @@ export const isSentence = key => key.trim().split(/\s+/).length > 4 || /[.!?ã€‚ï
 /**
  * The references service generation is given. `database` reads the
  * OpenThesaurus copy; without one, OpenThesaurus finds nothing.
- * @param {{ database?: Database | null, timeoutMs?: number, fetch?: typeof fetch }} [options]
+ * `cache` keeps Wiktionary's answers for a test run (scripts only; the server never sets it).
+ * @param {{ database?: Database | null, timeoutMs?: number, fetch?: typeof fetch, cache?: string }} [options]
  */
-export function createReferences({ database = null, timeoutMs, fetch: fetchImpl } = {}) {
+export function createReferences({ database = null, timeoutMs, fetch: fetchImpl, cache } = {}) {
   return {
     /** @param {string} mainKey @returns {Promise<SelectionReferences | null>} */
     async forSelection(mainKey) {
@@ -37,7 +38,7 @@ export function createReferences({ database = null, timeoutMs, fetch: fetchImpl 
       const word = mainKey.trim().replace(/^(der|die|das|sich)\s+/i, '');
       if (!word) return null;
       const [wiktionary, direct] = await Promise.all([
-        lookUp(word, { ...(timeoutMs ? { timeoutMs } : {}), ...(fetchImpl ? { fetch: fetchImpl } : {}) }),
+        lookUp(word, { ...(timeoutMs ? { timeoutMs } : {}), ...(fetchImpl ? { fetch: fetchImpl } : {}), ...(cache ? { cache } : {}) }),
         database ? lookUpOpenThesaurus(word, database) : Promise.resolve(null)
       ]);
       // OpenThesaurus lists lemmas: an inflected form is looked up again as the lemma Wiktionary found.

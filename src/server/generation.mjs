@@ -24,17 +24,11 @@ function contextOf(components) {
   return text || undefined;
 }
 import { createProvider } from './providers.mjs';
-import { route } from './references/route.mjs';
-import { withForms } from './references/forms.mjs';
+import { referencedWriter } from './references/writer.mjs';
 
 // The modules whose cards are written from references (D385): German only,
 // until v0.17.0 step 9 gives others sources of their own.
 const REFERENCE_MODULES = new Set(['german']);
-// An assisted facet a reply wrote empty, as when told to leave it out: dropped
-// before the module's shapes check it, so it never refuses the card.
-/** @param {string} facet @param {unknown} value */
-const emptyAssisted = (facet, value) => facet === 'etymology' ? !value || typeof value !== 'object' || !String(/** @type {any} */ (value).text ?? '').trim() || !(/** @type {any} */ (value).origins?.length)
-  : ['synonyms', 'antonyms'].includes(facet) ? Array.isArray(value) && !value.length : false;
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { diagnosticContext } from './diagnostics.mjs';
@@ -206,37 +200,21 @@ export class Generation {
       // The selection's references and the model that writes the card (D385).
       const references = this.references && REFERENCE_MODULES.has(attempt.module.type) ? await this.references.forSelection(input.mainKey) : null;
       const asked = attempt.module.retry && attempt.module.retry !== 'core' ? [attempt.module.retry] : attempt.module.facets ?? [];
-      const routed = route(asked, references);
-      const writer = routed.fallback && this.fallback ? this.fallback : this.provider;
+      const written = referencedWriter({ references, asked, provider: this.provider, fallback: this.fallback,
+        send: (writer, extra) => writer.generate({ ...current, context: input.context, language, ...extra, sessionId: pageId }, controller.signal),
+        // A fallback that fails is tried once more on the default model, with the same references.
+        onFallbackFailed: error => this.emit({ event: 'generation.fallback_failed', attemptId, pageId, componentId: attempt.component_id, severity: 'warn', outcome: 'failed', errorCode: /** @type {any} */ (error)?.code }) });
+      const { routed, writer } = written.state;
       if (references) this.emit({ event: 'generation.route', attemptId, pageId, componentId: attempt.component_id, outcome: 'succeeded',
         category: writer === this.provider ? 'default' : 'fallback', model: writer.model ?? undefined, reasons: routed.reasons.join(','),
         lookups: `de:${references.status.de},en:${references.status.en},openthesaurus:${references.status.openthesaurus}` });
-      /** @type {GenerationProvider} */
-      let wrote = writer;
-      /** @type {string[]} */
-      let filled = [];
-      let entry = 0;
+      /** @type {any} the module request the domain asks for, which `send` passes on */
+      let current = null;
       /** @type {GenerateModule} */
-      const generate = async request => {
-        const extra = references ? { references: references.request } : {};
-        prompt = promptVersion(composeModule({ ...request, context: input.context, language, ...extra }));
-        const call = (/** @type {GenerationProvider} */ provider) => provider.generate({ ...request, context: input.context, language, ...extra, sessionId: pageId }, controller.signal);
-        let reply;
-        try { reply = await call(writer); }
-        catch (error) {
-          // A fallback that fails is tried once more on the default model, with the same references.
-          if (writer === this.provider || controller.signal.aborted) throw error;
-          this.emit({ event: 'generation.fallback_failed', attemptId, pageId, componentId: attempt.component_id, severity: 'warn', outcome: 'failed', errorCode: /** @type {any} */ (error)?.code });
-          wrote = this.provider;
-          reply = await call(this.provider);
-        }
-        if (!references) return reply;
-        // The forms of the entry the core names replace the model's; the core's "entry" goes.
-        const formed = withForms(reply, references, request.facets ?? []);
-        filled = formed.filled;
-        entry = formed.entry;
-        const facets = Object.fromEntries(Object.entries(/** @type {any} */ (formed.reply).facets ?? {}).filter(([facet, value]) => !emptyAssisted(facet, value)));
-        return { ...formed.reply, facets };
+      const generate = request => {
+        current = request;
+        prompt = promptVersion(composeModule({ ...request, context: input.context, language, ...(references ? { references: references.request } : {}) }));
+        return written.generate(request);
       };
       // A facet's own Retry (0.7.3) replaces only its section of the content kept meanwhile.
       // The core's own Retry (D28) writes the core alone, keeping its reading and flags.
@@ -252,8 +230,8 @@ export class Generation {
       if (controller.signal.aborted) return;
       // Structured content (D09), journalled and staged as data.
       // The record names the model that wrote the card and, with references, the pages its assisted parts came from (D385).
-      const sources = references ? sourcesOf(output, references, filled, entry) : undefined;
-      result = { ok: true, content: output, ...(prompt ? { generation: { model: wrote.model ?? null, prompt, ...(sources && Object.keys(sources).length ? { sources } : {}) } } : {}) };
+      const sources = references ? sourcesOf(output, references, written.state.filled, written.state.entry) : undefined;
+      result = { ok: true, content: output, ...(prompt ? { generation: { model: written.state.wrote.model ?? null, prompt, ...(sources && Object.keys(sources).length ? { sources } : {}) } } : {}) };
       this.emit({ event: 'generation.output', attemptId, pageId, componentId: attempt.component_id, outcome: 'succeeded', content: { output } });
     } catch (/** @type {any} */ error) {
       job.outcome = 'failed';

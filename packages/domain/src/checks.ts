@@ -1,6 +1,6 @@
 import { contentModule, isContentModule } from './catalog/index.js';
-import type { CheckTools, CoreValue } from './catalog/define.js';
-export type { CheckTools };
+import type { CardReferences, CheckTools, CoreValue } from './catalog/define.js';
+export type { CardReferences, CheckTools };
 import { MissingTool } from './catalog/tools.js';
 export { MissingTool, requireTool } from './catalog/tools.js';
 
@@ -10,7 +10,7 @@ export { MissingTool, requireTool } from './catalog/tools.js';
 export type CheckFailure = Readonly<{ part: string; check: string; message: string }>;
 export type CheckOutcome = Readonly<{ failures: readonly CheckFailure[]; ran: number; skipped: readonly string[] }>;
 
-export async function checkCard(type: string, card: Readonly<{ core: CoreValue; facets?: Readonly<Record<string, unknown>> }>, tools: CheckTools = {}): Promise<CheckOutcome> {
+export async function checkCard(type: string, card: Readonly<{ core: CoreValue; facets?: Readonly<Record<string, unknown>>; references?: CardReferences }>, tools: CheckTools = {}): Promise<CheckOutcome> {
   if (!isContentModule(type)) return { failures: [], ran: 0, skipped: [] };
   const module = contentModule(type);
   const failures: CheckFailure[] = [];
@@ -21,7 +21,7 @@ export async function checkCard(type: string, card: Readonly<{ core: CoreValue; 
       .map(facet => ({ id: facet.id, value: card.facets![facet.id], checks: facet.checks ?? [] }))];
   for (const part of parts) for (const check of part.checks) {
     let message: string | null | undefined;
-    try { message = await check.test(part.value, { core: card.core }, tools); }
+    try { message = await check.test(part.value, { core: card.core, ...(card.references ? { references: card.references } : {}) }, tools); }
     catch (error) {
       if (error instanceof MissingTool) { skipped.push(`${part.id}.${check.id}`); continue; }
       message = `the check could not read the part (${(error as Error).message})`;

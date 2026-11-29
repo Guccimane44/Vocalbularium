@@ -282,3 +282,22 @@ test('Creativity: every module’s samples pass its checks', async () => {
     }
   }
 });
+
+test('German with references (D385): origins named in the entry, no long copied run, synonyms and antonyms from their lists', async () => {
+  const core = { kind: 'word', language: 'Deutsch', key: 'zerbrechen', gramRole: 'verb', meanings: ['in Stücke gehen'] };
+  const references = { etymology: 'Ableitung zu brechen mit dem Derivatem zer-, mittelhochdeutsch zerbrechen', synonyms: ['kaputtgehen', 'schlecht (ugs.)'], antonyms: ['ganz bleiben'] };
+  const card = (facets, given = references) => ({ core, facets, ...(given ? { references: given } : {}) });
+  const etymology = (origins, text) => ({ etymology: { origins, text } });
+  // Mittelhochdeutsch is in the entry; Althochdeutsch is a stage the card added (the step 3b prototype's zerbrechen).
+  assert.deepEqual(await failures('german', card(etymology(['Mittelhochdeutsch'], 'Abgeleitet von brechen.'))), []);
+  assert.deepEqual(await failures('german', card(etymology(['Althochdeutsch'], 'Schon althochdeutsch zibrëhhan.'))), ['etymology.origins-in-entry']);
+  // An English entry names the stage in English: Urgermanisch is its Proto-Germanic.
+  assert.deepEqual(await failures('german', { core, facets: etymology(['Urgermanisch'], 'Aus urgermanisch *brekaną.'), references: { etymology: 'From Proto-Germanic *brekaną', synonyms: [], antonyms: [] } }), []);
+  assert.deepEqual(await failures('german', card(etymology(['Mittelhochdeutsch'], 'Ableitung zu brechen mit dem Derivatem zer-, mittelhochdeutsch zerbrechen.'))), ['etymology.no-copied-run']);
+  // A listed word, its inflected form, and a listed word with a register note all pass; one from memory fails.
+  assert.deepEqual(await failures('german', card({ synonyms: ['kaputtgehen', 'schlechter'], antonyms: ['ganz bleiben'] })), []);
+  assert.deepEqual(await failures('german', card({ synonyms: ['zersplittern'] })), ['synonyms.listed-words']);
+  // Without references, or with an empty list, the reference checks pass.
+  assert.deepEqual(await failures('german', card({ synonyms: ['zersplittern'], ...etymology(['Althochdeutsch'], 'x') }, null)), []);
+  assert.deepEqual(await failures('german', card({ antonyms: ['heil'] }, { synonyms: [], antonyms: [] })), []);
+});

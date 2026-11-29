@@ -8,7 +8,8 @@ import { route } from '../src/server/references/route.mjs';
 import { facetFromTable, withForms } from '../src/server/references/forms.mjs';
 import { isSentence } from '../src/server/references/index.mjs';
 import { fixture, finish, session } from './helpers/generation.mjs';
-import { useModules } from './helpers/pages.mjs';
+import { confirmed, useModules } from './helpers/pages.mjs';
+import { randomUUID } from 'node:crypto';
 
 /** A selection's references as the service returns them, found everywhere unless told otherwise. @param {Record<string, any>} [overrides] */
 const found = (overrides = {}) => ({
@@ -131,4 +132,30 @@ test('without a references service, a card is written as before', async t => {
   await finish(store, generation);
   assert.equal(main.requests[0].references, undefined);
   assert.ok((await store.pendingAttempts(session)).length === 0);
+});
+
+test("a facet's own Retry looks the selection up again and routes by what it finds now", async t => {
+  // The first lookup finds everything; the Retry's finds no synonym list, so it goes to the fallback.
+  const answers = [found(), found({ german: { entries: true, inflected: true, table: true, synonyms: false } })];
+  let lookups = 0;
+  const references = { forSelection: async () => { lookups++; return answers.shift() ?? found(); } };
+  const main = provider({ model: 'claude-haiku-5-5' });
+  const fallback = provider({ model: 'gemini-4-argon', replies: [() => ({ facets: { synonyms: ['Sitzgelegenheit'] } })] });
+  const { store, generation, capture } = await fixture(t, main, [], { references, fallback });
+  await useModules(store, ['german']);
+  const deck = await store.deck((await store.snapshot()).id);
+  await store.saveDeck('german', { deck: { ...deck, modules: [deck.modules[0], { id: 'g', type: 'german', facets: ['article', 'synonyms', 'etymology'] }] } });
+  const page = await capture('Bank');
+  await finish(store, generation);
+  const german = async () => /** @type {any} */ ((await store.page(page.id)).components.find(component => component.moduleType === 'german'));
+  const result = await confirmed(store, randomUUID(), { pageId: page.id, target: { scope: 'facet', componentId: (await german()).id, facet: 'synonyms' }, session });
+  await generation.start(page.id, result.attemptIds);
+  await finish(store, generation);
+  assert.equal(lookups, 2, 'the Retry looked the selection up again');
+  assert.equal(fallback.requests.length, 1, 'and went to the fallback, since its synonym list is missing now');
+  assert.deepEqual(fallback.requests[0].references, found().request, 'with the references it found');
+  assert.match(JSON.stringify((await german()).content), /Sitzgelegenheit/);
+  const record = /** @type {any} */ (Object.values(await store.generationRecords(page.id))[0]);
+  assert.equal(record.synonyms.model, 'gemini-4-argon', 'the Retry records the model that wrote the facet');
+  assert.equal(record.article.model, 'claude-haiku-5-5', 'the other parts keep theirs');
 });
