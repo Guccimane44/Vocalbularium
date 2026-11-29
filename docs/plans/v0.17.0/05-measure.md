@@ -32,6 +32,8 @@ Each facet's rate comes from the check fit for it ([step 3](03-judge.md#whats-le
 
 **The judge names the facets at fault.** Its *facets* criterion gains a field, `facets`, listing the facets it marks weak or fail, so every judged facet gets a rate of its own. The field is checked first on the calibration dev part: for each labelled card, the facets the judge names must include the labelled faulty one. If it names the right facet on at least 90% of the labelled weak and failed cards, the field is used; otherwise the rubric is fixed and checked again before any rate depends on it.
 
+**Checked on 2026-11-29** (Opus 5.5 through Claude Code, the 123 dev cards, every reference beside each card, one run): of the 11 labelled facet faults on cards whose facets criterion the judge flagged, it named 10 (91%), so the field is used. It missed Ufer's synonyms beside its antonyms. One labelled card, Weltschmerz's article and declension, it passed altogether: a missed fail, which the scorer rates anyway. It also named 9 synonyms or antonyms its labels pass (6 of 30 synonym lists, 3 of 7 antonym lists). Every one was a word in none of the reference lists, which the reference note tells it to flag. Those calibration cards were not written from the lists, so the names follow the rule. The run's agreement, 54%, is not a calibration: with every reference beside it, the judge fails 84 old cards whose etymology the entry has and the card left out, as the step 4 rubric says it should.
+
 **The judge runs through the owner's Claude plan,** in batches of about 300 cards, because of its 5-hour limit. Run A is three batches (one per sample), run B one, run C none (the scorer alone). A batch cut off by the limit is moved to `.data/judge/broken` and run again, as in step 3.
 
 ## The bar
@@ -61,7 +63,7 @@ Each is a decision for the owner, taken from the report. None is built in this s
 
 ## Build
 
-- **`scripts/references-bench.mjs`** (`npm run references:bench`): runs A, B or C over the golden set through `runCard` with `referencedWriter`, the way generation runs, with `--samples`, `--from <key>` to resume and `--part dev|test`. It writes a golden run file the scorer and the judge already read, with each card's route, reasons, model, cost and time. It reuses the lookups and the cache from `scripts/golden-set.mjs`, and the parts of `scripts/references-prototype.mjs` still needed; the prototype's `generate` command goes, since the bench replaces it.
+- **`scripts/references-bench.mjs`** (`npm run references:bench`): runs A, B or C over the golden set through `runCard` with `referencedWriter`, the way generation runs, with `--samples`, `--part dev|test`, and `--resume <file>` to carry on a stopped run (the run file is written after every card). It writes a golden run file the scorer and the judge already read, with each card's route, reasons, model, whether its references had synonym and antonym lists, cost and time. It reuses the lookups and the cache of `scripts/golden-set.mjs`. The step 3b prototype stays as that step's record.
 - **The judge's `facets` field:** the rubric line, the reply schema in `scripts/judge.mjs`, and its check on the calibration dev part.
 - **`scripts/references-report.mjs`** (`npm run references:report`): joins the scorer's, the checks' and the judge's results into one table per facet and split: cards, fail, weak, the spread between samples, and whether it meets the bar; then the route table, and cost and time.
 

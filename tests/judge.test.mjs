@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { disagreements, inTurn, judgeCard, rubricNotes, rubricOf } from '../scripts/judge.mjs';
-import { calibrations, expected, missed, readCalibration } from '../scripts/calibration.mjs';
+import { calibrations, expected, missed, named, readCalibration } from '../scripts/calibration.mjs';
 import { parentsIn } from '@vocabularium/domain/parents';
 import { checkCard } from '@vocabularium/domain/checks';
 import { checkTools } from '../scripts/check-tools.mjs';
@@ -13,7 +13,7 @@ import { OpenCodeProvider } from '../src/server/opencode.mjs';
 const scored = verdicts => ({ complete: async request => {
   assert.deepEqual(request.schema.required, Object.keys(verdicts), 'one verdict per criterion, in the rubric\'s order');
   assert.ok(request.input.facets && request.input.card, 'the judge reads what each facet is for, and the card');
-  return Object.fromEntries(Object.entries(verdicts).map(([id, verdict]) => [id, { verdict, reason: verdict === 'pass' ? 'fine' : `${id} is off` }]));
+  return Object.fromEntries(Object.entries(verdicts).map(([id, verdict]) => [id, { verdict, reason: verdict === 'pass' ? 'fine' : `${id} is off`, ...(id === 'facets' ? { facets: verdict === 'pass' ? [] : ['synonyms'] } : {}) }]));
 } });
 
 test('every Languages, Expertise and Creativity module has a rubric of named criteria', async () => {
@@ -103,6 +103,24 @@ test('a missed facets fail names its facets', async () => {
   const card = await graded({ facets: 'fail' }, { facets: [{ ...why, facet: 'antonyms' }, { ...why, facet: 'pronunciation' }] });
   assert.deepEqual(missed(card, judged('weak', { facets: 'weak' })), [{ criterion: 'facets', facets: ['antonyms', 'pronunciation'] }]);
   assert.deepEqual(missed(card, judged('fail', { facets: 'fail' })), []);
+});
+
+test('the judge names the facets at fault under the facets criterion, and the calibration checks it named the labelled one', async () => {
+  const criteria = await rubricOf('german');
+  const all = Object.fromEntries(criteria.map(criterion => [criterion.id, 'pass']));
+  let schema;
+  const provider = { complete: async request => { schema = request.schema; return (await scored({ ...all, facets: 'weak' }).complete(request)); } };
+  const judgement = await judgeCard(provider, 'german', criteria, { selection: 'Ufer', language: 'en', card: { core: { kind: 'word', key: 'Ufer', meanings: ['Rand'] }, facets: {} } });
+  assert.ok(schema.properties.facets.required.includes('facets'), 'the facets criterion must name its facets');
+  assert.ok(schema.properties.facets.properties.facets.items.enum.includes('antonyms'), 'by the module\'s facet ids');
+  assert.equal(schema.properties.sense.properties.facets, undefined, 'only the facets criterion names facets');
+  assert.deepEqual(judgement.scores.find(score => score.criterion === 'facets')?.facets, ['synonyms']);
+  const card = await graded({ facets: 'weak' }, { facets: [{ ...why, facet: 'synonyms' }] });
+  const with_ = (verdict, facets) => ({ scores: [{ criterion: 'facets', verdict, facets }] });
+  assert.deepEqual(named(card, with_('weak', ['synonyms', 'antonyms'])), { labelled: ['synonyms'], named: ['synonyms', 'antonyms'], flagged: true, hit: true });
+  assert.equal(named(card, with_('fail', ['antonyms']))?.hit, false, 'another facet named');
+  assert.equal(named(card, with_('pass', []))?.flagged, false, 'the criterion passed');
+  assert.equal(named(await graded({}, {}), with_('pass', [])), null, 'no labelled facet fault');
 });
 
 test('a card graded as a whole is missed when the judge does not fail it', () => {
