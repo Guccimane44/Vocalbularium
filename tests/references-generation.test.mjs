@@ -1,0 +1,132 @@
+// References and routing in generation (D385, v0.17.0 step 4): the rule, the
+// forms filled from a table, and an attempt written by the default model or the
+// fallback, with a fake references service, so no test reaches the network.
+import test from './helpers/database.mjs';
+import { test as unit } from 'node:test';
+import assert from 'node:assert/strict';
+import { route } from '../src/server/references/route.mjs';
+import { facetFromTable, withForms } from '../src/server/references/forms.mjs';
+import { isSentence } from '../src/server/references/index.mjs';
+import { fixture, finish, session } from './helpers/generation.mjs';
+import { useModules } from './helpers/pages.mjs';
+
+/** A selection's references as the service returns them, found everywhere unless told otherwise. @param {Record<string, any>} [overrides] */
+const found = (overrides = {}) => ({
+  word: 'Bank',
+  request: { references: [{ entry: 1, source: 'de.wiktionary.org', language: 'Deutsch', heading: 'Substantiv, f, Bänke', etymology: 'mittelhochdeutsch banc' }], thesaurus: [{ words: ['Sitzbank'] }] },
+  tables: [{ article: [{ singular: ['die Bank'], plural: ['die Bänke'] }], declension: [{ Singular: { Nominativ: ['die Bank'], Genitiv: ['der Bank'], Dativ: ['der Bank'], Akkusativ: ['die Bank'] }, Plural: { Nominativ: ['die Bänke'], Genitiv: ['der Bänke'], Dativ: ['den Bänken'], Akkusativ: ['die Bänke'] } }] }],
+  headings: ['Substantiv, f, Bänke'], sources: ['https://de.wiktionary.org/wiki/Bank'],
+  status: { de: 'found', en: 'none', openthesaurus: 'found' },
+  german: { entries: true, inflected: true, table: true, synonyms: true }, foreign: { synonyms: false },
+  ...overrides
+});
+const ALL = ['article', 'declension', 'etymology', 'synonyms', 'antonyms'];
+
+unit('a card routes to the fallback only for a lookup it needs that found nothing or failed', () => {
+  assert.deepEqual(route(ALL, found()), { fallback: false, reasons: [] });
+  assert.deepEqual(route(ALL, null), { fallback: false, reasons: [] }, 'a sentence makes no lookup');
+  assert.deepEqual(route(ALL, found({ german: { entries: true, inflected: true, table: false, synonyms: true } })).reasons, ['no-inflection-table']);
+  assert.deepEqual(route(['etymology', 'synonyms'], found({ german: { entries: true, inflected: true, table: false, synonyms: true } })).reasons, [], 'no grammar facet asked, no table needed');
+  assert.deepEqual(route(ALL, found({ german: { entries: true, inflected: false, table: false, synonyms: false } })).reasons, ['no-synonym-list'], 'an adverb needs no table');
+  assert.deepEqual(route(['etymology'], found({ german: { entries: true, inflected: false, table: false, synonyms: false } })).reasons, [], 'without Synonyms asked');
+  assert.deepEqual(route(ALL, found({ german: { entries: false, inflected: false, table: false, synonyms: false }, foreign: { synonyms: false } })).reasons, ['no-synonym-list'], 'a foreign word without a list');
+  assert.deepEqual(route(ALL, found({ german: { entries: false, inflected: false, table: false, synonyms: false }, foreign: { synonyms: true } })).reasons, []);
+  assert.deepEqual(route(ALL, found({ status: { de: 'failed', en: 'none', openthesaurus: 'found' } })).reasons, ['lookup-failed']);
+  assert.ok(isSentence('Wir saßen auf der Bank.') && !isSentence('Bank') && !isSentence('ins Gras beißen'));
+});
+
+unit('forms come from the table of the entry the core names, by the rules for alternatives', () => {
+  // Keks: Wiktionary lists the bare singular first among the plurals; the standard plural is taken.
+  const keks = { article: [{ singular: ['der Keks'], plural: ['die Keks', 'die Kekse'] }], declension: [{ Singular: { Nominativ: ['der Keks'], Genitiv: ['des Keks', 'des Kekses'] }, Plural: { Nominativ: ['die Keks', 'die Kekse'], Dativ: ['den Keks', 'den Keksen'] } }] };
+  assert.deepEqual(facetFromTable('article', keks.article[0]), { singular: 'der Keks', plural: 'die Kekse' });
+  assert.deepEqual(/** @type {any} */ (facetFromTable('declension', keks.declension[0])).rows.map((/** @type {any} */ row) => row.cells), [['der Keks', 'die Kekse'], ['des Keks', '—'], ['—', 'den Keksen']]);
+  // übersetzen: the entry's heading names the conjugation; without one, the core's "separable".
+  const conjugations = [{ Präsens: { ich: ['übersetze'] } }, { Präsens: { ich: ['setze über'] } }];
+  const tables = [{ conjugation: conjugations }, { conjugation: conjugations }, { conjugation: conjugations }];
+  const headings = ['Verb, untrennbar', 'Verb, trennbar', 'Verb'];
+  const conjugated = (/** @type {number} */ entry, /** @type {boolean | undefined} */ separable) =>
+    /** @type {any} */ (withForms({ core: { language: 'Deutsch', entry, ...(separable === undefined ? {} : { separable }) }, facets: { conjugation: 'the model\'s' } }, { tables, headings }, ['conjugation']).reply).facets.conjugation;
+  assert.deepEqual(conjugated(1).rows[0].cells, ['übersetze']);
+  assert.deepEqual(conjugated(2).rows[0].cells, ['setze über']);
+  assert.deepEqual(conjugated(3, true).rows[0].cells, ['setze über']);
+  assert.equal(conjugated(3), 'the model\'s', 'with neither, the model\'s forms stay');
+  // A table with nothing in it is never filled, and a foreign card never is.
+  assert.equal(facetFromTable('declension', { Singular: {}, Plural: {} }), undefined);
+  const foreign = withForms({ core: { language: 'Englisch', entry: 1 }, facets: {} }, { tables: [keks], headings: ['x'] }, ['article']);
+  assert.deepEqual(foreign.filled, []);
+  // The core's "entry" and "separable" never reach the stored card.
+  assert.deepEqual(Object.keys(withForms({ core: { language: 'Deutsch', entry: 0, separable: true, key: 'x' }, facets: {} }, { tables: [], headings: [] }, []).reply.core), ['language', 'key']);
+});
+
+/** A German reply for Bank: the model's own forms, which the table replaces. @param {Record<string, unknown>} [facets] */
+const reply = (facets = {}) => ({ core: { kind: 'word', language: 'Deutsch', key: 'Bank', gramRole: 'noun', meanings: ['Sitzgelegenheit'], entry: 1 },
+  facets: { article: { singular: 'der Bank', plural: 'die Banks' }, etymology: { origins: ['Mittelhochdeutsch'], text: 'Von mittelhochdeutsch banc.' }, synonyms: ['Sitzbank'], ...facets } });
+
+/** @param {{ model: string, replies?: (() => unknown)[] }} options */
+function provider({ model, replies = [] }) {
+  const requests = /** @type {any[]} */ ([]);
+  return { model, requests, generate: async (/** @type {any} */ request) => { requests.push(request); const next = replies.shift(); return next ? next() : reply(); } };
+}
+
+/** A capture of Bank on a German module with the given facets, and what it stored. @param {import('node:test').TestContext} t @param {any} references @param {any} main @param {any} fallback */
+async function captured(t, references, main, fallback, facets = ['article', 'synonyms', 'etymology']) {
+  const { store, generation, capture } = await fixture(t, main, [], { references: { forSelection: async () => references }, fallback });
+  await useModules(store, ['german']);
+  const deck = await store.deck((await store.snapshot()).id);
+  await store.saveDeck('german', { deck: { ...deck, modules: [deck.modules[0], { id: 'g', type: 'german', facets }] } });
+  const page = await capture('Bank');
+  await finish(store, generation);
+  const german = (await store.page(page.id)).components.find(component => component.moduleType === 'german');
+  return { store, page, german, records: await store.generationRecords(page.id) };
+}
+
+test('a card whose lookups found everything is written by the default model from its references, with its forms from the table', async t => {
+  const main = provider({ model: 'claude-haiku-5-5' }), fallback = provider({ model: 'gemini-4-argon' });
+  const { german, records } = await captured(t, found(), main, fallback);
+  assert.equal(fallback.requests.length, 0);
+  assert.deepEqual(main.requests[0].references, found().request, 'the references go into the request');
+  assert.equal(german?.status, 'completed');
+  const text = JSON.stringify(german?.content);
+  // The stored article, with the main key highlighted as every card has it.
+  assert.match(text, /die ==Bank== · die Bänke/);
+  assert.doesNotMatch(text, /die Banks/, 'the table replaced the model\'s plural');
+  const record = /** @type {any} */ (Object.values(records)[0]);
+  assert.equal(record.article.model, 'claude-haiku-5-5');
+  assert.deepEqual(record.article.sources, ['https://de.wiktionary.org/wiki/Bank']);
+  assert.deepEqual(record.synonyms.sources, ['https://de.wiktionary.org/wiki/Bank', 'https://www.openthesaurus.de']);
+  assert.equal(record.core.sources, undefined);
+});
+
+test('a card whose table is missing goes to the fallback; a failed fallback is tried once more on the default model', async t => {
+  const missing = found({ tables: [null], german: { entries: true, inflected: true, table: false, synonyms: true } });
+  const main = provider({ model: 'claude-haiku-5-5' }), fallback = provider({ model: 'gemini-4-argon' });
+  const routed = await captured(t, missing, main, fallback);
+  assert.equal(fallback.requests.length, 1);
+  assert.equal(main.requests.length, 0);
+  assert.equal(/** @type {any} */ (Object.values(routed.records)[0]).core.model, 'gemini-4-argon');
+  assert.match(JSON.stringify(routed.german?.content), /die Banks/, 'with no table, the model\'s forms stay');
+
+  const failing = provider({ model: 'gemini-4-argon', replies: [() => { throw Object.assign(new Error('timeout'), { code: 'provider_timeout' }); }] });
+  const second = provider({ model: 'claude-haiku-5-5' });
+  const retried = await captured(t, missing, second, failing);
+  assert.equal(failing.requests.length, 1);
+  assert.equal(second.requests.length, 1);
+  assert.deepEqual(second.requests[0].references, missing.request, 'the default model gets the same references');
+  assert.equal(/** @type {any} */ (Object.values(retried.records)[0]).core.model, 'claude-haiku-5-5');
+});
+
+test('an etymology written empty when it should be left out is dropped, not a reason to refuse the card', async t => {
+  const main = provider({ model: 'claude-haiku-5-5', replies: [() => reply({ etymology: { origins: [], text: '' } })] });
+  const { german, records } = await captured(t, found(), main, null);
+  assert.equal(german?.status, 'completed');
+  assert.equal(/** @type {any} */ (Object.values(records)[0]).etymology, undefined);
+});
+
+test('without a references service, a card is written as before', async t => {
+  const main = provider({ model: 'claude-haiku-5-5' });
+  const { store, generation, capture } = await fixture(t, main, ['german']);
+  await capture('Bank');
+  await finish(store, generation);
+  assert.equal(main.requests[0].references, undefined);
+  assert.ok((await store.pendingAttempts(session)).length === 0);
+});

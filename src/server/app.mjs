@@ -5,6 +5,9 @@ import { randomUUID } from 'node:crypto';
 import { AccountStore, StoreError } from '../core/store.mjs';
 import { Authentication } from './auth.mjs';
 import { Generation } from './generation.mjs';
+import { createProvider } from './providers.mjs';
+import { DEFAULT_MODEL } from './opencode.mjs';
+import { createReferences } from './references/index.mjs';
 import { Audio } from './audio.mjs';
 import { apiFailure } from './api-failure.mjs';
 import { registerRoutes } from './routes.mjs';
@@ -59,10 +62,12 @@ function requestFailure(error, request) {
 /** @param {{
   databaseUrl?: string, outbox?: string, accountId?: number, authOptions?: ConstructorParameters<typeof Authentication>[1],
   provider?: GenerationProvider, generationOptions?: ConstructorParameters<typeof Generation>[2],
+  // References and routing (D385): on in the running API, off unless asked for in tests.
+  references?: { fallbackModel?: string } | null,
   speechProvider?: AudioProvider, audioOptions?: ConstructorParameters<typeof Audio>[2],
   diagnostics?: Diagnostics, logger?: FastifyServerOptions['logger'], documentationOnly?: boolean
 }} [options] */
-export async function createApplication({ databaseUrl, outbox, accountId = 1, authOptions, provider, generationOptions, speechProvider, audioOptions, diagnostics = new Diagnostics(), logger = false, documentationOnly = false } = {}) {
+export async function createApplication({ databaseUrl, outbox, accountId = 1, authOptions, provider, generationOptions, references = null, speechProvider, audioOptions, diagnostics = new Diagnostics(), logger = false, documentationOnly = false } = {}) {
   /** @param {Record<string, unknown>} event */
   const emit = event => diagnostics.emit({ ...diagnosticContext.getStore(), ...event });
   // A documentation-only application serves no requests, so its parts are
@@ -82,12 +87,20 @@ export async function createApplication({ databaseUrl, outbox, accountId = 1, au
   let audio;
   try {
     await authentication?.initialize();
+    // The fallback model, unless it is the default one, which turns routing off.
+    const fallbackModel = references?.fallbackModel;
+    const fallback = references && fallbackModel && fallbackModel !== (provider?.model ?? process.env.OPENCODE_MODEL ?? DEFAULT_MODEL) ? createProvider(undefined, { model: fallbackModel }) : null;
     generation = /** @type {Generation} */ (documentationOnly ? null : await Generation.create(store, provider, { ...generationOptions, emit,
+      ...(references ? { references: createReferences({ database: { query: (text, values) => store.database.reference(text, values) } }), fallback } : {}),
       diagnostic: (/** @type {Record<string, unknown>} */ event) => { emit({ ...event, event: 'generation.work', phase: event.event,
         severity: event.event === 'failed' ? 'error' : event.event === 'rejected' ? 'warn' : 'info',
         outcome: event.event === 'failed' || event.category === 'failed' ? 'failed' : event.event === 'rejected' ? 'rejected' : event.category === 'canceled' ? 'canceled' : ['settled', 'staged'].includes(/** @type {string} */ (event.event)) ? 'succeeded' : 'started' });
         generationOptions?.diagnostic?.(event); } }));
-    if (generation) { generation.provider.diagnostic = emit; diagnostics.addSecret(generation.provider.apiKey); }
+    if (generation) { generation.provider.diagnostic = emit; diagnostics.addSecret(generation.provider.apiKey); if (generation.fallback) generation.fallback.diagnostic = emit; }
+    // Until the owner loads the OpenThesaurus copy, German synonyms come from Wiktionary alone (D385): said once, at start.
+    if (generation && references) await store.database.reference('SELECT 1 FROM openthesaurus_copy LIMIT 1')
+      .then(result => { if (!result.rows.length) emit({ event: 'references.openthesaurus_missing', severity: 'warn', outcome: 'rejected', phase: 'startup' }); })
+      .catch(() => emit({ event: 'references.openthesaurus_missing', severity: 'warn', outcome: 'failed', phase: 'startup' }));
     // Spoken parts' audio (D24): its own jobs and limits beside the text attempts.
     audio = /** @type {Audio} */ (documentationOnly ? null : await Audio.create(store, speechProvider, { ...audioOptions, emit }));
     if (audio) { audio.provider.diagnostic = emit; diagnostics.addSecret(audio.provider.apiKey); }

@@ -4,7 +4,9 @@ const DIAGNOSTIC_VERSION = 1;
 export const MAX_EVENT_BYTES = 4 * 1024 * 1024;
 export const EXTENSION_LOG_BUDGET = 16 * 1024 * 1024;
 const textFields = ['operationId', 'requestId', 'pageId', 'componentId', 'attemptId', 'installationId',
-  'sessionId', 'route', 'method', 'category', 'errorType', 'errorCode', 'model', 'phase', 'promptVersion', 'language', 'voice'];
+  'sessionId', 'route', 'method', 'category', 'errorType', 'errorCode', 'model', 'phase', 'promptVersion', 'language', 'voice',
+  // A card's route and what its lookups found (D385): reasons and statuses, never the looked-up text.
+  'reasons', 'lookups'];
 const numberFields = ['durationMs', 'queueMs', 'active', 'queued', 'reserved', 'admitted', 'rejected',
   'status', 'sequence', 'maxTokens', 'dropped', 'textLength', 'bytes'];
 const contentEvents = new Set(['capture.invoked', 'capture.saved', 'generation.input', 'generation.output', 'provider.request', 'provider.response']);
@@ -12,7 +14,8 @@ const eventNames = new Set(['process.started', 'process.stopping', 'process.fail
   'readiness.failed', 'api.completed', 'capture.invoked', 'capture.saved', 'generation.input', 'generation.output',
   'generation.work', 'generation.facet_mismatch', 'provider.request', 'provider.response', 'recovery.started', 'recovery.completed',
   'recovery.failed', 'worker.started', 'worker.failed', 'request.started', 'request.completed',
-  'request.failed', 'logging.gap', 'speech.request', 'speech.response', 'audio.work']);
+  'request.failed', 'logging.gap', 'speech.request', 'speech.response', 'audio.work',
+  'generation.route', 'generation.fallback_failed', 'references.openthesaurus_missing']);
 
 // An event as a caller or the extension sent it, untrusted until checked here.
 /** @typedef {Record<string, unknown>} RawEvent */

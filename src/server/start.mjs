@@ -22,6 +22,7 @@ try {
     diagnostics, databaseUrl: config.databaseUrl,
     outbox: resolve(config.directory, 'generation-outbox'),
     generationOptions: { maxActive: config.generationMaxActive, maxQueued: config.generationMaxQueued },
+    references: config.references ? { fallbackModel: config.fallbackModel } : null,
     audioOptions: { maxActive: config.audioMaxActive, maxQueued: config.audioMaxQueued },
     logger: { level: config.logLevel }
   });
