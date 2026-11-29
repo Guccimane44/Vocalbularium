@@ -1,4 +1,8 @@
 import { defineFacet, escapeMarkdown, foreignLetters, list, object, scriptsOf, text } from '../../../../blocks.js';
+import { namesOfLanguage } from '../../german.js';
+
+// The longest run of words a card may share with its entry as it stands (D385).
+const MAX_COPIED_RUN = 7;
 
 // Where the selection comes from (0.16.4), in its own language, written in German: the languages it came through,
 // oldest first, then a short text. The module writes the header, its label and
@@ -37,5 +41,28 @@ export default defineFacet({
   }, {
     id: 'no-label', description: 'Neither the origins nor the text write the label the card shows before the origins.',
     test: value => [...value.origins, value.text].find(part => /stammt aus\s*:/i.test(part)) ? 'the model wrote the label "stammt aus:"' : null
+  }, {
+    id: 'origins-in-entry', description: 'With a reference, every origin the card names appears in the entry it was written from, the selection\'s own language aside (D385).',
+    test: (value, { core, references }) => {
+      const entry = references?.etymology?.toLowerCase();
+      if (!entry) return null;
+      const own = String(core.language ?? '').toLowerCase();
+      const missing = value.origins.filter(origin => {
+        const name = origin.trim().toLowerCase();
+        return name !== own && name !== 'deutsch' && name !== 'neuhochdeutsch' && !namesOfLanguage(origin).some(each => entry.includes(each));
+      });
+      return missing.length ? `the entry names no ${missing.join(', ')}` : null;
+    }
+  }, {
+    id: 'no-copied-run', description: `With a reference, the text shares no run of more than ${MAX_COPIED_RUN} words with its entry as it stands (D385).`,
+    test: (value, { references }) => {
+      const words = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}*\s-]/gu, ' ').split(/\s+/).filter(Boolean);
+      const entry = words(references?.etymology ?? '');
+      if (entry.length <= MAX_COPIED_RUN) return null;
+      const runs = new Set(entry.map((_, index) => entry.slice(index, index + MAX_COPIED_RUN + 1).join(' ')).filter(run => run.split(' ').length > MAX_COPIED_RUN));
+      const own = words(value.text);
+      const copied = own.map((_, index) => own.slice(index, index + MAX_COPIED_RUN + 1).join(' ')).find(run => runs.has(run));
+      return copied ? `the text copies "${copied}" from its entry` : null;
+    }
   }]
 });

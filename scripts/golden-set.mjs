@@ -7,7 +7,9 @@
 // modules write in (English by default), and each input runs `samples` times.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
+import pg from 'pg';
 import { OpenCodeProvider } from '../src/server/opencode.mjs';
+import { createReferences } from '../src/server/references/index.mjs';
 import { PARENTS } from '@vocabularium/domain/parents';
 import { goldenSets } from './golden-sets.mjs';
 import { runCard } from './golden-card.mjs';
@@ -21,17 +23,26 @@ const samples = Number(count);
 if (!Number.isInteger(samples) || samples < 1) throw new Error('Samples must be a whole number of at least 1.');
 const sets = goldenSets().map(set => ({ types: set.modules.filter(type => !only || type === only), inputs: set.inputs })).filter(set => set.types.length);
 const provider = new OpenCodeProvider();
+// German cards are written as generation writes them (D385): from their references, by the fallback when a
+// needed lookup finds nothing. Wiktionary's answers are kept under .data/references/ for reruns;
+// OpenThesaurus is read from DATABASE_URL's copy. VOCABULARIUM_REFERENCES=off writes them without.
+const withReferences = (process.env.VOCABULARIUM_REFERENCES ?? 'on') !== 'off';
+const database = withReferences && process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2 }) : null;
+const references = withReferences ? createReferences({ database, cache: process.env.VOCABULARIUM_REFERENCE_CACHE ?? '.data/references' }) : null;
+const fallbackModel = process.env.OPENCODE_FALLBACK_MODEL ?? 'gemini-4-argon';
+const fallback = withReferences && fallbackModel !== provider.model ? new OpenCodeProvider({ model: fallbackModel }) : null;
 const cost = meter(provider);
-const evidence = { date: new Date().toISOString(), provider: 'OpenCode Go', model: provider.model, language, samples, results: [] };
+const evidence = { date: new Date().toISOString(), provider: 'OpenCode Go', model: provider.model, ...(references ? { references: true, fallback: fallback?.model ?? null } : {}), language, samples, results: [] };
 for (const { types, inputs } of sets) for (const input of inputs) for (let sample = 1; sample <= samples; sample++) {
   const sessionId = randomUUID();
   for (const type of types) {
     // Each card's cost, from the service's count, and its time, retries included (M7).
     const [before, started] = [cost.spent(), performance.now()];
-    const result = await runCard({ provider, input, type, language, sample, sessionId });
+    const result = await runCard({ provider, input, type, language, sample, sessionId, references, fallback });
     evidence.results.push({ ...result, cost: cost.spent() - before, ms: Math.round(performance.now() - started) });
   }
 }
+await database?.end();
 const json = value => `\`\`\`json\n${JSON.stringify(value, null, 2)}\n\`\`\``;
 // The stored markdown, the core then each facet under its label, as the card shows it.
 const markdown = content => ['```markdown', content.core, ...Object.entries(content.facets).flatMap(([facet, text]) => ['', `## ${facet}`, text]), '```'].join('\n');
