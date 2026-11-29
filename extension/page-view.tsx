@@ -414,18 +414,22 @@ export function PageView({ page, deck, draft, isNew, editing, busy, error, pendi
     const gone = vanishing.has(item.id);
     // The parent's facets as tags on the card's edge, or hung from its tab while it is only its tab (0.7.1).
     const layout: TagLayout = empty || generating || isFolded ? 'folded' : 'edge';
-    const tagCount = item.facets?.length ?? 0;
-    const tagged = Boolean(controls && tagCount);
     // Which facets have content: none on a card that is only its tab; on
     // content outside the parent's layout, the sections cannot be told apart,
     // so no tag is marked.
     const { rendered } = read;
     const hasContent = (facet: FacetType) => rendered.kind === 'parent' && rendered.facets.some(each => each.facet === facet);
+    // A facet the card's language rules out (a grammar facet on a foreign word, D374) has no heading on the
+    // card (owner, 2026-11-28), so no tag either, unless the card still holds it or it is regenerating.
+    const ruled = rendered.kind === 'parent' ? rendered.ruledOut : {};
+    const tagFacets = (item.facets ?? []).filter(facet => ruled[facet as FacetType] !== 'language' || hasContent(facet as FacetType) || item.retryingFacet === facet);
+    const tagCount = tagFacets.length;
+    const tagged = Boolean(controls && tagCount);
     // While it is edited, a tag shows whether its facet has text in the draft (D09).
     const fieldDraft = editingId === item.id ? draft?.fields?.[item.id] : undefined;
     const filled = fieldDraft ? Object.entries(fieldDraft.facets).filter(([, text]) => hasText(text)).map(([facet]) => facet)
       : generating || !read.present ? [] : rendered.kind === 'parent' ? rendered.facets.map(each => each.facet) : undefined;
-    const tags = controls ? <FacetTags holderId={item.id} parent={item.moduleType as ParentType} facets={item.facets ?? []} filled={filled}
+    const tags = controls ? <FacetTags holderId={item.id} parent={item.moduleType as ParentType} facets={tagFacets} filled={filled}
       layout={layout} title={title} retrying={item.retryingFacet} failed={item.failedFacet} /> : null;
     const facets = controls && facetWindow.holder === item.id ? <FacetWindow key={facetWindow.round} closing={facetWindow.closing} onGone={facetWindow.gone} holderId={item.id} parent={item.moduleType as ParentType} title={title}
       facets={item.facets ?? []} disabled={controls.disabled} hasContent={hasContent}
