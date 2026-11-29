@@ -103,9 +103,9 @@ export class Provider {
   // A parent module (D08) as structured data (D09): its core, its flags first,
   // and its facets, in one call (D17); with a core, a facet's own Retry (0.7.3);
   // with a previous core, a card's Retry that keeps its reading (D19).
-  /** @param {Parameters<GenerateModule>[0] & { context?: string, language?: InterfaceLanguage, sessionId?: string }} request @param {AbortSignal} [signal] */
-  async generate({ module, selectedText, context, facets, core, previous, language, sessionId }, signal) {
+  /** @param {Parameters<GenerateModule>[0] & { context?: string, language?: InterfaceLanguage, references?: Readonly<Record<string, unknown>>, sessionId?: string }} request @param {AbortSignal} [signal] */
+  async generate({ module, selectedText, context, facets, core, previous, language, references, sessionId }, signal) {
     if (!isParentType(module.type)) throw new Error('Unsupported generation module.');
-    return this.complete(composeModule({ module, selectedText, context, facets: facets ?? [], core, previous, language }), signal, sessionId);
+    return this.complete(composeModule({ module, selectedText, context, facets: facets ?? [], core, previous, language, references }), signal, sessionId);
   }
 }

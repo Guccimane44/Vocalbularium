@@ -63,10 +63,13 @@ export type AttemptModule = ModuleInstance & Readonly<{
 }>;
 // The model and prompt version that produced a part of a component (D11).
 // From 0.14.0 a spoken part's entry adds the speech model and voice that spoke it (D24).
-export type GenerationEntry = Readonly<{ model: string | null; prompt: string; speech?: Readonly<{ model: string | null; voice: string | null }> }>;
+// `sources`: the pages a part was written from (D385), for its credit links.
+export type GenerationEntry = Readonly<{ model: string | null; prompt: string; sources?: readonly string[]; speech?: Readonly<{ model: string | null; voice: string | null }> }>;
+// What an attempt reports: one model and prompt for every part it wrote, and the sources of each assisted part.
+export type AttemptGeneration = Readonly<{ model: string | null; prompt: string; sources?: Readonly<Record<string, readonly string[]>> }>;
 export type GenerationRecord = Readonly<Record<string, GenerationEntry>>;
 // A provider result staged on its attempt, structured content when it succeeded (D09).
-export type AttemptResult = Readonly<{ ok: boolean; content?: unknown; generation?: GenerationEntry }>;
+export type AttemptResult = Readonly<{ ok: boolean; content?: unknown; generation?: AttemptGeneration }>;
 export type Attempt = Omit<AttemptRow, 'module' | 'result'> & Readonly<{ module: AttemptModule; result: AttemptResult | null }>;
 // One clip of a spoken part (D24), by its component, part and line.
 export type ClipKey = Readonly<{ pageId: string; componentId: string; part: string; line: number }>;

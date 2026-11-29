@@ -47,6 +47,12 @@ export function loadConfig(environment = process.env) {
   const audioMaxActive = generationLimit('AUDIO_MAX_ACTIVE', 2);
   const audioMaxQueued = generationLimit('AUDIO_MAX_QUEUED', 32);
   const diagnosticBudgetBytes = generationLimit('DIAGNOSTIC_BUDGET_BYTES', 256 * 1024 * 1024);
+  // References and routing (D385): German cards are written from dictionary
+  // entries, by OPENCODE_FALLBACK_MODEL when the lookups they need find nothing.
+  // VOCABULARIUM_REFERENCES=off writes every card as before.
+  const references = (environment.VOCABULARIUM_REFERENCES ?? 'on') !== 'off';
+  if (!['on', 'off', undefined].includes(environment.VOCABULARIUM_REFERENCES)) throw new Error('Invalid VOCABULARIUM_REFERENCES: choose on or off.');
+  const fallbackModel = environment.OPENCODE_FALLBACK_MODEL ?? 'gemini-4-argon';
   const diagnosticContent = environment.DIAGNOSTIC_CONTENT ?? 'full';
   if (!['full', 'metadata'].includes(diagnosticContent)) throw new Error('Invalid DIAGNOSTIC_CONTENT: choose full or metadata.');
 
@@ -61,5 +67,5 @@ export function loadConfig(environment = process.env) {
   }
   // Checked above: a PostgreSQL URL.
   return Object.freeze({ host, port, directory: resolve(dataDirectory), logLevel, databaseUrl: /** @type {string} */ (databaseUrl),
-    generationMaxActive, generationMaxQueued, audioMaxActive, audioMaxQueued, diagnosticBudgetBytes, diagnosticContent });
+    generationMaxActive, generationMaxQueued, audioMaxActive, audioMaxQueued, diagnosticBudgetBytes, diagnosticContent, references, fallbackModel });
 }

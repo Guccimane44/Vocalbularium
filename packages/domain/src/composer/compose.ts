@@ -70,7 +70,7 @@ const lengthIn = (unit: string, words: number) =>
 // What the facets rely on from the core (`facets.prompt.md`, optional) follows
 // the core's prompt, or the Retry prompt when a facet is written alone, so a
 // facet request carries it without the core's whole prompt.
-export function moduleInstructions(parent: ParentType, asked: readonly FacetType[], withCore = false, language: InterfaceLanguage = 'en', withPrevious = false): string {
+export function moduleInstructions(parent: ParentType, asked: readonly FacetType[], withCore = false, language: InterfaceLanguage = 'en', withPrevious = false, withReferences = false): string {
   const facets = live(parent, asked);
   const folder = folderOf(parent);
   const forFacets = optionalCatalogFile(`${folder}/facets/core/facets.prompt.md`);
@@ -79,8 +79,12 @@ export function moduleInstructions(parent: ParentType, asked: readonly FacetType
     : withPrevious ? `${withFacets(facetPrompt(parent, 'core'))}\n${catalogFile(`${folder}/facets/core/reading.prompt.md`)}` : withFacets(facetPrompt(parent, 'core'));
   const sections = facets.map(facet => `- ${facetPrompt(parent, facet)}`);
   const guide = familyOf(parent) === 'expertise' ? writingGuide(language) : null;
+  // A module's rules for the dictionary entries beside the request (D385,
+  // v0.17.0 step 4), only when the request carries them.
+  const references = withReferences ? optionalCatalogFile(`${folder}/references.prompt.md`) : '';
   return [core,
     sections.length ? `In "facets", write only these keys, each left out when it does not apply:\n${sections.join('\n')}` : 'Write "facets" as an empty object.',
+    ...(references ? [references] : []),
     read('./rules.md').replace('{{module}}', catalogFile(`${folder}/module.prompt.md`)),
     ...(guide ? [GUIDE_SECTIONS.slice(0, 4).map(heading => guide[heading]).join(' ')] : [])].join('\n')
     .replaceAll('{{language}}', LANGUAGE_NAMES[language] ?? 'English')
@@ -92,11 +96,23 @@ export function moduleInstructions(parent: ParentType, asked: readonly FacetType
 
 // The JSON schema of the result: the core (unless a facet's own Retry supplies
 // it) and the facets asked for, each optional.
-export function moduleSchema(parent: ParentType, asked: readonly FacetType[], withCore = false): JsonSchema {
+export function moduleSchema(parent: ParentType, asked: readonly FacetType[], withCore = false, withReferences = false): JsonSchema {
   const facets = live(parent, asked);
   const module = contentModule(parent);
   const facetSchema = schemaOf(Object.fromEntries(facets.map(facet => [facet, module.facets.find(each => each.id === facet)!.shape.schema])), []);
-  return withCore ? schemaOf({ facets: facetSchema }) : schemaOf({ core: module.core.shape.schema, facets: facetSchema });
+  if (withCore) return schemaOf({ facets: facetSchema });
+  // With references, the core names the entry it describes (D385): read by
+  // generation, then dropped before the module's shapes check the core.
+  const core = withReferences ? withReferenceFields(module.core.shape.schema) : module.core.shape.schema;
+  return schemaOf({ core, facets: facetSchema });
+}
+
+// The core's schema with "entry", the number of the reference entry the card
+// describes (0 for none), and "separable", whether a German verb is the
+// separable one where its entry has both.
+function withReferenceFields(schema: JsonSchema): JsonSchema {
+  const object = schema as JsonSchema & { properties?: Record<string, JsonSchema> };
+  return { ...object, properties: { ...(object.properties ?? {}), entry: { type: 'integer' }, separable: { type: 'boolean' } } } as JsonSchema;
 }
 
 // A retired facet a deck still lists is never asked for.
@@ -107,7 +123,7 @@ const live = (parent: ParentType, facets: readonly FacetType[]) =>
 // apply, or with `core`, a facet's own Retry written for that core. With
 // `previous`, the core's Retry writes the core again, keeping its reading (D28).
 // A card's Retry sends neither: it composes as a first attempt.
-export function composeModule({ module, selectedText, context, facets, core, previous, language }: {
+export function composeModule({ module, selectedText, context, facets, core, previous, language, references }: {
   module: Readonly<{ id: string; type: string }>;
   selectedText: string;
   context?: string;
@@ -117,13 +133,15 @@ export function composeModule({ module, selectedText, context, facets, core, pre
   previous?: CoreValue;
   // The account's interface language, which the Expertise modules write in.
   language?: InterfaceLanguage;
+  // The dictionary entries for the selection (D385): data, like the selection.
+  references?: Readonly<Record<string, unknown>>;
 }): Request {
   const parent = module.type as ParentType;
   return {
     name: 'vocabulary_parent_module',
-    instructions: moduleInstructions(parent, facets, Boolean(core), language, Boolean(previous && !core)),
-    input: { selectedText, ...(context ? { context } : {}), ...(core ? { core } : previous ? { previous } : {}), instanceId: module.id },
-    schema: moduleSchema(parent, facets, Boolean(core)),
+    instructions: moduleInstructions(parent, facets, Boolean(core), language, Boolean(previous && !core), Boolean(references)),
+    input: { selectedText, ...(context ? { context } : {}), ...(core ? { core } : previous ? { previous } : {}), ...(references ? references : {}), instanceId: module.id },
+    schema: moduleSchema(parent, facets, Boolean(core), Boolean(references)),
     maxTokens: MAX_TOKENS
   };
 }

@@ -138,7 +138,23 @@ send(request, prompts, signal, sessionId, reply)   // fills reply.status, reply.
 
 It declares whether it supports a native JSON schema (`nativeSchema`); otherwise the schema is sent inside the instructions, as OpenCode needs today. `Provider.complete(request, signal, sessionId)` wraps every adapter the same way: the 180-second timeout and cancellation, the diagnostics events, the error codes (`provider_unconfigured`, `provider_response`, `provider_invalid`, `provider_incomplete`, `provider_refused`), and the result's outer check (one JSON object with only the schema's top-level fields, each required part present). Before that check, a module's reply that is not JSON only because its core lacks the `}` before `"facets"` is repaired with that one brace; the repaired object passes the same checks, and any other malformed reply stays `provider_invalid`, never retried automatically. The domain also moves facet entries the provider wrote inside the core, named by the instance's facets, into `facets` before checking the shape (Q50, the owner's answer of 7 October 2026), and, for a card and for the core's own Retry ([D28](../decisions/d28.md)), drops a field the core's shape does not name when it is blank: null, empty or whitespace text, `{}` or `[]` (owner, 6 November 2026: “B: ignore blank extras”, amending [D09](../decisions/d09.md)). deepseek-v4.1-flash writes such fields in about 0.4% of cards before D29 and 1–3% with D29's `contextual`, such as `"contextual_note": ""` or `"facets": {}`; neither the prompt nor a native schema removed them without new failures. Any other stray field, one with a value, still fails the attempt, and the shapes themselves stay strict. `generate` composes the request and calls `complete`. The domain validates the content against the module's shapes; an adapter never checks content.
 
-OpenCode is the only adapter (`src/server/opencode.mjs`). `GENERATION_PROVIDER` chooses the provider (`opencode` by default, `src/server/providers.mjs`) and `OPENCODE_MODEL` its model, one pinned model at a time (Q46, the owner's answer of 7 October 2026). Changing either needs its own golden-set review ([C8](../decisions/conflicts.md#c8)).
+OpenCode is the only adapter (`src/server/opencode.mjs`). `GENERATION_PROVIDER` chooses the provider (`opencode` by default, `src/server/providers.mjs`) and `OPENCODE_MODEL` its default model. Changing either needs its own golden-set review ([C8](../decisions/conflicts.md#c8)).
+
+### References and routing (German)
+
+A German card is written with the selection's dictionary entries beside its request, and by one of two models ([D385](../decisions/d385-routing-by-lookup.md)):
+
+1. **Lookups first.** Before the request, `Generation.execute` asks the references service (`createReferences` in [`references/index.mjs`](../../src/server/references/index.mjs)) for the main key's entries. It reads the German and the English Wiktionary live, with 2 seconds a request, and the OpenThesaurus copy through `Postgres.reference`, outside any transaction and the ordered executor. A sentence (more than four words, or ending as one) makes no lookup. Nothing is kept.
+2. **The route.** `route` ([`references/route.mjs`](../../src/server/references/route.mjs)) sends the card to `OPENCODE_FALLBACK_MODEL` (Gemini 4 Argon by default) when a lookup the card's facets need found nothing or failed:
+   - a German noun, verb or adjective without its inflection table, when a grammar facet is asked;
+   - a German word without a synonym list, when Synonyms is asked;
+   - a foreign word without one in either Wiktionary.
+
+   Otherwise `OPENCODE_MODEL` writes it. A fallback that fails is tried once more on the default model with the same references (`generation.fallback_failed`). Setting the fallback to the default model, or `VOCABULARIUM_REFERENCES=off`, turns routing off. `generation.route` records each route, its reasons and each lookup's status, never the looked-up text.
+3. **The request.** The composer passes the numbered entries (`references`) and OpenThesaurus's senses (`thesaurus`) as input, adds the module's `references.prompt.md`, and lets the core name the entry it describes (`entry`) and, for a verb with both, whether it is the separable one (`separable`).
+4. **The reply.** `withForms` ([`references/forms.mjs`](../../src/server/references/forms.mjs)) replaces the article, declension, conjugation and comparison with the forms of that entry's table, by its rules for Wiktionary's alternatives (a plural that differs from the singular, the entry's own conjugation for *übersetzen*, the first auxiliary), and keeps the model's forms where a rule cannot decide. It then drops `entry` and `separable`, and an assisted facet written empty, before the module's shapes check the card.
+
+Without a references service (the tests, and other modules), a card is written as before. The OpenThesaurus copy is loaded by `npm run references:openthesaurus` (migration `0021`); until it is, the server says so once at start (`references.openthesaurus_missing`) and German synonyms come from Wiktionary alone.
 
 ### How the record is stored
 
@@ -150,6 +166,8 @@ It is stored as JSON in the component's `generation` column (migration `0015`), 
 { "core": { "model": "claude-haiku-5-5", "prompt": "3f9a0c1e8b27d455" },
   "examples": { "model": "claude-haiku-5-5", "prompt": "b81e44c09d3a7f12" } }
 ```
+
+A part written from references adds `sources`, the pages it came from, for its credit links: `"etymology": { "model": "claude-haiku-5-5", "prompt": "…", "sources": ["https://de.wiktionary.org/wiki/Bank"] }`, with `https://www.openthesaurus.de` among a synonym list's sources when the copy had a sense. The model is the one that wrote the card: the default or the fallback ([D385](../decisions/d385-routing-by-lookup.md)).
 
 A spoken part's entry adds `speech`, the speech model and voice that spoke it, such as `"pronunciation": { "model": "claude-haiku-5-5", "prompt": "…", "speech": { "model": "eleven_v4_turbo", "voice": "<voice id>" } }`; a clip's own Retry rewrites only `speech`.
 

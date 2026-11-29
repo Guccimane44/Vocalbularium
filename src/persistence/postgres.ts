@@ -113,6 +113,11 @@ export class Postgres {
   async run(text: string, values: unknown[] = []) {
     return this.client().query(text, values);
   }
+  // Reference data (the OpenThesaurus copy, D385): read straight from the pool,
+  // outside the account's transactions and the ordered executor, like a provider call.
+  async reference<T extends pg.QueryResultRow = pg.QueryResultRow>(text: string, values: unknown[] = []): Promise<{ rows: T[] }> {
+    return { rows: (await this.pool.query<T>(text, values)).rows };
+  }
   credential() {
     return this.transaction(async () => (await drizzle(this.client()).select().from(credentials)
       .where(eq(credentials.account_id, this.accountId)))[0]);

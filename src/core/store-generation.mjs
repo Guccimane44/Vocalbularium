@@ -11,7 +11,7 @@ import { hasFacetContent, isEmptyContent, parentContentOf, parentDocument, valid
 /** @import { BrowserSession, CapturePreparationRequest, Component, PageCaptureRequest, PageGenerateRequest, PublishRequest } from '@vocabularium/contracts' */
 /** @import { ParentContent } from '@vocabularium/domain/content' */
 /** @import { FacetType, ParentType } from '@vocabularium/domain/parents' */
-/** @import { Attempt, AttemptModule, AttemptResult, AttemptRow, ComponentRow, GenerationEntry, GenerationRecord } from './store-records.js' */
+/** @import { Attempt, AttemptModule, AttemptResult, AttemptRow, ComponentRow, AttemptGeneration, GenerationEntry, GenerationRecord } from './store-records.js' */
 import { StoreError, fail, digest, textValue, withFacets } from './store-common.mjs';
 import { PageStore } from './store-pages.mjs';
 
@@ -19,13 +19,15 @@ import { PageStore } from './store-pages.mjs';
 // content, the model and prompt version that produced it. A whole attempt
 // records the core and each facet it produced; a facet's own Retry only that
 // facet, the others keeping theirs, and the core's own Retry only the core. A result without a record leaves none.
-/** @param {GenerationRecord | null} previous @param {AttemptModule} module @param {ParentContent} content @param {GenerationEntry | undefined} made @returns {GenerationRecord | null} */
+/** @param {GenerationRecord | null} previous @param {AttemptModule} module @param {ParentContent} content @param {AttemptGeneration | undefined} made @returns {GenerationRecord | null} */
 function generationAfter(previous, module, content, made) {
-  const entry = made?.prompt ? { model: made.model ?? null, prompt: made.prompt } : null;
-  if (!module.retry) return entry ? Object.fromEntries(['core', ...Object.keys(content.facets)].map(part => [part, entry])) : null;
+  // Each part's entry, with the pages an assisted part was written from (D385).
+  const entryOf = (/** @type {string} */ part) => made?.prompt ? { model: made.model ?? null, prompt: made.prompt, ...(made.sources?.[part]?.length ? { sources: made.sources[part] } : {}) } : null;
+  if (!module.retry) return made?.prompt ? Object.fromEntries(['core', ...Object.keys(content.facets)].map(part => [part, /** @type {GenerationEntry} */ (entryOf(part))])) : null;
   const record = { ...(previous ?? {}) };
   // The core's own Retry (D28) records the core alone.
   const written = module.retry === 'core' ? hasText(content.core) : hasFacetContent(content, module.retry);
+  const entry = entryOf(module.retry);
   if (entry && written) record[module.retry] = entry;
   else delete record[module.retry];
   return Object.keys(record).length ? record : null;
@@ -149,7 +151,9 @@ export class GenerationStore extends PageStore {
       if (typeof result.ok !== 'boolean' || (result.ok && !(result.content && typeof result.content === 'object' && !Array.isArray(result.content)))) fail('invalid', 'Invalid component result.');
       // The model and prompt version that produced it (D11), when known.
       if (result.generation !== undefined && !(result.generation && typeof result.generation.prompt === 'string' &&
-        (result.generation.model === null || typeof result.generation.model === 'string'))) fail('invalid', 'Invalid generation record.');
+        (result.generation.model === null || typeof result.generation.model === 'string') &&
+        (result.generation.sources === undefined || (result.generation.sources && typeof result.generation.sources === 'object' &&
+          Object.values(result.generation.sources).every(urls => Array.isArray(urls) && urls.every(url => typeof url === 'string')))))) fail('invalid', 'Invalid generation record.');
       await this.database.run("UPDATE component_attempts SET result = $1 WHERE id = $2", [JSON.stringify(result), attemptId]);
     });
   }

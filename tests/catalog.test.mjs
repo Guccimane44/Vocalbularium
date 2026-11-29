@@ -60,7 +60,8 @@ test('each facet has one prompt, the core its own, a Retry prompt and a reading 
   for (const id of content) {
     const module = MODULES[id];
     const folder = new URL(`${folderOf(id)}/`, SRC);
-    assert.deepEqual(promptFiles(folder), ['module.prompt.md'], id);
+    // A module written from dictionary entries (D385) also has its rules for them.
+    assert.deepEqual(promptFiles(folder).filter(file => !(id === 'german' && file === 'references.prompt.md')), ['module.prompt.md'], id);
     // A module without facets has no facet to Retry, so no Retry prompt (D24).
     // What the facets rely on from the core may sit in its own file (facets.prompt.md).
     assert.deepEqual(promptFiles(new URL('facets/core/', folder)).filter(file => file !== 'facets.prompt.md'), ['core.prompt.md', 'reading.prompt.md', ...(module.facets.length ? ['retry.prompt.md'] : [])], `${id}.core`);

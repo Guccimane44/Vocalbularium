@@ -8,7 +8,8 @@ import { parentContentOf } from '@vocabularium/domain/content';
 /** @import { AccountStore } from '../core/store.mjs' */
 /** @import { AttemptResult } from '../core/store-records.js' */
 // What generation needs of a provider (D11); see Provider in provider.mjs.
-/** @typedef {{ generate(request: Parameters<GenerateModule>[0] & { context?: string, language?: import('@vocabularium/contracts').InterfaceLanguage, sessionId: string }, signal: AbortSignal): Promise<unknown>, model?: string | null, apiKey?: string, diagnostic?: (event: Record<string, unknown>) => void }} GenerationProvider */
+/** @typedef {{ generate(request: Parameters<GenerateModule>[0] & { context?: string, language?: import('@vocabularium/contracts').InterfaceLanguage, references?: Readonly<Record<string, unknown>>, sessionId: string }, signal: AbortSignal): Promise<unknown>, model?: string | null, apiKey?: string, diagnostic?: (event: Record<string, unknown>) => void }} GenerationProvider */
+/** @typedef {{ forSelection(mainKey: string): Promise<import('./references/index.mjs').SelectionReferences | null> }} ReferenceService */
 // An admitted attempt, queued or active.
 /** @typedef {{ attemptId: string, pageId: string, sessionId: string, admittedAt: number, outcome?: string }} Job */
 /** @typedef {{ count: number }} Reservation */
@@ -23,6 +24,17 @@ function contextOf(components) {
   return text || undefined;
 }
 import { createProvider } from './providers.mjs';
+import { route } from './references/route.mjs';
+import { withForms } from './references/forms.mjs';
+
+// The modules whose cards are written from references (D385): German only,
+// until v0.17.0 step 9 gives others sources of their own.
+const REFERENCE_MODULES = new Set(['german']);
+// An assisted facet a reply wrote empty, as when told to leave it out: dropped
+// before the module's shapes check it, so it never refuses the card.
+/** @param {string} facet @param {unknown} value */
+const emptyAssisted = (facet, value) => facet === 'etymology' ? !value || typeof value !== 'object' || !String(/** @type {any} */ (value).text ?? '').trim() || !(/** @type {any} */ (value).origins?.length)
+  : ['synonyms', 'antonyms'].includes(facet) ? Array.isArray(value) && !value.length : false;
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { diagnosticContext } from './diagnostics.mjs';
@@ -35,13 +47,34 @@ function existingContent(component) {
   return content;
 }
 
+/**
+ * The sources of a card's assisted parts, for its credit links: the Wiktionary
+ * pages for an etymology, antonyms or forms from a table, and OpenThesaurus
+ * too for synonyms when it had a sense.
+ * @param {any} content @param {import('./references/index.mjs').SelectionReferences} references @param {string[]} filled
+ * @returns {Record<string, string[]>}
+ */
+function sourcesOf(content, references, filled) {
+  const pages = references.sources;
+  const has = (/** @type {string} */ facet) => facet in (content?.facets ?? {});
+  /** @type {Record<string, string[]>} */
+  const sources = {};
+  if (pages.length && has('etymology')) sources.etymology = pages;
+  if (has('synonyms') && (pages.length || references.status.openthesaurus === 'found')) sources.synonyms = [...pages, ...(references.status.openthesaurus === 'found' ? ['https://www.openthesaurus.de'] : [])];
+  if (pages.length && has('antonyms')) sources.antonyms = pages;
+  for (const facet of filled) if (pages.length && has(facet)) sources[facet] = pages;
+  return sources;
+}
+
 export class Generation {
-  /** @param {AccountStore} store @param {GenerationProvider} [provider] @param {{ maxActive?: number, maxQueued?: number, diagnostic?: (event: Record<string, unknown>) => void, emit?: (event: Record<string, unknown>) => void }} [options] */
-  constructor(store, provider = createProvider(), { maxActive = 4, maxQueued = 16, diagnostic = () => {}, emit = () => {} } = {}) {
+  // `references` looks a selection up before its request (D385); without it, no card has references.
+  // `fallback` writes a card whose needed lookups found nothing; without it, the provider does.
+  /** @param {AccountStore} store @param {GenerationProvider} [provider] @param {{ maxActive?: number, maxQueued?: number, diagnostic?: (event: Record<string, unknown>) => void, emit?: (event: Record<string, unknown>) => void, references?: ReferenceService | null, fallback?: GenerationProvider | null }} [options] */
+  constructor(store, provider = createProvider(), { maxActive = 4, maxQueued = 16, diagnostic = () => {}, emit = () => {}, references = null, fallback = null } = {}) {
     if (!Number.isSafeInteger(maxActive) || maxActive < 1 || !Number.isSafeInteger(maxQueued) || maxQueued < 0) {
       throw new Error('Generation limits must be non-negative safe integers with at least one active slot.');
     }
-    this.store = store; this.provider = provider;
+    this.store = store; this.provider = provider; this.references = references; this.fallback = fallback;
     this.tasks = /** @type {Map<string, { task: Promise<void>, controller: AbortController, pageId: string, sessionId: string }>} */ (new Map());
     this.queue = /** @type {Job[]} */ ([]); this.reservations = /** @type {Set<Reservation>} */ (new Set());
     this.maxActive = maxActive; this.maxQueued = maxQueued;
@@ -168,10 +201,38 @@ export class Generation {
       let prompt = null;
       // The Expertise modules write in the account's interface language (D14, K36).
       const language = await this.store.language();
+      // The selection's references and the model that writes the card (D385).
+      const references = this.references && REFERENCE_MODULES.has(attempt.module.type) ? await this.references.forSelection(input.mainKey) : null;
+      const asked = attempt.module.retry && attempt.module.retry !== 'core' ? [attempt.module.retry] : attempt.module.facets ?? [];
+      const routed = route(asked, references);
+      const writer = routed.fallback && this.fallback ? this.fallback : this.provider;
+      if (references) this.emit({ event: 'generation.route', attemptId, pageId, componentId: attempt.component_id, outcome: 'succeeded',
+        category: writer === this.provider ? 'default' : 'fallback', model: writer.model ?? undefined, reasons: routed.reasons.join(','),
+        lookups: `de:${references.status.de},en:${references.status.en},openthesaurus:${references.status.openthesaurus}` });
+      /** @type {GenerationProvider} */
+      let wrote = writer;
+      /** @type {string[]} */
+      let filled = [];
       /** @type {GenerateModule} */
-      const generate = request => {
-        prompt = promptVersion(composeModule({ ...request, context: input.context, language }));
-        return this.provider.generate({ ...request, context: input.context, language, sessionId: pageId }, controller.signal);
+      const generate = async request => {
+        const extra = references ? { references: references.request } : {};
+        prompt = promptVersion(composeModule({ ...request, context: input.context, language, ...extra }));
+        const call = (/** @type {GenerationProvider} */ provider) => provider.generate({ ...request, context: input.context, language, ...extra, sessionId: pageId }, controller.signal);
+        let reply;
+        try { reply = await call(writer); }
+        catch (error) {
+          // A fallback that fails is tried once more on the default model, with the same references.
+          if (writer === this.provider || controller.signal.aborted) throw error;
+          this.emit({ event: 'generation.fallback_failed', attemptId, pageId, componentId: attempt.component_id, severity: 'warn', outcome: 'failed', errorCode: /** @type {any} */ (error)?.code });
+          wrote = this.provider;
+          reply = await call(this.provider);
+        }
+        if (!references) return reply;
+        // The forms of the entry the core names replace the model's; the core's "entry" goes.
+        const formed = withForms(reply, references, request.facets ?? []);
+        filled = formed.filled;
+        const facets = Object.fromEntries(Object.entries(/** @type {any} */ (formed.reply).facets ?? {}).filter(([facet, value]) => !emptyAssisted(facet, value)));
+        return { ...formed.reply, facets };
       };
       // A facet's own Retry (0.7.3) replaces only its section of the content kept meanwhile.
       // The core's own Retry (D28) writes the core alone, keeping its reading and flags.
@@ -186,7 +247,9 @@ export class Generation {
             category: `${module}.${facet}`, severity: 'warn', outcome: 'rejected' }) });
       if (controller.signal.aborted) return;
       // Structured content (D09), journalled and staged as data.
-      result = { ok: true, content: output, ...(prompt ? { generation: { model: this.provider.model ?? null, prompt } } : {}) };
+      // The record names the model that wrote the card and, with references, the pages its assisted parts came from (D385).
+      const sources = references ? sourcesOf(output, references, filled) : undefined;
+      result = { ok: true, content: output, ...(prompt ? { generation: { model: wrote.model ?? null, prompt, ...(sources && Object.keys(sources).length ? { sources } : {}) } } : {}) };
       this.emit({ event: 'generation.output', attemptId, pageId, componentId: attempt.component_id, outcome: 'succeeded', content: { output } });
     } catch (/** @type {any} */ error) {
       job.outcome = 'failed';
