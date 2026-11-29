@@ -651,6 +651,10 @@ mark { background: var(--highlight); color: inherit; border-radius: 3px; padding
 .facet-tab .spark[data-ending] { animation: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .facet[data-retrying] .facet-tab { box-shadow: 0 0 0 2px var(--fam, var(--fam-notes)) inset; } }
 .facet-note { font-weight: 400; letter-spacing: 0; text-transform: none; }
+/* A facet's credit (D385): the source it was written from, quiet under its text. */
+.facet-source { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-muted); }
+.facet-source a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-control); border-radius: 4px; }
+.facet-source a:hover { color: var(--ink); text-decoration-color: currentColor; }
 .facet-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 16px; line-height: 1.5; }
 .facet-actions { margin-inline-start: auto; display: inline-flex; gap: 4px; }
 /* A facet's Retry (0.7.3) and Delete, shown while the facet is pointed at. */

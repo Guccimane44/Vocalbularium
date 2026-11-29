@@ -25,6 +25,7 @@
   "card.menu.copyText": "Копировать текст",
   "card.menu.moveToPage": "Переместить на страницу…",
   "card.retryFailed": "Повтор не удался",
+  "card.source": "Источник:",
   "card.generatingDraft": "Этот компонент генерируется. Ваш черновик сохранён; сохраните его сами, когда генерация закончится.",
   "card.facetFailedAnnouncement": "{card}: не удалось сгенерировать раздел «{facet}».",
   "card.facetGeneratedAnnouncement": "{card}: раздел «{facet}» готов.",

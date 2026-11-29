@@ -119,7 +119,7 @@ function ComponentBody({ item, title, editable, draft, locked, persist, redraw, 
       {item.status === 'loading' && <p className="notice">{t('card.generatingDraft')}</p>}
       {tools}
     </CoreEditor>;
-    return <Content type={item.moduleType} rendered={rendered} mainKey={mainKey} controls={controls && { ...controls, editing: { facet: CORE_PART, node } }} />;
+    return <Content type={item.moduleType} rendered={rendered} mainKey={mainKey} sources={item.sources} controls={controls && { ...controls, editing: { facet: CORE_PART, node } }} />;
   }
   // One facet open on its own (D10): the card as it reads, that facet in its editor with its Save and Cancel.
   if (editable && fields && draft?.facet && isParentType(item.moduleType)) {
@@ -130,7 +130,7 @@ function ComponentBody({ item, title, editable, draft, locked, persist, redraw, 
       {item.status === 'loading' && <p className="notice">{t('card.generatingDraft')}</p>}
       {tools}
     </FacetEditor>;
-    return <Content type={item.moduleType} rendered={rendered} mainKey={mainKey} controls={controls && { ...controls, editing: { facet, node } }} />;
+    return <Content type={item.moduleType} rendered={rendered} mainKey={mainKey} sources={item.sources} controls={controls && { ...controls, editing: { facet, node } }} />;
   }
   if (editable && fields && isParentType(item.moduleType)) return <>
     <LiveEditor parent={item.moduleType} title={title} fields={fields} redraw={redraw} persist={persist}
@@ -148,7 +148,7 @@ function ComponentBody({ item, title, editable, draft, locked, persist, redraw, 
     {item.status === 'loading' && <p className="notice">{t('card.generatingDraft')}</p>}
   </>;
   const { rendered, present } = readContent(item.moduleType, item.content);
-  return present ? <Content type={item.moduleType} rendered={rendered} mainKey={mainKey} controls={controls}
+  return present ? <Content type={item.moduleType} rendered={rendered} mainKey={mainKey} sources={item.sources} controls={controls}
     spoken={spokenOf(item, mainKey)} /> : null;
 }
 

@@ -51,11 +51,13 @@ function existingContent(component) {
  * The sources of a card's assisted parts, for its credit links: the Wiktionary
  * pages for an etymology, antonyms or forms from a table, and OpenThesaurus
  * too for synonyms when it had a sense.
- * @param {any} content @param {import('./references/index.mjs').SelectionReferences} references @param {string[]} filled
+ * @param {any} content @param {import('./references/index.mjs').SelectionReferences} references @param {string[]} filled @param {number} entry
  * @returns {Record<string, string[]>}
  */
-function sourcesOf(content, references, filled) {
-  const pages = references.sources;
+function sourcesOf(content, references, filled, entry) {
+  // The page of the entry the core named, when it named one; otherwise every page looked up.
+  const host = entry > 0 ? /** @type {any} */ (references.request.references[entry - 1])?.source : null;
+  const pages = host ? references.sources.filter(url => new URL(url).hostname === host) : references.sources;
   const has = (/** @type {string} */ facet) => facet in (content?.facets ?? {});
   /** @type {Record<string, string[]>} */
   const sources = {};
@@ -213,6 +215,7 @@ export class Generation {
       let wrote = writer;
       /** @type {string[]} */
       let filled = [];
+      let entry = 0;
       /** @type {GenerateModule} */
       const generate = async request => {
         const extra = references ? { references: references.request } : {};
@@ -231,6 +234,7 @@ export class Generation {
         // The forms of the entry the core names replace the model's; the core's "entry" goes.
         const formed = withForms(reply, references, request.facets ?? []);
         filled = formed.filled;
+        entry = formed.entry;
         const facets = Object.fromEntries(Object.entries(/** @type {any} */ (formed.reply).facets ?? {}).filter(([facet, value]) => !emptyAssisted(facet, value)));
         return { ...formed.reply, facets };
       };
@@ -248,7 +252,7 @@ export class Generation {
       if (controller.signal.aborted) return;
       // Structured content (D09), journalled and staged as data.
       // The record names the model that wrote the card and, with references, the pages its assisted parts came from (D385).
-      const sources = references ? sourcesOf(output, references, filled) : undefined;
+      const sources = references ? sourcesOf(output, references, filled, entry) : undefined;
       result = { ok: true, content: output, ...(prompt ? { generation: { model: wrote.model ?? null, prompt, ...(sources && Object.keys(sources).length ? { sources } : {}) } } : {}) };
       this.emit({ event: 'generation.output', attemptId, pageId, componentId: attempt.component_id, outcome: 'succeeded', content: { output } });
     } catch (/** @type {any} */ error) {

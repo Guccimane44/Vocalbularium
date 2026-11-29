@@ -25,6 +25,7 @@
   "card.menu.copyText": "Copier le texte",
   "card.menu.moveToPage": "Déplacer vers une page…",
   "card.retryFailed": "Nouvel essai échoué",
+  "card.source": "Source :",
   "card.generatingDraft": "Ce composant est en cours de génération. Votre brouillon est conservé ; enregistrez-le vous-même une fois la génération terminée.",
   "card.facetFailedAnnouncement": "{card} : échec de la génération de la facette {facet}.",
   "card.facetGeneratedAnnouncement": "{card} : génération de la facette {facet} terminée.",

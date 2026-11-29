@@ -131,9 +131,9 @@ test('0.7.5: the parent editor in place: names and top line locked, no markdown 
   assert.equal(await card.locator('.facet[data-facet="synonyms"]').locator('.facet-body').textContent(), 'Böschung, **fest** ==p==');
   assert.equal(await card.locator('.facet[data-facet="antonyms"] ol li').count(), 1);
   assert.equal(await card.locator('.facet[data-facet="antonyms"] .md-highlight').textContent(), 'stark');
-  // The emptied Article keeps its heading, dimmed, with no text (D10, amended a sixth time).
-  assert.notEqual(await card.locator('.facet[data-facet="article"]').getAttribute('data-unfilled'), null);
-  assert.equal(await card.locator('.facet[data-facet="article"] .facet-body').count(), 0);
+  // The emptied Article is gone, heading and all: this card's key is English, and a grammar facet on a
+  // foreign word shows no heading (owner, 2026-11-28; D374). A facet that applies keeps its dimmed heading (D10, sixth amendment).
+  assert.equal(await card.locator('.facet[data-facet="article"]').count(), 0);
   // The default highlight is the main key's yellow (D10, amended a third time); the card draws no emphasis of its own (fourth).
   assert.equal(await card.locator('.facet[data-facet="antonyms"] .md-highlight').evaluate(node => getComputedStyle(node).backgroundColor),
     await a.page.evaluate(() => { const probe = document.body.appendChild(Object.assign(document.createElement('i'), { style: 'background: var(--highlight)' }));

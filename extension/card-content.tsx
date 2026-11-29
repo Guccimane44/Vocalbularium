@@ -217,8 +217,10 @@ export function readContent(type: string, content: Component['content']): { rend
 // D10's sixth amendment every facet the card has shows its heading, an empty
 // one dimmed, without text, and with its Edit, Retry and Delete. Anything
 // else, and the user's own text, is plain text with its line breaks.
-export function Content({ type, rendered, mainKey, controls, spoken }: {
+export function Content({ type, rendered, mainKey, controls, spoken, sources }: {
   type: string; rendered: Rendered; mainKey: string; controls?: FacetControls; spoken?: Spoken;
+  // The pages each facet was written from (D385), for its credit link.
+  sources?: Component['sources'];
 }) {
   // Context and Text as markdown (D10, amended a fourth time), edited from their tab.
   if (rendered.kind === 'note') return <Markdown blocks={rendered.blocks} mainKey={mainKey} className="note-body" />;
@@ -265,10 +267,13 @@ export function Content({ type, rendered, mainKey, controls, spoken }: {
     if (facet) return <section key={name} {...section(name, slot)}>
       {facetHead(name, true, slot?.handle)}
       <Markdown blocks={facet.body} mainKey={mainKey} className="facet-body" />
+      <FacetSources urls={sources?.[name]} />
     </section>;
     // A facet the card has without content: its heading only, dimmed (D10, amended a sixth time),
     // also while it generates on its own.
-    return controls?.retrying === name || controls?.facets?.includes(name)
+    // A grammar facet on a foreign word's card (D374) shows no heading (owner, 2026-11-28), unless it is
+    // generating on its own; one ruled out by the word's part of speech keeps its heading, its Retry unavailable.
+    return controls?.retrying === name || (controls?.facets?.includes(name) && ruled[name] !== 'language')
       ? <section key={name} {...section(name, slot)} data-unfilled data-pending={controls?.retrying === name || undefined}>{facetHead(name, false, slot?.handle)}</section> : null;
   };
   // The card's facets in its own order (D26); without controls, the parent's.
@@ -318,6 +323,22 @@ export function Content({ type, rendered, mainKey, controls, spoken }: {
         : part(name))}
     </FacetSorter> : order.map(name => part(name)))}
   </div>;
+}
+
+// A facet's credit (D385): its source's name, linked to the page it came from,
+// such as "Source: Wiktionary" or "Source: Wiktionary · OpenThesaurus". The
+// links are followed, as OpenThesaurus asks, and open beside the page.
+function FacetSources({ urls }: { urls?: readonly string[] }) {
+  const names = [...new Map((urls ?? []).flatMap(url => {
+    let host: string;
+    try { host = new URL(url).hostname; } catch { return []; }
+    const name = host.endsWith('wiktionary.org') ? 'Wiktionary' : host.endsWith('openthesaurus.de') ? 'OpenThesaurus' : null;
+    return name ? [[name, url] as const] : [];
+  })).entries()];
+  if (!names.length) return null;
+  return <p className="facet-source">{t('card.source')}{' '}
+    {names.map(([name, url], index) => <Fragment key={name}>{index > 0 && ' · '}<a href={url} target="_blank" rel="noopener">{name}</a></Fragment>)}
+  </p>;
 }
 
 // Where a card's facet section stands while its facets are reordered (D26):

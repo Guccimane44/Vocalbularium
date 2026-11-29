@@ -25,6 +25,7 @@
   "card.menu.copyText": "Copy text",
   "card.menu.moveToPage": "Move to page…",
   "card.retryFailed": "Retry failed",
+  "card.source": "Source:",
   "card.generatingDraft": "This component is generating. Your draft is preserved; save explicitly after generation finishes.",
   "card.facetFailedAnnouncement": "{card}: {facet} failed to generate.",
   "card.facetGeneratedAnnouncement": "{card}: {facet} generated.",
