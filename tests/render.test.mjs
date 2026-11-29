@@ -39,7 +39,7 @@ test('a card written before keeps its Pronunciation and its grammar facets for a
   const card = renderParent('german', stored);
   assert.deepEqual(card.facets.map(each => each.facet), ['article', 'examples', 'pronunciation'], 'every stored facet renders');
   assert.equal(card.ruledOut.pronunciation, 'retired', 'a retired facet has no Retry');
-  assert.equal(card.ruledOut.article, 'role', 'nor does a grammar facet on a foreign key');
+  assert.equal(card.ruledOut.article, 'language', 'nor does a grammar facet on a foreign key, ruled out by its language');
   const request = composeModule({ module: { id: 'g', type: 'german' }, selectedText: 'bank', facets: ['article', 'pronunciation'] });
   assert.ok(!('pronunciation' in request.schema.properties.facets.properties) && !/"pronunciation"/.test(request.instructions), 'the request never names it');
   let asked;

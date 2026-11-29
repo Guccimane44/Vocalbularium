@@ -25,6 +25,7 @@
   "card.menu.copyText": "复制文本",
   "card.menu.moveToPage": "移到页面…",
   "card.retryFailed": "重试失败",
+  "card.source": "来源：",
   "card.generatingDraft": "此组件正在生成。你的草稿已保留；生成完成后请手动保存。",
   "card.facetFailedAnnouncement": "{card}：{facet}生成失败。",
   "card.facetGeneratedAnnouncement": "{card}：{facet}已生成。",

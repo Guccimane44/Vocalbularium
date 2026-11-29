@@ -107,6 +107,9 @@ export const ComponentSchema = Type.Object({
   retryingFacet: Type.Optional(Type.String({ minLength: 1 })),
   failedFacet: Type.Optional(Type.String({ minLength: 1 })),
   content: BlockDocumentSchema,
+  // The pages each facet was written from (D385), by facet ID, for its credit
+  // link: a Wiktionary page, or https://www.openthesaurus.de. Absent without any.
+  sources: Type.Optional(Type.Record(Type.String({ minLength: 1 }), Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }))),
   // Null when the component has never had a generation attempt.
   status: Type.Union([ComponentStatusSchema, Type.Null()]),
   attemptId: Type.Union([Type.String({ minLength: 1 }), Type.Null()])

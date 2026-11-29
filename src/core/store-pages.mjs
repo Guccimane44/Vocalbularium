@@ -71,6 +71,15 @@ function parentEdit(component, value, facet, page, core = false) {
   return parentDocument(content);
 }
 
+// Each facet's sources from a component's generation record (D385), for its credit link.
+/** @param {string | null} generation @returns {{ sources?: Record<string, string[]> }} */
+function sourcesOf(generation) {
+  if (!generation) return {};
+  const record = /** @type {Record<string, { sources?: string[] }>} */ (JSON.parse(generation));
+  const sources = Object.fromEntries(Object.entries(record).filter(([part, entry]) => part !== 'core' && entry?.sources?.length).map(([part, entry]) => [part, /** @type {string[]} */ (entry.sources)]));
+  return Object.keys(sources).length ? { sources } : {};
+}
+
 export class PageStore extends DeckStore {
   /** @param {string} id @returns {Promise<Page>} */
   async page(id) {
@@ -91,7 +100,7 @@ export class PageStore extends DeckStore {
             ...withFacets(row.module_type, row.facets), ...(isParentType(row.module_type) ? { waitingFacets: waiting } : {}),
             ...(retry && row.status === 'loading' ? { retryingFacet: retry } : {}),
             ...(retry && row.attempt_state === 'failed' ? { failedFacet: retry } : {}),
-            content: JSON.parse(row.content), status: row.status, attemptId: row.attempt_id };
+            content: JSON.parse(row.content), ...sourcesOf(row.generation), status: row.status, attemptId: row.attempt_id };
         });
       return { id: page.id, deckId: page.deck_id, selectedText: page.selected_text, createdAt: page.created_at,
         components, status: pageStatus(components) };

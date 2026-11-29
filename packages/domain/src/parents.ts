@@ -91,7 +91,10 @@ export function appliesTo(parent: ParentType, facet: FacetType, core: CoreValue)
 // a word-only facet on a sentence, a grammar facet for another kind of word,
 // an Expertise facet outside the subject, a concept that has none, or a
 // facet the module no longer writes.
-export type RuledOut = 'sentence' | 'role' | 'subject' | 'none' | 'retired';
+// `language`: the facet describes only a selection in the module's language, and this one is foreign (D374).
+export type RuledOut = 'sentence' | 'role' | 'language' | 'subject' | 'none' | 'retired';
+// The parts of speech a grammar facet's condition may name.
+const ROLES = ['noun', 'verb', 'adjective', 'adverb', 'preposition', 'pronoun', 'conjunction', 'article', 'numeral', 'interjection'];
 export function ruledOut(parent: ParentType, facet: FacetType, core: CoreValue): RuledOut | null {
   if (appliesTo(parent, facet, core)) return null;
   const definition = contentModule(parent).facets.find(each => each.id === facet);
@@ -99,6 +102,8 @@ export function ruledOut(parent: ParentType, facet: FacetType, core: CoreValue):
   if (definition.retired) return 'retired';
   if (!definition.applies.includes(core.kind === 'sentence' ? 'sentence' : 'word_phrase')) return 'sentence';
   if (contentModule(parent).core.flags.includes('relevance')) return core.relevance === 'subject' ? 'none' : 'subject';
+  // Ruled out whatever the part of speech: by the selection's language, as a grammar facet on a foreign word.
+  if (definition.when && !ROLES.some(gramRole => definition.when!({ ...core, gramRole }))) return 'language';
   return 'role';
 }
 // The given facets that apply to a written core, in the parent's order.

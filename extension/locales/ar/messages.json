@@ -25,6 +25,7 @@
   "card.menu.copyText": "نسخ النص",
   "card.menu.moveToPage": "نقل إلى صفحة…",
   "card.retryFailed": "فشلت إعادة المحاولة",
+  "card.source": "المصدر:",
   "card.generatingDraft": "يجري توليد هذا المكوّن. مسودتك محفوظة؛ احفظها بنفسك بعد انتهاء التوليد.",
   "card.facetFailedAnnouncement": "{card}: تعذّر توليد {facet}.",
   "card.facetGeneratedAnnouncement": "{card}: تم توليد {facet}.",

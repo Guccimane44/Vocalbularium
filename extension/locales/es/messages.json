@@ -25,6 +25,7 @@
   "card.menu.copyText": "Copiar el texto",
   "card.menu.moveToPage": "Mover a otra página…",
   "card.retryFailed": "Falló el reintento",
+  "card.source": "Fuente:",
   "card.generatingDraft": "Este componente se está generando. Tu borrador se conserva; guárdalo manualmente cuando termine la generación.",
   "card.facetFailedAnnouncement": "{card}: no se pudo generar {facet}.",
   "card.facetGeneratedAnnouncement": "{card}: se ha generado {facet}.",

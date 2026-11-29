@@ -95,6 +95,8 @@ test('a card whose lookups found everything is written by the default model from
   assert.deepEqual(record.article.sources, ['https://de.wiktionary.org/wiki/Bank']);
   assert.deepEqual(record.synonyms.sources, ['https://de.wiktionary.org/wiki/Bank', 'https://www.openthesaurus.de']);
   assert.equal(record.core.sources, undefined);
+  // The page payload carries each facet's sources for its credit link, the core's none.
+  assert.deepEqual(german?.sources, { article: ['https://de.wiktionary.org/wiki/Bank'], synonyms: ['https://de.wiktionary.org/wiki/Bank', 'https://www.openthesaurus.de'], etymology: ['https://de.wiktionary.org/wiki/Bank'] });
 });
 
 test('a card whose table is missing goes to the fallback; a failed fallback is tried once more on the default model', async t => {
