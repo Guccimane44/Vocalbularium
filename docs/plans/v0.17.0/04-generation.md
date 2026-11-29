@@ -25,7 +25,7 @@ Step 3b's lookups and prototype go into the product's generation: each German ca
 
 ## The decision record
 
-A new decision record, `docs/decisions/d<issue>-routing-by-lookup.md`, with its GitHub issue. It replaces D11's "one pinned model at a time" (Q46) with two models and a rule, and it settles:
+[D385](../../decisions/d385-routing-by-lookup.md), with its GitHub issue [#385](https://github.com/Guccimane44/Vocalbularium/issues/385). It replaces D11's "one pinned model at a time" (Q46) with two models and a rule, and it settles:
 
 1. **The models:** Haiku 5.5 by default, and Gemini 4 Argon as the fallback. Both are on OpenCode Go, so they share one adapter, `OpenCodeProvider`, with two model names (`OPENCODE_MODEL`, `OPENCODE_FALLBACK_MODEL`). Setting the fallback to the default model turns routing off, which step 5 does if Argon doesn't earn its place.
 2. **The rule.** A card goes to the fallback when a lookup it needs found nothing, or failed:
