@@ -1,7 +1,8 @@
 # D385: Route by lookup, with Argon as the fallback model
 
 - **Opened:** 2026-11-29
-- **Status:** proposed
+- **Status:** accepted (owner, 2026-11-29, in chat: "Accept D385"); not applied yet
+- **Notion:** pending (no access to the decision log from this session)
 - **Source:** the owner in a Claude Code chat, 29 November 2026, issue [#385](https://github.com/Guccimane44/Vocalbularium/issues/385): "if there is a look up then it is great. but if there is no such a lookup, we use stronger model … and we use argon as that stronger option", then "yes, rewrite the master plan". The [v0.17.0 master plan](../plans/v0.17.0/README.md#routing-by-lookup) and the [step 4 plan](../plans/v0.17.0/04-generation.md).
 - **Affected docs:** [generation](../subsystems/generation.md) (the provider section and the generation record), [module catalog](../subsystems/module-catalog.md) (the German core's `entry` and `separable` fields, the reference rules in its prompts), [quality gate](../subsystems/quality-gate.md) (content checks with references, the German rubric), the [page](../screens/page.md) screen (credit links, a foreign card's hidden headings), the [code standards](../code-standards.md) (the reference lookups' privacy row), [D11](d11.md) and [D36](d36.md) (one pinned model), [scope](../product/scope.md)
 - **Open items:** whether Argon earns its place, measured in v0.17.0 step 5; until then the fallback is on.
