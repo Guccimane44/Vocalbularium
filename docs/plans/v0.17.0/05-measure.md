@@ -77,6 +77,42 @@ Each is a decision for the owner, taken from the report. None is built in this s
 4. The judge on A and B, in batches.
 5. The report, and a summary for the owner with each facet that falls short and the choice it needs.
 
+## Results (2026-11-30)
+
+Run A: 675 cards, 6 unusable (invalid result); run B: 120 cards on the 40 keys A routed, 3 unusable; run C: 225 cards, 6 unusable. Judged by Opus 5.5 through Claude Code with every reference; the scorer for the forms. The full report is `.data/step5/2026-11-29T12-55-13-340Z-bench-a-german.md`.
+
+**No facet meets the bar on the test split.** Run A, test split, fail / weak:
+
+| Facet | Fail | Weak | Rated by |
+| --- | ---: | ---: | --- |
+| article | 18.8% | 0% | scorer |
+| declension | 13.1% | 0% | scorer |
+| conjugation | 2.6% | 0% | scorer |
+| comparison | 20% | 0% | scorer |
+| case | 5.6% | 0% | scorer |
+| etymology | 31.8% | 13.9% | checks + judge |
+| synonyms | 10.6% | 4.8% | check + judge |
+| antonyms | 4.1% | 1% | check + judge |
+| meaning | 2.9% | 7.2% | judge |
+| German | 5.4% | 11.5% | judge |
+| examples | 5.4% | 11.9% | judge |
+| simple translation | 1.4% | 21.2% | judge |
+| grammar tip (least trustworthy) | 11% | 24.4% | judge |
+
+**The forms got worse with references, from a few keys.** Run C, without references, failed article 8.7%, declension 3% and comparison 0% on the test split. Run A's form fails come from about a dozen keys that fail in every sample, where the lookup filled a form the golden set rejects:
+
+- `forms.mjs` takes the plural that differs from the singular, so a zero plural with a colloquial second one becomes "die Mädchens", "die Fräuleins".
+- Wiktionary's variant first: "die Chaiselonguen", the weak "verbleichte".
+- The wrong entry of a homonym: "das Band" for "der Band" (a book).
+- A table for a word with none: indeclinable lila and prima, not comparable tot, ocker, haushoch.
+- Reflexive verbs: "ich schäme mich" against the golden "schäme mich" is the scorer's format, not a fault; "schnäuze" without "mich" is a fault.
+
+**Argon earns its place.** On the routed keys, Argon (run A) against Haiku with the same references (run B), fail rates: meaning 2.5% against 10.3%, etymology 16.3% against 25.5%, examples 0.8% against 4.5%, synonyms 5.9% against 12.5%, simple translation 0% against 2.6%. About 40 keys, so the spreads are wide, but every judged facet but German favours Argon. The fallback stays.
+
+**Cost and time:** $0.0039 and 10.7 s per card as built (Haiku $0.0016, Argon $0.0150), against $0.0015 and 8.9 s for Haiku without references. 120 of 675 cards (17.8%) were routed: 111 for no synonym list, 9 for no inflection table; 60 of 515 German cards and 60 of 160 foreign ones. Argon wrote 118 of them; 2 fell back to Haiku.
+
+**Antonyms without a list:** 14 cards on Haiku, 14.3% fail and 42.9% weak, against 5.8% and 1.2% with a list. Too few cards to change D385 on; most keys without a list already route for having no synonym list.
+
 ## Open questions for the owner
 
 1. **The bar:** at most 2% fail and 10% weak per facet on the test split, or a different line? Taken as the default until you say otherwise.
