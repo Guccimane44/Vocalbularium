@@ -124,6 +124,20 @@ What fails now:
 
 Case (prepositions) has no table and was not run again: 5.6% on the test split, from durch, anhand and aufgrund naming a second case.
 
+**Etymology, fixed and measured again (2026-11-30).** Run A's etymology fails had four causes: a change of meaning or a stage the entry lacks, written because the facet asks how the word came to its meaning; a compared cognate made an origin; a place name's etymology left out as a proper name's; and lookups that found no entry or the wrong word ("Ufer," "#Fernweh", "Wollen" finding das Wollen, "gehört" finding only hören, "schon" finding schonen). The reference rule now names the change of meaning and compared forms and allows one sentence; a place name has an etymology where its entry gives one; a capture is cleaned before its lookup; a capitalised capture also reads the lower-case page; a form's page follows each of its lemmas, and only when every German section on it is a form. Run A ran again with all of it, one sample (225 cards, 1 unusable), judged as before:
+
+| Etymology, per card | Before (3 samples) | After (1 sample) |
+| --- | ---: | ---: |
+| the judge fails it | 13.8% | 6.7% |
+| the judge calls it weak | 13.5% | 15.6% |
+| left out although its entry has one (`requested-facet-present`) | 2.5% | 0.9% |
+| an origin its entry lacks (`origins-in-entry`) | 3.9% | 4.9% |
+| a run of 8 words copied from its entry (`no-copied-run`) | 13.8% | 16.4% |
+
+The facet's fail rate is unchanged (33.3% on the test split) because **the copy check now fails most of them.** The runs it finds are mostly the stock phrases of German etymology ("das Wort ist seit dem 8. Jahrhundert belegt", "aus dem Adjektiv fern und dem Substantiv weh"), and the rule to say only what the entry says draws the writer nearer its wording. Generation does not act on the check, so cards as built keep these runs. Whether such phrases count as copying under D385 is the owner's decision.
+
+Still left out: German words whose entry on the German Wiktionary has no etymology (schon, mit); the English Wiktionary's German section has one, which the lookup does not read. Typos and fragments (Weter, ngsamkeit) have no entry to look up before the card is written.
+
 **Argon earns its place.** On the routed keys, Argon (run A) against Haiku with the same references (run B), fail rates: meaning 2.5% against 10.3%, etymology 16.3% against 25.5%, examples 0.8% against 4.5%, synonyms 5.9% against 12.5%, simple translation 0% against 2.6%. About 40 keys, so the spreads are wide, but every judged facet but German favours Argon. The fallback stays.
 
 **Cost and time:** $0.0039 and 10.7 s per card as built (Haiku $0.0016, Argon $0.0150), against $0.0015 and 8.9 s for Haiku without references. 120 of 675 cards (17.8%) were routed: 111 for no synonym list, 9 for no inflection table; 60 of 515 German cards and 60 of 160 foreign ones. Argon wrote 118 of them; 2 fell back to Haiku.
