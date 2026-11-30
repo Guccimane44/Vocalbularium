@@ -136,6 +136,16 @@ Case (prepositions) has no table and was not run again: 5.6% on the test split, 
 
 The facet's fail rate is unchanged (33.3% on the test split) because **the copy check now fails most of them.** The runs it finds are mostly the stock phrases of German etymology ("das Wort ist seit dem 8. Jahrhundert belegt", "aus dem Adjektiv fern und dem Substantiv weh"), and the rule to say only what the entry says draws the writer nearer its wording. Generation does not act on the check, so cards as built keep these runs. Whether such phrases count as copying under D385 is the owner's decision. **The owner took etymology as good enough on 2026-11-30**, the judge not being perfect either: the copy check and its limit stay as they are.
 
+**The grammar tip, fixed and measured again (2026-12-01).** Nearly all its fails were false forms (Tische "mit Umlaut", "du flichst", schwimmen with haben, Realpolitik "ohne Plural") that the card's own tables had right: the model wrote the tip without the table the code fills the forms from afterwards. Each German entry in the request now carries its principal forms (genitive and plural; present, past and Perfekt; comparison), a cell showing only when Wiktionary gives one form for it, else "mehrere Formen" (shown both forms, the model wrote die Mädchens and verbleichte, which forms.mjs then kept). A tip's point about a form says only what those forms show. Run A again, one sample, dev and test together:
+
+| Grammar tip | Fail | Weak |
+| --- | ---: | ---: |
+| before | 14.8% | 30.2% |
+| forms shown, both forms of a cell | 9.5% | 15.5% |
+| forms shown, one form a cell (as built) | 9.0% | 22.8% |
+
+The forms as built: article 2%, declension 1%, conjugation 0%, comparison 4%, case 0% fail, from Leute, Stelldichein and tot alone. The weak rate moves between single samples; the fail rate held in both runs.
+
 Still left out: German words whose entry on the German Wiktionary has no etymology (schon, mit); the English Wiktionary's German section has one, which the lookup does not read. Typos and fragments (Weter, ngsamkeit) have no entry to look up before the card is written.
 
 **Argon earns its place.** On the routed keys, Argon (run A) against Haiku with the same references (run B), fail rates: meaning 2.5% against 10.3%, etymology 16.3% against 25.5%, examples 0.8% against 4.5%, synonyms 5.9% against 12.5%, simple translation 0% against 2.6%. About 40 keys, so the spreads are wide, but every judged facet but German favours Argon. The fallback stays.
