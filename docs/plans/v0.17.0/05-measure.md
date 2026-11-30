@@ -107,6 +107,23 @@ Run A: 675 cards, 6 unusable (invalid result); run B: 120 cards on the 40 keys A
 - A table for a word with none: indeclinable lila and prima, not comparable tot, ocker, haushoch.
 - Reflexive verbs: "ich schäme mich" against the golden "schäme mich" is the scorer's format, not a fault; "schnäuze" without "mich" is a fault.
 
+**Fixed, and measured again (2026-11-30).** `forms.mjs` now checks the model's forms against the table instead of overruling them: a cell keeps the model's form when Wiktionary lists it; of several genders or conjugations, the one the model agrees with most; a facet the model left out stays out, and Wiktionary's "none" or "–" takes one away; a reflexive verb Wiktionary conjugates bare keeps the model's forms. The scorer reads a cell without its row's own pronoun. The 115 keys with forms ran again as built, three samples (345 cards, $0.78, 3 unusable):
+
+| Facet | Test fail | Test spread | Dev fail | Before (test) | Run C (test) | Meets the bar |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| article | 3 of 69 (4.3%) | 0 | 0 of 92 | 18.8% | 8.7% | **no** |
+| declension | 1 of 99 (1%) | 3 | 2 of 132 (1.5%) | 13.1% | 3% | yes |
+| conjugation | 0 of 39 | 0 | 0 of 57 | 2.6% | 15.4% | yes |
+| comparison | 0 of 30 | 0 | 1 of 40 (2.5%) | 20% | 0% | yes |
+
+What fails now:
+
+- **Leute**, all three samples: the model leaves out the article of a plural-only noun, as it did before the fix and in run C. A prompt matter, not a table one; it alone keeps article over the bar.
+- **Fräulein**, one sample: the model wrote "den Fräuleins", which Wiktionary lists, so it was kept.
+- **viel** (two samples) and **illuster** (one), dev: the model left out a declension or comparison the word has, which the table used to fill. "A facet the model left out stays out" costs these 3 and saves 9 (lila, prima, tot); Wiktionary's data can't tell the two kinds apart.
+
+Case (prepositions) has no table and was not run again: 5.6% on the test split, from durch, anhand and aufgrund naming a second case.
+
 **Argon earns its place.** On the routed keys, Argon (run A) against Haiku with the same references (run B), fail rates: meaning 2.5% against 10.3%, etymology 16.3% against 25.5%, examples 0.8% against 4.5%, synonyms 5.9% against 12.5%, simple translation 0% against 2.6%. About 40 keys, so the spreads are wide, but every judged facet but German favours Argon. The fallback stays.
 
 **Cost and time:** $0.0039 and 10.7 s per card as built (Haiku $0.0016, Argon $0.0150), against $0.0015 and 8.9 s for Haiku without references. 120 of 675 cards (17.8%) were routed: 111 for no synonym list, 9 for no inflection table; 60 of 515 German cards and 60 of 160 foreign ones. Argon wrote 118 of them; 2 fell back to Haiku.
