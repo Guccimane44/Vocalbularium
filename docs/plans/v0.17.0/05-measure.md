@@ -134,7 +134,7 @@ Case (prepositions) has no table and was not run again: 5.6% on the test split, 
 | an origin its entry lacks (`origins-in-entry`) | 3.9% | 4.9% |
 | a run of 8 words copied from its entry (`no-copied-run`) | 13.8% | 16.4% |
 
-The facet's fail rate is unchanged (33.3% on the test split) because **the copy check now fails most of them.** The runs it finds are mostly the stock phrases of German etymology ("das Wort ist seit dem 8. Jahrhundert belegt", "aus dem Adjektiv fern und dem Substantiv weh"), and the rule to say only what the entry says draws the writer nearer its wording. Generation does not act on the check, so cards as built keep these runs. Whether such phrases count as copying under D385 is the owner's decision.
+The facet's fail rate is unchanged (33.3% on the test split) because **the copy check now fails most of them.** The runs it finds are mostly the stock phrases of German etymology ("das Wort ist seit dem 8. Jahrhundert belegt", "aus dem Adjektiv fern und dem Substantiv weh"), and the rule to say only what the entry says draws the writer nearer its wording. Generation does not act on the check, so cards as built keep these runs. Whether such phrases count as copying under D385 is the owner's decision. **The owner took etymology as good enough on 2026-11-30**, the judge not being perfect either: the copy check and its limit stay as they are.
 
 Still left out: German words whose entry on the German Wiktionary has no etymology (schon, mit); the English Wiktionary's German section has one, which the lookup does not read. Typos and fragments (Weter, ngsamkeit) have no entry to look up before the card is written.
 
