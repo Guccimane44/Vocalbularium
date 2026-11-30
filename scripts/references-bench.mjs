@@ -8,7 +8,7 @@
 // .data/references/, so run B gets the answers run A had; OpenThesaurus is read
 // from DATABASE_URL's copy. The run file is written after every card, and
 // --resume <file> carries on where one stopped.
-// Usage: npm run references:bench -- a [--samples 3] [--part dev|test] [--limit <n>] [--resume <file>]
+// Usage: npm run references:bench -- a [--samples 3] [--part dev|test] [--limit <n>] [--ids <id,id>] [--resume <file>]
 //        npm run references:bench -- b --routed <run A file> [--samples 3]
 //        npm run references:bench -- c [--samples 1]
 // The run file goes to .data/golden/, where npm run golden:score and npm run judge read it.
@@ -38,7 +38,7 @@ export function remaining(inputs, samples, done = []) {
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-    samples: { type: 'string' }, part: { type: 'string' }, limit: { type: 'string' }, resume: { type: 'string' }, routed: { type: 'string' } } });
+    samples: { type: 'string' }, part: { type: 'string' }, limit: { type: 'string' }, resume: { type: 'string' }, routed: { type: 'string' }, ids: { type: 'string' } } });
   const [run] = positionals;
   if (!RUNS.includes(run)) throw new Error('Name a run: a, b or c (docs/plans/v0.17.0/05-measure.md).');
   if (!process.env.OPENCODE_API_KEY) throw new Error('Configure OPENCODE_API_KEY in the ignored .env file first.');
@@ -56,6 +56,8 @@ async function main() {
     const ids = new Set(resumed?.routed ?? routedIds(JSON.parse(await readFile(values.routed, 'utf8'))));
     inputs = inputs.filter(input => ids.has(input.id));
   }
+  // Some keys again, such as those a change to the forms rules touches.
+  if (values.ids) { const ids = new Set(values.ids.split(',')); inputs = inputs.filter(input => ids.has(input.id)); }
   if (values.limit) inputs = inputs.slice(0, Number(values.limit));
 
   const provider = new OpenCodeProvider();
@@ -68,7 +70,7 @@ async function main() {
   const spent = () => costs.reduce((sum, each) => sum + each.spent(), 0);
 
   const date = resumed?.date ?? new Date().toISOString();
-  const file = values.resume ?? `.data/golden/${date.replace(/[:.]/g, '-')}-bench-${run}${values.part ? `-${values.part}` : ''}-german.json`;
+  const file = values.resume ?? `.data/golden/${date.replace(/[:.]/g, '-')}-bench-${run}${values.part ? `-${values.part}` : ''}${values.ids ? '-ids' : ''}-german.json`;
   const evidence = resumed ?? { date, provider: 'OpenCode Go', model: provider.model, bench: run, references: run !== 'c', fallback: fallback?.model ?? null,
     language: 'en', samples, part: values.part ?? null, ...(run === 'b' ? { routed: inputs.map(input => input.id), from: values.routed } : {}), results: [] };
   await mkdir('.data/golden', { recursive: true });

@@ -55,6 +55,25 @@ unit('forms come from the table of the entry the core names, by the rules for al
   assert.equal(facetFromTable('declension', { Singular: {}, Plural: {} }), undefined);
   const foreign = withForms({ core: { language: 'Englisch', entry: 1 }, facets: {} }, { tables: [keks], headings: ['x'] }, ['article']);
   assert.deepEqual(foreign.filled, []);
+  // Where Wiktionary lists several forms, the model's own is kept when it is one of them (step 5).
+  const filledWith = (/** @type {any} */ table, /** @type {string} */ facet, /** @type {any} */ own) =>
+    withForms({ core: { language: 'Deutsch', entry: 1 }, facets: own === undefined ? {} : { [facet]: own } }, { tables: [table], headings: ['x'] }, [facet]);
+  const maedchen = { article: [{ singular: ['das Mädchen'], plural: ['die Mädchen', 'die Mädchens'] }] };
+  assert.equal(filledWith(maedchen, 'article', { singular: 'das Mädchen', plural: 'die Mädchen' }).reply.facets.article.plural, 'die Mädchen');
+  assert.equal(filledWith(keks, 'article', { singular: 'der Keks', plural: 'die Kekses' }).reply.facets.article.plural, 'die Kekse', 'a form Wiktionary lacks is replaced');
+  const chaiselongue = { article: [{ singular: ['die Chaiselongue'], plural: ['die Chaiselonguen', 'die Chaiselongues'] }, { singular: ['das Chaiselongue'], plural: ['die Chaiselonguen', 'die Chaiselongues'] }] };
+  assert.deepEqual(filledWith(chaiselongue, 'article', { singular: 'das Chaiselongue', plural: 'die Chaiselongues' }).reply.facets.article, { singular: 'das Chaiselongue', plural: 'die Chaiselongues' }, 'the gender the model agrees with');
+  const verbleichen = { conjugation: [{ Präteritum: { ich: ['verbleichte'] } }, { Präteritum: { ich: ['verblich'] } }] };
+  assert.deepEqual(filledWith(verbleichen, 'conjugation', { columns: ['Präteritum'], rows: [{ label: 'ich', cells: ['verblich'] }] }).reply.facets.conjugation.rows[0].cells, ['verblich'], 'the conjugation the model agrees with');
+  // A facet the model left out stays out; Wiktionary's "none" or "–" takes one away.
+  const lila = { declension: [{ Maskulinum: { 'stark Nominativ': ['lilaner'] } }] };
+  assert.deepEqual(filledWith(lila, 'declension', undefined).reply.facets, {});
+  assert.deepEqual(filledWith({ comparison: 'none' }, 'comparison', { positive: 'haushoch', comparative: 'haushöher', superlative: 'am haushöchsten' }).reply.facets, {});
+  const ocker = filledWith({ comparison: [{ positive: ['ocker'], comparative: ['–'], superlative: ['am –'] }] }, 'comparison', { positive: 'ocker', comparative: 'ockerer', superlative: 'am ockersten' });
+  assert.deepEqual([ocker.reply.facets, ocker.filled], [{}, ['comparison']]);
+  // A reflexive verb that Wiktionary conjugates bare keeps the model's forms.
+  const own = { columns: ['Präsens'], rows: [{ label: 'ich', cells: ['schnäuze mich'] }] };
+  assert.equal(filledWith({ conjugation: [{ Präsens: { ich: ['schnäuze'] } }] }, 'conjugation', own).reply.facets.conjugation, own);
   // The core's "entry" and "separable" never reach the stored card.
   assert.deepEqual(Object.keys(withForms({ core: { language: 'Deutsch', entry: 0, separable: true, key: 'x' }, facets: {} }, { tables: [], headings: [] }, []).reply.core), ['language', 'key']);
 });
