@@ -5,6 +5,7 @@
 // test-run cache is only for scripts, and the server never sets it.
 import { lookUp } from './wiktionary.mjs';
 import { lookUpOpenThesaurus } from './openthesaurus.mjs';
+import { principalForms } from './forms.mjs';
 
 const PARTS = /** @type {Record<string, string>} */ ({ Substantiv: 'noun', Verb: 'verb', Adjektiv: 'adjective' });
 
@@ -55,6 +56,7 @@ export function createReferences({ database = null, timeoutMs, fetch: fetchImpl,
       const all = [...wiktionary.de.entries, ...wiktionary.en.entries];
       const references = all.map((entry, index) => ({
         entry: index + 1, source: `${entry.host}.wiktionary.org`, language: entry.language, heading: entry.heading,
+        ...(principalForms(entry.inflection) ? { forms: principalForms(entry.inflection) } : {}),
         ...(entry.etymology ? { etymology: entry.etymology } : {}),
         ...(entry.synonyms?.length ? { synonyms: entry.synonyms } : {}), ...(entry.antonyms?.length ? { antonyms: entry.antonyms } : {})
       }));

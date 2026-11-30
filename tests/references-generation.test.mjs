@@ -5,7 +5,7 @@ import test from './helpers/database.mjs';
 import { test as unit } from 'node:test';
 import assert from 'node:assert/strict';
 import { route } from '../src/server/references/route.mjs';
-import { facetFromTable, withForms } from '../src/server/references/forms.mjs';
+import { facetFromTable, principalForms, withForms } from '../src/server/references/forms.mjs';
 import { cleaned, isSentence } from '../src/server/references/index.mjs';
 import { fixture, finish, session } from './helpers/generation.mjs';
 import { confirmed, useModules } from './helpers/pages.mjs';
@@ -76,6 +76,13 @@ unit('forms come from the table of the entry the core names, by the rules for al
   // A reflexive verb that Wiktionary conjugates bare keeps the model's forms.
   const own = { columns: ['Präsens'], rows: [{ label: 'ich', cells: ['schnäuze mich'] }] };
   assert.equal(filledWith({ conjugation: [{ Präsens: { ich: ['schnäuze'] } }] }, 'conjugation', own).reply.facets.conjugation, own);
+  // Each entry's principal forms reach the request, for the grammar tip to check its points against.
+  assert.equal(principalForms({ declension: [{ Singular: { Nominativ: ['der Tisch'], Genitiv: ['des Tischs', 'des Tisches'] }, Plural: { Nominativ: ['die Tische'], Dativ: ['den Tischen'] } }] }),
+    'der Tisch, des Tischs oder des Tisches; Plural: die Tische, den Tischen');
+  assert.equal(principalForms({ conjugation: [{ Präsens: { ich: ['flechte'], du: ['flichtst'], 'er/sie/es': ['flicht'] }, Präteritum: { ich: ['flocht'] }, Perfekt: { 'er/sie/es': ['hat geflochten'] } }] }),
+    'ich flechte, du flichtst, er/sie/es flicht; Präteritum: ich flocht; Perfekt: er/sie/es hat geflochten');
+  assert.equal(principalForms({ comparison: [{ positive: ['ocker'], comparative: ['–'], superlative: ['am –'] }], declension: 'none' }), 'keine Steigerung | undekliniert');
+  assert.equal(principalForms(null), null);
   // The core's "entry" and "separable" never reach the stored card.
   assert.deepEqual(Object.keys(withForms({ core: { language: 'Deutsch', entry: 0, separable: true, key: 'x' }, facets: {} }, { tables: [], headings: [] }, []).reply.core), ['language', 'key']);
 });

@@ -131,3 +131,37 @@ export function withForms(reply, { tables, headings }, asked) {
   }
   return { reply: { ...reply, core, facets }, filled, entry: chosen >= 0 ? chosen + 1 : 0 };
 }
+
+/** A cell's forms as one line: "des Keks oder des Kekses". @param {unknown} forms */
+const either = forms => (Array.isArray(forms) ? forms : []).filter(form => typeof form === 'string' && form && !isDash(form)).join(' oder ');
+
+/**
+ * An entry's principal forms, from its table, as one line the model reads
+ * before writing a grammar tip about them (step 5: most false tips were about
+ * a plural, an umlaut, a genitive or a Perfekt the table has right). Several
+ * genders or conjugations are joined by " | "; null when the table has none.
+ * @param {Record<string, unknown> | null | undefined} table @returns {string | null}
+ */
+export function principalForms(table) {
+  if (!table) return null;
+  /** @type {string[]} */
+  const lines = [];
+  const declensions = Array.isArray(table.declension) ? /** @type {any[]} */ (table.declension).filter(each => each?.Singular) : [];
+  for (const each of declensions) {
+    const singular = [either(each.Singular?.Nominativ), either(each.Singular?.Genitiv)].filter(Boolean).join(', ');
+    const plural = [either(each.Plural?.Nominativ), either(each.Plural?.Dativ)].filter(Boolean).join(', ');
+    lines.push(plural ? `${singular}; Plural: ${plural}` : `${singular}; kein Plural`);
+  }
+  for (const each of Array.isArray(table.conjugation) ? /** @type {any[]} */ (table.conjugation) : []) {
+    const present = ['ich', 'du', 'er/sie/es'].map(person => { const form = either(each?.Präsens?.[person]); return form && `${person} ${form}`; }).filter(Boolean).join(', ');
+    const past = either(each?.Präteritum?.ich), perfect = either(each?.Perfekt?.['er/sie/es']);
+    lines.push([present, past && `Präteritum: ich ${past}`, perfect && `Perfekt: er/sie/es ${perfect}`].filter(Boolean).join('; '));
+  }
+  if (table.comparison === 'none') lines.push('keine Steigerung');
+  else for (const each of Array.isArray(table.comparison) ? /** @type {any[]} */ (table.comparison) : []) {
+    if (facetFromTable('comparison', each) === null) { lines.push('keine Steigerung'); continue; }
+    lines.push(`Steigerung: ${[each.positive, each.comparative, each.superlative].map(either).join(', ')}`);
+  }
+  if (table.declension === 'none') lines.push('undekliniert');
+  return lines.length ? lines.join(' | ') : null;
+}
