@@ -78,9 +78,13 @@ unit('forms come from the table of the entry the core names, by the rules for al
   assert.equal(filledWith({ conjugation: [{ Präsens: { ich: ['schnäuze'] } }] }, 'conjugation', own).reply.facets.conjugation, own);
   // Each entry's principal forms reach the request, for the grammar tip to check its points against.
   assert.equal(principalForms({ declension: [{ Singular: { Nominativ: ['der Tisch'], Genitiv: ['des Tischs', 'des Tisches'] }, Plural: { Nominativ: ['die Tische'], Dativ: ['den Tischen'] } }] }),
-    'der Tisch, des Tischs oder des Tisches; Plural: die Tische, den Tischen');
+    'der Tisch, mehrere Formen; Plural: die Tische, den Tischen', 'a cell with two forms shows neither');
+  assert.equal(principalForms({ declension: [{ Singular: { Nominativ: ['das Mädchen'] }, Plural: { Nominativ: ['die Mädchen', 'die Mädchens'] } }] }), 'das Mädchen; Plural: mehrere Formen');
   assert.equal(principalForms({ conjugation: [{ Präsens: { ich: ['flechte'], du: ['flichtst'], 'er/sie/es': ['flicht'] }, Präteritum: { ich: ['flocht'] }, Perfekt: { 'er/sie/es': ['hat geflochten'] } }] }),
     'ich flechte, du flichtst, er/sie/es flicht; Präteritum: ich flocht; Perfekt: er/sie/es hat geflochten');
+  // Two conjugations are merged: where they differ, neither is shown.
+  assert.equal(principalForms({ conjugation: [{ Präsens: { ich: ['verbleiche'] }, Präteritum: { ich: ['verbleichte'] } }, { Präsens: { ich: ['verbleiche'] }, Präteritum: { ich: ['verblich'] } }] }),
+    'ich verbleiche; Präteritum: ich mehrere Formen');
   assert.equal(principalForms({ comparison: [{ positive: ['ocker'], comparative: ['–'], superlative: ['am –'] }], declension: 'none' }), 'keine Steigerung | undekliniert');
   assert.equal(principalForms(null), null);
   // The core's "entry" and "separable" never reach the stored card.

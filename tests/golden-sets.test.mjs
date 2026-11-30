@@ -58,7 +58,7 @@ test('a wrong conjugation cell fails only the failure points that own it', () =>
   relabelled.rows[2].label = 'er, sie, es';
   assert.equal(score([card('laufen', 'verb', { conjugation: relabelled })], 'conjugation').verdict, 'pass');
   // A cell that repeats its row's pronoun is read without it.
-  assert.equal(score([card('laufen', 'verb', { conjugation: conjugation({ 'Präsens|ich': 'ich laufe', 'Präsens|er/sie/es': 'er läuft' }) })], 'conjugation').verdict, 'pass');
+  assert.equal(score([card('laufen', 'verb', { conjugation: conjugation({ 'Präsens|ich': 'ich laufe', 'Präsens|er/sie/es': 'er/sie/es läuft', 'Präsens|wir': 'wir laufen' }) })], 'conjugation').verdict, 'pass');
   assert.equal(score([card('laufen', 'verb', { conjugation: conjugation({ 'Präsens|ich': 'du laufe' }) })], 'conjugation').verdict, 'fail', 'only its own row\'s pronoun');
 });
 

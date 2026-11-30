@@ -284,7 +284,7 @@ function cellsOfCard(value, shape, bare = false) {
   return new Map((Array.isArray(value?.rows) ? value.rows : []).flatMap((/** @type {any} */ row) =>
     columns.map((/** @type {string} */ column, /** @type {number} */ index) => {
       const rowLabel = String(row?.label ?? '');
-      const pronoun = label(rowLabel).split('/').find(each => normalise(String(row?.cells?.[index] ?? '')).startsWith(`${each} `));
+      const pronoun = [label(rowLabel), ...label(rowLabel).split('/')].find(each => normalise(String(row?.cells?.[index] ?? '')).startsWith(`${each} `));
       const cell = normalise(String(row?.cells?.[index] ?? '')).slice(pronoun ? pronoun.length + 1 : 0);
       return [`${label(column)}|${label(String(row?.label ?? ''))}`, bare ? cell.split(/\s*\/\s*/).map(part => part.split(' ').at(-1)).join('/') : cell];
     })));
