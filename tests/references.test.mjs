@@ -66,6 +66,21 @@ test('a word with no page is "none", and a request that fails or times out is "f
   assert.equal(timedOut.de.status, 'failed');
 });
 
+test('a capitalised capture of a lower-case word is looked up lower-case too', async () => {
+  /** @type {string[]} */
+  const asked = [];
+  const fetch = /** @type {typeof globalThis.fetch} */ (async (_url, init) => {
+    const title = new URLSearchParams(String(init?.body)).get('titles') ?? '';
+    asked.push(title);
+    return Response.json({ query: { pages: [{ title, missing: true }] } });
+  });
+  await lookUp('Author', { fetch });
+  assert.deepEqual([...new Set(asked)].sort(), ['Author', 'author']);
+  asked.length = 0;
+  await lookUp('author', { fetch });
+  assert.deepEqual([...new Set(asked)], ['author'], 'a lower-case capture is looked up once');
+});
+
 test('a lookup sends only the selection and the User-Agent naming the repository', async () => {
   // Replays the recorded responses through a fetch that keeps every request.
   const recorded = readdirSync(RECORDED).filter(file => file.endsWith('.json')).map(file => JSON.parse(readFileSync(`${RECORDED}/${file}`, 'utf8')));

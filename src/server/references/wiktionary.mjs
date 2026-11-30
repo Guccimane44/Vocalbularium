@@ -89,6 +89,9 @@ async function lookUpOn(host, selection, options) {
   const client = wiktionaryClient(host, options);
   try {
     let page = await client.page(selection);
+    // Wiktionary's titles keep their case: a capitalised capture of a lower-case word ("Author") is tried lower-case.
+    const lower = selection.charAt(0).toLowerCase() + selection.slice(1);
+    if (!page && lower !== selection) page = await client.page(lower);
     // A simplified Chinese page on en.wiktionary often only points at the traditional one.
     const see = page && host === 'en' && /\{\{zh-see\|([^|}]+)/.exec(page.text)?.[1];
     if (page && see) page = await client.page(see) ?? page;

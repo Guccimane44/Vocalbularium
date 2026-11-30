@@ -6,7 +6,7 @@ import { test as unit } from 'node:test';
 import assert from 'node:assert/strict';
 import { route } from '../src/server/references/route.mjs';
 import { facetFromTable, withForms } from '../src/server/references/forms.mjs';
-import { isSentence } from '../src/server/references/index.mjs';
+import { cleaned, isSentence } from '../src/server/references/index.mjs';
 import { fixture, finish, session } from './helpers/generation.mjs';
 import { confirmed, useModules } from './helpers/pages.mjs';
 import { randomUUID } from 'node:crypto';
@@ -34,6 +34,8 @@ unit('a card routes to the fallback only for a lookup it needs that found nothin
   assert.deepEqual(route(ALL, found({ german: { entries: false, inflected: false, table: false, synonyms: false }, foreign: { synonyms: true } })).reasons, []);
   assert.deepEqual(route(ALL, found({ status: { de: 'failed', en: 'none', openthesaurus: 'found' } })).reasons, ['lookup-failed']);
   assert.ok(isSentence('Wir saßen auf der Bank.') && !isSentence('Bank') && !isSentence('ins Gras beißen'));
+  // A capture's punctuation, quotes, hashtag or emoji are dropped before a lookup; an abbreviation's period stays.
+  assert.deepEqual(['Ufer,', '#Fernweh', 'ocean 🌊', '«liberté»', 'z.B.', 'ins Gras beißen'].map(cleaned), ['Ufer', 'Fernweh', 'ocean', 'liberté', 'z.B.', 'ins Gras beißen']);
 });
 
 unit('forms come from the table of the entry the core names, by the rules for alternatives', () => {
