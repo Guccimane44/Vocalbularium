@@ -1,0 +1,1 @@
+{"host":"de","params":{"action":"query","prop":"revisions","rvprop":"ids|content","rvslots":"main","redirects":"1","titles":"kiefer"},"fetched":"2026-11-30T13:39:48.971Z","response":{"batchcomplete":true,"query":{"pages":[{"ns":0,"title":"kiefer","missing":true}]}}}
