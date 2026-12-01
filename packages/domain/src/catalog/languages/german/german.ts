@@ -28,8 +28,9 @@ export function namesOfLanguage(origin: string): string[] {
   const bare = prefix.startsWith('ur') ? [base, base.replace(/isch$/, ''), ...(LANGUAGE_NAMES[base] ?? [])] : [];
   return [name, ...(LANGUAGE_NAMES[name] ?? []), ...bare, ...(english ? (LANGUAGE_NAMES[base] ?? []).map(each => english + each) : [])];
 }
-// A listed word as compared: no parenthetical, register note, stress mark or case.
-const comparableWord = (word: string): string => word.normalize('NFD').replace(/\p{M}/gu, '').replace(/\([^)]*\)/g, '')
+// A listed word as compared: no parenthetical, register note, stress mark or case,
+// and an ellipsis as three dots ("von … an" for a list's "von ... an").
+const comparableWord = (word: string): string => word.normalize('NFD').replace(/\p{M}/gu, '').replace(/…/g, '...').replace(/\([^)]*\)/g, '')
   .replace(/^\s*sich\s+/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
 // Whether a word is in a list, or an inflected form of one in it (schlechter for
 // a list's schlecht, as a card on "besser" writes it): it starts with the listed

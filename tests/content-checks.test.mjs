@@ -297,6 +297,8 @@ test('German with references (D385): origins named in the entry, no long copied 
   // A listed word, its inflected form, and a listed word with a register note all pass; one from memory fails.
   assert.deepEqual(await failures('german', card({ synonyms: ['kaputtgehen', 'schlechter'], antonyms: ['ganz bleiben'] })), []);
   assert.deepEqual(await failures('german', card({ synonyms: ['zersplittern'] })), ['synonyms.listed-words']);
+  // An ellipsis character matches a list's three dots (seit's "von ... an").
+  assert.deepEqual(await failures('german', card({ synonyms: ['von … an'] }, { synonyms: ['von ... an'], antonyms: [] })), []);
   // Without references, or with an empty list, the reference checks pass.
   assert.deepEqual(await failures('german', card({ synonyms: ['zersplittern'], ...etymology(['Althochdeutsch'], 'x') }, null)), []);
   assert.deepEqual(await failures('german', card({ antonyms: ['heil'] }, { synonyms: [], antonyms: [] })), []);

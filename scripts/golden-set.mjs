@@ -31,15 +31,17 @@ const database = withReferences && process.env.DATABASE_URL ? new pg.Pool({ conn
 const references = withReferences ? createReferences({ database, cache: process.env.VOCABULARIUM_REFERENCE_CACHE ?? '.data/references' }) : null;
 const fallbackModel = process.env.OPENCODE_FALLBACK_MODEL ?? 'gemini-4-argon';
 const fallback = withReferences && fallbackModel !== provider.model ? new OpenCodeProvider({ model: fallbackModel }) : null;
-const cost = meter(provider);
+// The fallback's calls count too: a routed card costs what Argon spent on it.
+const meters = [meter(provider), ...(fallback ? [meter(fallback)] : [])];
+const spent = () => meters.reduce((sum, each) => sum + each.spent(), 0);
 const evidence = { date: new Date().toISOString(), provider: 'OpenCode Go', model: provider.model, ...(references ? { references: true, fallback: fallback?.model ?? null } : {}), language, samples, results: [] };
 for (const { types, inputs } of sets) for (const input of inputs) for (let sample = 1; sample <= samples; sample++) {
   const sessionId = randomUUID();
   for (const type of types) {
     // Each card's cost, from the service's count, and its time, retries included (M7).
-    const [before, started] = [cost.spent(), performance.now()];
+    const [before, started] = [spent(), performance.now()];
     const result = await runCard({ provider, input, type, language, sample, sessionId, references, fallback });
-    evidence.results.push({ ...result, cost: cost.spent() - before, ms: Math.round(performance.now() - started) });
+    evidence.results.push({ ...result, cost: spent() - before, ms: Math.round(performance.now() - started) });
   }
 }
 await database?.end();
