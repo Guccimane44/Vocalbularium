@@ -1,5 +1,43 @@
 # Step 9: Roll out module by module
 
-Scope agreed in the [master plan](README.md). The full plan is written when this step starts.
+Scope agreed in the [master plan](README.md). Written in full on 2026-12-01, after step 8 (PR 392).
 
-German goes first through every step. Then English and Chinese, then Expertise (Computer Science, Mathematics, Chemistry), then Creativity. Each module repeats steps 1, 2, 3b (for its own sources, since references are per language), 4, 5 and 8. Step 3 is shared, though the judge is measured again on each module's held-out cards, and so is the routing code built in step 4; each module states which of its lookups route. Later modules go faster, because the tooling and the judge exist.
+German went first through every step. Then English and Chinese, then Expertise (Computer Science, Mathematics, Chemistry), then Creativity. Each module repeats steps 1, 2, 3b (for its own sources, since references are per language), 4, 5 and 8. Step 3 is shared, though the judge is measured again on each module's held-out cards, and so is the routing code built in step 4; each module states which of its lookups route. Later modules go faster, because the tooling and the judge exist.
+
+## December 2026: English and Chinese, without Go
+
+Go's monthly usage ran out on 2026-12-01, and the owner is away until January. The owner's choices for the month (2026-12-01):
+
+- **Build and measure on the Claude plan.** Cards are written by Haiku through headless Claude Code (`scripts/claude-code.mjs`, the judge's adapter), and judged by Opus as before. Argon is on Go only, so every Argon run (the routed cards, Haiku against Argon) waits for January, and so does anything that needs the owner to read cards.
+- **Sources:** Wiktionary, plus a bundled local copy per language: [Open English WordNet](https://github.com/globalwordnet/english-wordnet) (2025 edition; CC BY 4.0 over the Princeton WordNet licence, credited to both) for English, and [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) (CC BY-SA 4.0) for Chinese. Each copy is kept like the OpenThesaurus copy: a migration, a load script with the pinned date and hash, its own licence and credit file, and a visible credit link on the card.
+- **One PR per step, stacked,** each green and documented, for the owner to merge in order.
+
+Haiku through Claude Code is the same model as on Go, given the same system prompt and request, so its rates stand for Haiku's. Its cost does not: the plan reports no price per call, so cost is counted from tokens at Go's list price.
+
+## English
+
+Facets with a reference: etymology (the English Wiktionary), synonyms and antonyms (WordNet, and the English Wiktionary's lists), forms (the English Wiktionary's inflection line, and WordNet's exceptions such as mice and went). Examples, pronunciation, simple translation and the grammar tip stay as they are.
+
+1. **Golden set** (step 1): `catalog/languages/english/golden/plan.ts` from each facet's failure points, with reference answers for forms, the one closed facet. Keys drawn from the owner's captures where they exist, then irregular forms, homographs, phrasal verbs, idioms, British and American spellings, foreign words, and messy captures.
+2. **Calibration set** (step 2): English cards graded per criterion, with real defects, weak cases and a held-out part. Claude grades them; the owner's review is listed for January.
+3. **The judge** (step 3) measured on English's held-out cards, with every reference.
+4. **References** (step 3b): the English Wiktionary lookup already exists; add the WordNet copy (migration, `npm run references:wordnet`, `wordnet.mjs`, fixture), and the forms from the English Wiktionary's inflection line. A coverage run says how often each lookup finds an entry.
+5. **Generation** (step 4): the reference service looks up per module instead of for German alone (`REFERENCE_MODULES`, `forSelection`), English's `references.prompt.md`, forms filled by code where the entry has them, credit links, and English's routing reasons. Its lookups route as German's do: no synonym list, or no forms for a word that inflects.
+6. **Measure** (step 5) on the Claude plan, one sample: per-facet rates with references against English as built today, and how many cards would route.
+7. **Verify** (step 8): the gate, run on the Claude plan; the browser journey waits for Go.
+
+## Chinese
+
+Chinese has no synonyms facet. Facets with a reference: pinyin (CC-CEDICT's readings, tone-marked by code), etymology (the English Wiktionary's Chinese sections, which give a word's origin and its characters' glyph origins). The same seven parts as English, with Chinese's own routing: a word CC-CEDICT does not list, or a Wiktionary lookup that fails, routes.
+
+## Left for January
+
+- Every Argon run, and Haiku against Argon on the routed cards, for both modules.
+- The browser journeys with `--provider live`.
+- The owner's review of each calibration set, and decisions the measurements raise.
+- From step 8: the 5 German replies generation rejected, run again with their raw replies kept, and the Argon audit.
+- Expertise and Creativity.
+
+## Check
+
+For each module: every new facet has its failure points filled in the golden set; the gate's offline tests pass; per-facet rates with references are at or below the module as built today, the spread of one sample aside; and each PR says what was measured and what waits for Go.
