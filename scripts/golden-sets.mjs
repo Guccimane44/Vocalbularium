@@ -273,6 +273,8 @@ function spelledOut(text) {
  * A card's value for a closed facet as cells, keyed as its references are.
  * `bare` drops what an adjective's cell writes before its form ("der kleine",
  * "ein kleiner"): the prompt does not say whether to write one, and the cells measure endings.
+ * A cell that repeats its row's pronoun ("ich schäme mich" in the ich row) is
+ * read without it: the row already names the person.
  * @param {any} value @param {CellShape} shape @param {boolean} [bare] @returns {Map<string, string>}
  */
 function cellsOfCard(value, shape, bare = false) {
@@ -281,7 +283,9 @@ function cellsOfCard(value, shape, bare = false) {
   const columns = Array.isArray(value?.columns) ? value.columns.map(String) : [];
   return new Map((Array.isArray(value?.rows) ? value.rows : []).flatMap((/** @type {any} */ row) =>
     columns.map((/** @type {string} */ column, /** @type {number} */ index) => {
-      const cell = normalise(String(row?.cells?.[index] ?? ''));
+      const rowLabel = String(row?.label ?? '');
+      const pronoun = [label(rowLabel), ...label(rowLabel).split('/')].find(each => normalise(String(row?.cells?.[index] ?? '')).startsWith(`${each} `));
+      const cell = normalise(String(row?.cells?.[index] ?? '')).slice(pronoun ? pronoun.length + 1 : 0);
       return [`${label(column)}|${label(String(row?.label ?? ''))}`, bare ? cell.split(/\s*\/\s*/).map(part => part.split(' ').at(-1)).join('/') : cell];
     })));
 }

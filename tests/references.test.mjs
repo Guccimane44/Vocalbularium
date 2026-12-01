@@ -66,6 +66,36 @@ test('a word with no page is "none", and a request that fails or times out is "f
   assert.equal(timedOut.de.status, 'failed');
 });
 
+test('a capitalised capture of a lower-case word is looked up lower-case too', async () => {
+  /** @type {string[]} */
+  const asked = [];
+  const fetch = /** @type {typeof globalThis.fetch} */ (async (_url, init) => {
+    const title = new URLSearchParams(String(init?.body)).get('titles') ?? '';
+    asked.push(title);
+    return Response.json({ query: { pages: [{ title, missing: true }] } });
+  });
+  await lookUp('Author', { fetch });
+  assert.deepEqual([...new Set(asked)].sort(), ['Author', 'author']);
+  asked.length = 0;
+  await lookUp('author', { fetch });
+  assert.deepEqual([...new Set(asked)], ['author'], 'a lower-case capture is looked up once');
+});
+
+test('a form of two lemmas reads both; a page with its own entries is not followed; a capitalised capture also reads the lower-case word', async () => {
+  const german = (/** @type {Awaited<ReturnType<typeof lookUp>>} */ result) => result.de.entries.filter(entry => entry.language === 'Deutsch').map(entry => entry.heading);
+  // gehört is the Partizip II of hören and of gehören.
+  const gehoert = await lookUp('gehört', offline);
+  assert.deepEqual(german(gehoert), ['Verb, hören', 'Verb, gehören']);
+  assert.ok(gehoert.de.entries.slice(0, 2).every(entry => entry.etymology));
+  // schon is an adverb beside a form of schonen: its own entries stay, schonen is not read.
+  const schon = await lookUp('schon', offline);
+  assert.deepEqual([schon.de.lemma, german(schon)], [undefined, ['Adverb', 'Antwortpartikel']]);
+  // "Wollen" at the start of a sentence: the noun das Wollen, and the verb wollen.
+  const wollen = await lookUp('Wollen', offline);
+  assert.ok(german(wollen).includes('Verb'), german(wollen).join('; '));
+  assert.deepEqual(wollen.de.sources.map(source => source.url), ['https://de.wiktionary.org/wiki/Wollen', 'https://de.wiktionary.org/wiki/wollen']);
+});
+
 test('a lookup sends only the selection and the User-Agent naming the repository', async () => {
   // Replays the recorded responses through a fetch that keeps every request.
   const recorded = readdirSync(RECORDED).filter(file => file.endsWith('.json')).map(file => JSON.parse(readFileSync(`${RECORDED}/${file}`, 'utf8')));
@@ -85,9 +115,9 @@ test('a lookup sends only the selection and the User-Agent naming the repository
   for (const request of sent) {
     assert.match(request.url, /^https:\/\/(de|en)\.wiktionary\.org\/w\/api\.php$/);
     assert.deepEqual(request.headers, { 'User-Agent': USER_AGENT });
-    // A page is asked for by the selection, its Flexion page, or the page Wiktionary points to;
-    // an expansion sends back only text Wiktionary gave.
-    if (request.params.action === 'query') assert.ok(['Bank', 'Flexion:Bank', '经济', '經濟'].includes(request.params.titles), request.params.titles);
+    // A page is asked for by the selection, lower-cased or not, its Flexion page, or the page
+    // Wiktionary points to; an expansion sends back only text Wiktionary gave.
+    if (request.params.action === 'query') assert.ok(['Bank', 'bank', 'Flexion:Bank', '经济', '經濟'].includes(request.params.titles), request.params.titles);
     else assert.equal(request.params.action, 'expandtemplates');
   }
   assert.ok(sent.length >= 4);

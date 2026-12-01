@@ -5,6 +5,7 @@
 // test-run cache is only for scripts, and the server never sets it.
 import { lookUp } from './wiktionary.mjs';
 import { lookUpOpenThesaurus } from './openthesaurus.mjs';
+import { principalForms } from './forms.mjs';
 
 const PARTS = /** @type {Record<string, string>} */ ({ Substantiv: 'noun', Verb: 'verb', Adjektiv: 'adjective' });
 
@@ -21,6 +22,14 @@ const PARTS = /** @type {Record<string, string>} */ ({ Substantiv: 'noun', Verb:
  * }} SelectionReferences
  */
 
+/**
+ * A selection as a dictionary names it: the punctuation, quotes, hashtag or
+ * emoji a capture brings around a word dropped ("Ufer," "#Fernweh" "ocean 🌊"
+ * «liberté»). A period stays, for an abbreviation such as "z.B.".
+ * @param {string} key
+ */
+export const cleaned = key => key.trim().replace(/^[\s#@"'«»‹›“”„‘’‚(\[{\p{S}\p{Extended_Pictographic}]+/u, '').replace(/[\s,;:!?…"'«»‹›“”„‘’)\]}\p{S}\p{Extended_Pictographic}]+$/u, '');
+
 /** Whether a main key is a sentence, which makes no lookup: more than four words, or ending as one. @param {string} key */
 export const isSentence = key => key.trim().split(/\s+/).length > 4 || /[.!?。！？]$/.test(key.trim());
 
@@ -35,7 +44,7 @@ export function createReferences({ database = null, timeoutMs, fetch: fetchImpl,
     /** @param {string} mainKey @returns {Promise<SelectionReferences | null>} */
     async forSelection(mainKey) {
       if (isSentence(mainKey)) return null;
-      const word = mainKey.trim().replace(/^(der|die|das|sich)\s+/i, '');
+      const word = cleaned(mainKey).replace(/^(der|die|das|sich)\s+/i, '');
       if (!word) return null;
       const [wiktionary, direct] = await Promise.all([
         lookUp(word, { ...(timeoutMs ? { timeoutMs } : {}), ...(fetchImpl ? { fetch: fetchImpl } : {}), ...(cache ? { cache } : {}) }),
@@ -47,6 +56,7 @@ export function createReferences({ database = null, timeoutMs, fetch: fetchImpl,
       const all = [...wiktionary.de.entries, ...wiktionary.en.entries];
       const references = all.map((entry, index) => ({
         entry: index + 1, source: `${entry.host}.wiktionary.org`, language: entry.language, heading: entry.heading,
+        ...(principalForms(entry.inflection) ? { forms: principalForms(entry.inflection) } : {}),
         ...(entry.etymology ? { etymology: entry.etymology } : {}),
         ...(entry.synonyms?.length ? { synonyms: entry.synonyms } : {}), ...(entry.antonyms?.length ? { antonyms: entry.antonyms } : {})
       }));

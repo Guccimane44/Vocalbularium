@@ -89,40 +89,74 @@ async function lookUpOn(host, selection, options) {
   const client = wiktionaryClient(host, options);
   try {
     let page = await client.page(selection);
+    // Wiktionary's titles keep their case. A capitalised capture ("Wollen", "Die" at the start of a
+    // sentence, "Author") may mean the lower-case word: it is tried lower-case when the page is
+    // missing, and on the German Wiktionary its German entries join the capitalised page's.
+    const lower = selection.charAt(0).toLowerCase() + selection.slice(1);
+    const lowerPage = lower !== selection && (!page || host === 'de') ? await client.page(lower) : null;
+    if (!page) page = lowerPage;
     // A simplified Chinese page on en.wiktionary often only points at the traditional one.
     const see = page && host === 'en' && /\{\{zh-see\|([^|}]+)/.exec(page.text)?.[1];
     if (page && see) page = await client.page(see) ?? page;
     if (!page) return { status: 'none', entries: [], sources: [] };
     const read = /** @param {{ title: string, revision: number, text: string }} each */ each => host === 'de' ? germanWiktionary(each, client) : englishWiktionary(each, client);
-    let entries = await read(page);
-    /** @type {string | undefined} */
-    let lemma;
-    // An inflected form's page ("begann", "writings", "war") points to its lemma: follow it once.
-    // On the German Wiktionary that is whenever no German entry has an etymology,
-    // keeping the page's own entries in other languages (the English "war").
-    const followed = host === 'de' ? !entries.some(entry => entry.language === 'Deutsch' && entry.etymology) : !entries.length;
-    const pointer = followed ? lemmaOf(page.text, host) : undefined;
-    const lemmaPage = pointer && pointer !== page.title ? await client.page(pointer) : null;
-    if (lemmaPage) {
-      const own = host === 'de' ? entries.filter(entry => entry.language !== 'Deutsch') : [];
-      page = lemmaPage; lemma = lemmaPage.title; entries = [...await read(lemmaPage), ...own];
+    const { entries, pages, lemma } = await withLemmas(page, host, client, read);
+    if (lowerPage && lowerPage !== page) {
+      const more = await withLemmas(lowerPage, host, client, read);
+      entries.push(...more.entries.filter(entry => entry.language === 'Deutsch'));
+      if (more.entries.some(entry => entry.language === 'Deutsch')) pages.push(...more.pages);
     }
-    const sources = [{ url: client.url(page.title), revision: page.revision }];
+    const sources = pages.map(each => ({ url: client.url(each.title), revision: each.revision }));
     return entries.length ? { status: 'found', entries, sources, ...(lemma ? { lemma } : {}) } : { status: 'none', entries: [], sources };
   } catch (error) {
     return { status: 'failed', entries: [], sources: [], reason: error instanceof Error ? error.message : String(error) };
   }
 }
 
+/** How many lemmas a page of forms is followed to: "gehört" is a form of hören and of gehören. */
+const MAX_LEMMAS = 3;
+
 /**
- * The lemma an inflected form's page points to: the German Wiktionary's
- * {{Grundformverweis …|beginnen}}, the English one's {{plural of|en|writing}}
- * or {{infl of|en|run||spast}}, outside German on the English one.
- * @param {string} text @param {'de' | 'en'} host @returns {string | undefined}
+ * A page's entries, or those of the lemmas it points to when it is an
+ * inflected form's page ("begann", "gehört", "writings", "war"). On the German
+ * Wiktionary a page is followed only when every German section on it is a
+ * form of another word: "schon" has its own adverb beside a form of
+ * "schonen", and keeps it. Its entries in other languages stay (the English "war").
+ * @param {{ title: string, revision: number, text: string }} page @param {'de' | 'en'} host
+ * @param {ReturnType<typeof wiktionaryClient>} client @param {(page: { title: string, revision: number, text: string }) => Promise<Entry[]>} read
  */
-function lemmaOf(text, host) {
-  if (host === 'de') return /\{\{Grundformverweis[^|}]*\|([^|}#]+)/.exec(text)?.[1]?.trim();
-  return /\{\{(?:[a-z ]+ of|infl of|inflection of)\|(?!de\|)[a-z-]+\|([^|}]+)/.exec(text)?.[1]?.trim();
+async function withLemmas(page, host, client, read) {
+  const entries = await read(page);
+  const pointers = host === 'de' ? (onlyForms(page.text) ? lemmasOf(page.text) : []) : entries.length ? [] : lemmasOf(page.text, 'en').slice(0, 1);
+  /** @type {{ title: string, revision: number, text: string }[]} */
+  const lemmaPages = [];
+  for (const pointer of pointers.filter(each => each !== page.title).slice(0, MAX_LEMMAS)) {
+    const found = await client.page(pointer);
+    if (found) lemmaPages.push(found);
+  }
+  if (!lemmaPages.length) return { entries, pages: [page], lemma: undefined };
+  const own = host === 'de' ? entries.filter(entry => entry.language !== 'Deutsch') : [];
+  // With several lemmas, each entry names its own, so the card can tell hören's from gehören's.
+  const lemmaEntries = await Promise.all(lemmaPages.map(async each => (await read(each)).map(entry => lemmaPages.length > 1 ? { ...entry, heading: `${entry.heading}, ${each.title}` } : entry)));
+  return { entries: [...lemmaEntries.flat(), ...own], pages: lemmaPages, lemma: lemmaPages[0].title };
+}
+
+/** Whether every German section of a German Wiktionary page is a form of another word. @param {string} text */
+function onlyForms(text) {
+  const german = text.split(/\n(?=== [^=])/).filter(section => /\{\{Sprache\|Deutsch\}\}/.test(section.split('\n')[0])).join('\n');
+  const parts = german.split(/\n(?==== )/).slice(1);
+  return parts.length > 0 && parts.every(part => /\{\{Grundformverweis/.test(part));
+}
+
+/**
+ * The lemmas an inflected form's page points to, in order: the German
+ * Wiktionary's {{Grundformverweis …|beginnen}}, the English one's
+ * {{plural of|en|writing}} or {{infl of|en|run||spast}}, outside German on the English one.
+ * @param {string} text @param {'de' | 'en'} [host] @returns {string[]}
+ */
+function lemmasOf(text, host = 'de') {
+  const pattern = host === 'de' ? /\{\{Grundformverweis[^|}]*\|([^|}#]+)/g : /\{\{(?:[a-z ]+ of|infl of|inflection of)\|(?!de\|)[a-z-]+\|([^|}]+)/g;
+  return [...new Set([...text.matchAll(pattern)].map(match => match[1].trim()))];
 }
 
 /**

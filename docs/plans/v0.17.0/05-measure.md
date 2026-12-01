@@ -32,6 +32,8 @@ Each facet's rate comes from the check fit for it ([step 3](03-judge.md#whats-le
 
 **The judge names the facets at fault.** Its *facets* criterion gains a field, `facets`, listing the facets it marks weak or fail, so every judged facet gets a rate of its own. The field is checked first on the calibration dev part: for each labelled card, the facets the judge names must include the labelled faulty one. If it names the right facet on at least 90% of the labelled weak and failed cards, the field is used; otherwise the rubric is fixed and checked again before any rate depends on it.
 
+**Checked on 2026-11-29** (Opus 5.5 through Claude Code, the 123 dev cards, every reference beside each card, one run): of the 11 labelled facet faults on cards whose facets criterion the judge flagged, it named 10 (91%), so the field is used. It missed Ufer's synonyms beside its antonyms. One labelled card, Weltschmerz's article and declension, it passed altogether: a missed fail, which the scorer rates anyway. It also named 9 synonyms or antonyms its labels pass (6 of 30 synonym lists, 3 of 7 antonym lists). Every one was a word in none of the reference lists, which the reference note tells it to flag. Those calibration cards were not written from the lists, so the names follow the rule. The run's agreement, 54%, is not a calibration: with every reference beside it, the judge fails 84 old cards whose etymology the entry has and the card left out, as the step 4 rubric says it should.
+
 **The judge runs through the owner's Claude plan,** in batches of about 300 cards, because of its 5-hour limit. Run A is three batches (one per sample), run B one, run C none (the scorer alone). A batch cut off by the limit is moved to `.data/judge/broken` and run again, as in step 3.
 
 ## The bar
@@ -61,7 +63,7 @@ Each is a decision for the owner, taken from the report. None is built in this s
 
 ## Build
 
-- **`scripts/references-bench.mjs`** (`npm run references:bench`): runs A, B or C over the golden set through `runCard` with `referencedWriter`, the way generation runs, with `--samples`, `--from <key>` to resume and `--part dev|test`. It writes a golden run file the scorer and the judge already read, with each card's route, reasons, model, cost and time. It reuses the lookups and the cache from `scripts/golden-set.mjs`, and the parts of `scripts/references-prototype.mjs` still needed; the prototype's `generate` command goes, since the bench replaces it.
+- **`scripts/references-bench.mjs`** (`npm run references:bench`): runs A, B or C over the golden set through `runCard` with `referencedWriter`, the way generation runs, with `--samples`, `--part dev|test`, and `--resume <file>` to carry on a stopped run (the run file is written after every card). It writes a golden run file the scorer and the judge already read, with each card's route, reasons, model, whether its references had synonym and antonym lists, cost and time. It reuses the lookups and the cache of `scripts/golden-set.mjs`. The step 3b prototype stays as that step's record.
 - **The judge's `facets` field:** the rubric line, the reply schema in `scripts/judge.mjs`, and its check on the calibration dev part.
 - **`scripts/references-report.mjs`** (`npm run references:report`): joins the scorer's, the checks' and the judge's results into one table per facet and split: cards, fail, weak, the spread between samples, and whether it meets the bar; then the route table, and cost and time.
 
@@ -74,6 +76,83 @@ Each is a decision for the owner, taken from the report. None is built in this s
 3. Run C, then run A, then run B (B needs A's routed keys).
 4. The judge on A and B, in batches.
 5. The report, and a summary for the owner with each facet that falls short and the choice it needs.
+
+## Results (2026-11-30)
+
+Run A: 675 cards, 6 unusable (invalid result); run B: 120 cards on the 40 keys A routed, 3 unusable; run C: 225 cards, 6 unusable. Judged by Opus 5.5 through Claude Code with every reference; the scorer for the forms. The full report is `.data/step5/2026-11-29T12-55-13-340Z-bench-a-german.md`.
+
+**No facet meets the bar on the test split.** Run A, test split, fail / weak:
+
+| Facet | Fail | Weak | Rated by |
+| --- | ---: | ---: | --- |
+| article | 18.8% | 0% | scorer |
+| declension | 13.1% | 0% | scorer |
+| conjugation | 2.6% | 0% | scorer |
+| comparison | 20% | 0% | scorer |
+| case | 5.6% | 0% | scorer |
+| etymology | 31.8% | 13.9% | checks + judge |
+| synonyms | 10.6% | 4.8% | check + judge |
+| antonyms | 4.1% | 1% | check + judge |
+| meaning | 2.9% | 7.2% | judge |
+| German | 5.4% | 11.5% | judge |
+| examples | 5.4% | 11.9% | judge |
+| simple translation | 1.4% | 21.2% | judge |
+| grammar tip (least trustworthy) | 11% | 24.4% | judge |
+
+**The forms got worse with references, from a few keys.** Run C, without references, failed article 8.7%, declension 3% and comparison 0% on the test split. Run A's form fails come from about a dozen keys that fail in every sample, where the lookup filled a form the golden set rejects:
+
+- `forms.mjs` takes the plural that differs from the singular, so a zero plural with a colloquial second one becomes "die Mädchens", "die Fräuleins".
+- Wiktionary's variant first: "die Chaiselonguen", the weak "verbleichte".
+- The wrong entry of a homonym: "das Band" for "der Band" (a book).
+- A table for a word with none: indeclinable lila and prima, not comparable tot, ocker, haushoch.
+- Reflexive verbs: "ich schäme mich" against the golden "schäme mich" is the scorer's format, not a fault; "schnäuze" without "mich" is a fault.
+
+**Fixed, and measured again (2026-11-30).** `forms.mjs` now checks the model's forms against the table instead of overruling them: a cell keeps the model's form when Wiktionary lists it; of several genders or conjugations, the one the model agrees with most; a facet the model left out stays out, and Wiktionary's "none" or "–" takes one away; a reflexive verb Wiktionary conjugates bare keeps the model's forms. The scorer reads a cell without its row's own pronoun. The 115 keys with forms ran again as built, three samples (345 cards, $0.78, 3 unusable):
+
+| Facet | Test fail | Test spread | Dev fail | Before (test) | Run C (test) | Meets the bar |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| article | 3 of 69 (4.3%) | 0 | 0 of 92 | 18.8% | 8.7% | **no** |
+| declension | 1 of 99 (1%) | 3 | 2 of 132 (1.5%) | 13.1% | 3% | yes |
+| conjugation | 0 of 39 | 0 | 0 of 57 | 2.6% | 15.4% | yes |
+| comparison | 0 of 30 | 0 | 1 of 40 (2.5%) | 20% | 0% | yes |
+
+What fails now:
+
+- **Leute**, all three samples: the model leaves out the article of a plural-only noun, as it did before the fix and in run C. A prompt matter, not a table one; it alone keeps article over the bar.
+- **Fräulein**, one sample: the model wrote "den Fräuleins", which Wiktionary lists, so it was kept.
+- **viel** (two samples) and **illuster** (one), dev: the model left out a declension or comparison the word has, which the table used to fill. "A facet the model left out stays out" costs these 3 and saves 9 (lila, prima, tot); Wiktionary's data can't tell the two kinds apart.
+
+Case (prepositions) has no table and was not run again: 5.6% on the test split, from durch, anhand and aufgrund naming a second case.
+
+**Etymology, fixed and measured again (2026-11-30).** Run A's etymology fails had four causes: a change of meaning or a stage the entry lacks, written because the facet asks how the word came to its meaning; a compared cognate made an origin; a place name's etymology left out as a proper name's; and lookups that found no entry or the wrong word ("Ufer," "#Fernweh", "Wollen" finding das Wollen, "gehört" finding only hören, "schon" finding schonen). The reference rule now names the change of meaning and compared forms and allows one sentence; a place name has an etymology where its entry gives one; a capture is cleaned before its lookup; a capitalised capture also reads the lower-case page; a form's page follows each of its lemmas, and only when every German section on it is a form. Run A ran again with all of it, one sample (225 cards, 1 unusable), judged as before:
+
+| Etymology, per card | Before (3 samples) | After (1 sample) |
+| --- | ---: | ---: |
+| the judge fails it | 13.8% | 6.7% |
+| the judge calls it weak | 13.5% | 15.6% |
+| left out although its entry has one (`requested-facet-present`) | 2.5% | 0.9% |
+| an origin its entry lacks (`origins-in-entry`) | 3.9% | 4.9% |
+| a run of 8 words copied from its entry (`no-copied-run`) | 13.8% | 16.4% |
+
+The facet's fail rate is unchanged (33.3% on the test split) because **the copy check now fails most of them.** The runs it finds are mostly the stock phrases of German etymology ("das Wort ist seit dem 8. Jahrhundert belegt", "aus dem Adjektiv fern und dem Substantiv weh"), and the rule to say only what the entry says draws the writer nearer its wording. Generation does not act on the check, so cards as built keep these runs. Whether such phrases count as copying under D385 is the owner's decision. **The owner took etymology as good enough on 2026-11-30**, the judge not being perfect either: the copy check and its limit stay as they are.
+
+**The grammar tip, fixed and measured again (2026-12-01).** Nearly all its fails were false forms (Tische "mit Umlaut", "du flichst", schwimmen with haben, Realpolitik "ohne Plural") that the card's own tables had right: the model wrote the tip without the table the code fills the forms from afterwards. Each German entry in the request now carries its principal forms (genitive and plural; present, past and Perfekt; comparison), a cell showing only when Wiktionary gives one form for it, else "mehrere Formen" (shown both forms, the model wrote die Mädchens and verbleichte, which forms.mjs then kept). A tip's point about a form says only what those forms show. Run A again, one sample, dev and test together:
+
+| Grammar tip | Fail | Weak |
+| --- | ---: | ---: |
+| before | 14.8% | 30.2% |
+| forms shown, both forms of a cell | 9.5% | 15.5% |
+| forms shown, one form a cell (as built) | 9.0% | 22.8% |
+
+The forms as built: article 2%, declension 1%, conjugation 0%, comparison 4%, case 0% fail, from Leute, Stelldichein and tot alone. The weak rate moves between single samples; the fail rate held in both runs.
+
+Still left out: German words whose entry on the German Wiktionary has no etymology (schon, mit); the English Wiktionary's German section has one, which the lookup does not read. Typos and fragments (Weter, ngsamkeit) have no entry to look up before the card is written.
+
+**Argon earns its place.** On the routed keys, Argon (run A) against Haiku with the same references (run B), fail rates: meaning 2.5% against 10.3%, etymology 16.3% against 25.5%, examples 0.8% against 4.5%, synonyms 5.9% against 12.5%, simple translation 0% against 2.6%. About 40 keys, so the spreads are wide, but every judged facet but German favours Argon. The fallback stays.
+
+**Cost and time:** $0.0039 and 10.7 s per card as built (Haiku $0.0016, Argon $0.0150), against $0.0015 and 8.9 s for Haiku without references. 120 of 675 cards (17.8%) were routed: 111 for no synonym list, 9 for no inflection table; 60 of 515 German cards and 60 of 160 foreign ones. Argon wrote 118 of them; 2 fell back to Haiku.
+
+**Antonyms without a list:** 14 cards on Haiku, 14.3% fail and 42.9% weak, against 5.8% and 1.2% with a list. Too few cards to change D385 on; most keys without a list already route for having no synonym list.
 
 ## Open questions for the owner
 

@@ -83,7 +83,8 @@ export async function runCard({ provider, input, type, language, sample, session
     // Other facets may be left out where the word has none (no antonyms for Weter).
     const missing = given?.etymology && module.facets.includes('etymology') && !shown.includes('etymology') && appliesTo(type, 'etymology', raw.core);
     const checks = [...failures, ...(missing ? [{ part: 'etymology', check: 'requested-facet-present', message: 'asked for, its entry has an etymology, and the card left it out' }] : [])];
-    const routed = found ? { model: written.state.wrote.model ?? null, reasons: written.state.routed.reasons, lookups: found.status, entry: written.state.entry, filled: written.state.filled } : undefined;
+    const routed = found ? { model: written.state.wrote.model ?? null, reasons: written.state.routed.reasons, lookups: found.status, entry: written.state.entry, filled: written.state.filled,
+      lists: { synonyms: given.synonyms.length > 0, antonyms: given.antonyms.length > 0 } } : undefined;
     return { ...input, sample, parent: type, flags, unexpected: unexpected(type, flags, input.expect, input.context, shown), mismatches, checks, skipped, json: raw, content, facets: shown, ...(routed ? { references: routed } : {}) };
   } catch (error) {
     return { ...input, sample, parent: type, error: error.message, ...(raw ? { content: raw } : {}) };

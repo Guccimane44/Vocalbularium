@@ -48,6 +48,23 @@ export function missed(card, judgement) {
     .map(([criterion]) => ({ criterion, facets: (card.reasons[criterion] ?? []).flatMap(reason => reason.facet ? [reason.facet] : []) }));
 }
 
+/**
+ * Whether the judge named a card's labelled facet faults (v0.17.0 step 5), or
+ * null for a card with none: a graded card whose facets criterion is weak or
+ * fail. `hit` when the judge flags the criterion and names every labelled
+ * facet; `flagged` when it flags the criterion at all.
+ * @param {Card} card @param {{ scores: readonly { criterion: string, verdict: string, facets?: string[] }[] }} judgement
+ * @returns {{ labelled: string[], named: string[], flagged: boolean, hit: boolean } | null}
+ */
+export function named(card, judgement) {
+  if (!('criteria' in card) || card.criteria.facets === 'pass' || card.criteria.facets === undefined) return null;
+  const labelled = [...new Set((card.reasons.facets ?? []).flatMap(reason => reason.facet ? [reason.facet] : []))];
+  const score = judgement.scores.find(each => each.criterion === 'facets');
+  const flagged = Boolean(score && score.verdict !== 'pass');
+  const given = score?.facets ?? [];
+  return { labelled, named: given, flagged, hit: flagged && labelled.every(facet => given.includes(facet)) };
+}
+
 /** Every calibration file, read, in file order. @returns {Promise<Calibration[]>} */
 export async function calibrations() {
   const files = (await readdir(DIRECTORY)).filter(name => name.endsWith('.json')).sort();
