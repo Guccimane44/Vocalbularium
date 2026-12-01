@@ -102,7 +102,7 @@ Every module lives in one folder, `catalog/<family>/<module>/` (the main key, wh
 | `rubric.md`: what the judge scores its cards on | required, except a spoken module, whose card has no text to judge | none |
 | `facets/core/`: `facet.ts` (shape, flags, formatter, top line), `core.prompt.md`, `reading.prompt.md`, and `retry.prompt.md` when the module has facets | required | none |
 | `facets/<facet>/` per facet: `facet.ts` (label, abbreviation, description, `applies`, `when`, `spoken`, shape, formatter, `checks`), `prompt.md`, `about.json` and `about.<language>.json` | required | none |
-| `golden/plan.ts`: every facet's failure points, which facets are scored against references, and the frequency bands ([golden folders](quality-gate.md#golden-folders)) | required for German since v0.17.0, then for every content module from step 9; a module with one must fill every failure point in `tests/golden/<module>/` | none |
+| `golden/plan.ts`: every facet's failure points, which facets are scored against references, and the frequency bands or why it has none ([golden folders](quality-gate.md#golden-folders)) | required for German since v0.17.0 and English since step 9, then for every content module; a module with one must fill every failure point in `tests/golden/<module>/` | none |
 | `sample-keys.json`, a facet's `sample-key.json` and `samples/` | optional, when the module or facet needs its own sample key | none |
 
 A family folder holds `family.ts` and its page's `about.json` and `about.<language>.json`. Nothing else is shared between modules: two modules that need the same helper each import it, and a facet is never imported by another module.

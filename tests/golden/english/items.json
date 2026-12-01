@@ -1,0 +1,4533 @@
+{
+  "items": [
+    {
+      "id": "box",
+      "key": "box",
+      "why": "A regular plural with -es after x.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "box",
+      "fills": {
+        "forms": [
+          "noun-regular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "city",
+      "key": "city",
+      "why": "A regular plural, y to ies.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "city",
+      "fills": {
+        "forms": [
+          "noun-regular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "potato",
+      "key": "potato",
+      "why": "A regular plural with -es after o.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "potato",
+      "fills": {
+        "forms": [
+          "noun-regular"
+        ],
+        "etymology": [
+          "other-route"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "mouse-animal",
+      "key": "mouse",
+      "why": "An irregular plural, mice. The animal, with no Context; the computer sense is a by-sense item.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "mouse",
+      "fills": {
+        "forms": [
+          "noun-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "child",
+      "key": "child",
+      "why": "An irregular plural, children.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "child",
+      "fills": {
+        "forms": [
+          "noun-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "tooth",
+      "key": "tooth",
+      "why": "An irregular plural, teeth.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "tooth",
+      "fills": {
+        "forms": [
+          "noun-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "ox",
+      "key": "ox",
+      "why": "An irregular plural in -en, oxen.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "ox",
+      "fills": {
+        "forms": [
+          "noun-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "criterion",
+      "key": "criterion",
+      "why": "A Greek plural, criteria; criterions is not standard.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "criterion",
+      "fills": {
+        "forms": [
+          "noun-foreign"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "analysis",
+      "key": "analysis",
+      "why": "A Greek plural, analyses.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "analysis",
+      "fills": {
+        "forms": [
+          "noun-foreign"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "cactus",
+      "key": "cactus",
+      "why": "A Latin plural beside an English one: cacti or cactuses.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "cactus",
+      "fills": {
+        "forms": [
+          "noun-foreign"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "appendix",
+      "key": "appendix",
+      "why": "A Latin plural beside an English one: appendices or appendixes.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "appendix",
+      "fills": {
+        "forms": [
+          "noun-foreign"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sheep",
+      "key": "sheep",
+      "why": "A plural the same as the singular.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "sheep",
+      "fills": {
+        "forms": [
+          "noun-unchanged"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "deer",
+      "key": "deer",
+      "why": "A plural the same as the singular.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "deer",
+      "fills": {
+        "forms": [
+          "noun-unchanged"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "series",
+      "key": "series",
+      "why": "A plural the same as the singular, ending in -s already.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "series",
+      "fills": {
+        "forms": [
+          "noun-unchanged"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "aircraft",
+      "key": "aircraft",
+      "why": "A plural the same as the singular; aircrafts is not standard.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "aircraft",
+      "fills": {
+        "forms": [
+          "noun-unchanged"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "information",
+      "key": "information",
+      "why": "Uncountable: no plural; informations is a common learner error.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "information",
+      "fills": {
+        "forms": [
+          "uncountable"
+        ],
+        "grammar-teacher": [
+          "word-points"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "advice",
+      "key": "advice",
+      "why": "Uncountable: a piece of advice, never advices.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "advice",
+      "fills": {
+        "forms": [
+          "uncountable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "furniture",
+      "key": "furniture",
+      "why": "Uncountable: no plural.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "furniture",
+      "fills": {
+        "forms": [
+          "uncountable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "luggage",
+      "key": "luggage",
+      "why": "Uncountable: no plural.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "luggage",
+      "fills": {
+        "forms": [
+          "uncountable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "scissors",
+      "key": "scissors",
+      "why": "Plural only: a pair of scissors.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "scissors",
+      "fills": {
+        "forms": [
+          "plural-only"
+        ],
+        "grammar-teacher": [
+          "word-points"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "trousers",
+      "key": "trousers",
+      "why": "Plural only.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "trousers",
+      "fills": {
+        "forms": [
+          "plural-only"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "outskirts",
+      "key": "outskirts",
+      "why": "Plural only: the outskirts of a town.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "outskirts",
+      "fills": {
+        "forms": [
+          "plural-only"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "stop",
+      "key": "stop",
+      "why": "A doubled consonant: stopped, stopping.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "stop",
+      "fills": {
+        "forms": [
+          "verb-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "try",
+      "key": "try",
+      "why": "y to i: tries, tried; but trying.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "try",
+      "fills": {
+        "forms": [
+          "verb-spelling",
+          "verb-third"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "hope",
+      "key": "hope",
+      "why": "A dropped e: hoped, hoping.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "hope",
+      "fills": {
+        "forms": [
+          "verb-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "panic",
+      "key": "panic",
+      "why": "A k after c: panicked, panicking.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "panic",
+      "fills": {
+        "forms": [
+          "verb-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "sing",
+      "key": "sing",
+      "why": "An irregular past and past participle: sang, sung.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "sing",
+      "fills": {
+        "forms": [
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "bring",
+      "key": "bring",
+      "why": "An irregular past and past participle: brought; brang is dialect.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "bring",
+      "fills": {
+        "forms": [
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "write",
+      "key": "write",
+      "why": "An irregular past and past participle: wrote, written.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "write",
+      "fills": {
+        "forms": [
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "swim",
+      "key": "swim",
+      "why": "An irregular past and past participle: swam, swum; a doubled m in swimming.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "swim",
+      "fills": {
+        "forms": [
+          "verb-irregular",
+          "verb-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "learn",
+      "key": "learn",
+      "why": "Two accepted forms: learned or learnt.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "learn",
+      "fills": {
+        "forms": [
+          "verb-variant"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "dream",
+      "key": "dream",
+      "why": "Two accepted forms: dreamed or dreamt.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "dream",
+      "fills": {
+        "forms": [
+          "verb-variant"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "prove",
+      "key": "prove",
+      "why": "A past participle with two accepted forms: proved or proven.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "prove",
+      "fills": {
+        "forms": [
+          "verb-variant"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "get",
+      "key": "get",
+      "why": "Two accepted past participles: got or gotten; a verb with many meanings.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "get",
+      "fills": {
+        "forms": [
+          "verb-variant",
+          "verb-irregular"
+        ],
+        "examples": [
+          "natural-use",
+          "per-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "go",
+      "key": "go",
+      "why": "goes, and a past from another verb: went, gone.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "go",
+      "fills": {
+        "forms": [
+          "verb-third",
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "watch",
+      "key": "watch",
+      "context": "We watch a film every Friday.",
+      "why": "The third person -es after ch: watches.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "watch",
+      "fills": {
+        "forms": [
+          "verb-third"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "have",
+      "key": "have",
+      "why": "The third person has, the past had.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "have",
+      "fills": {
+        "forms": [
+          "verb-third",
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "give-up",
+      "key": "give up",
+      "why": "A phrasal verb: gives up, gave up, given up, giving up.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "give up",
+      "fills": {
+        "forms": [
+          "phrasal"
+        ],
+        "core": [
+          "phrasal-verb"
+        ],
+        "grammar-teacher": [
+          "word-points"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "look-after",
+      "key": "look after",
+      "why": "A phrasal verb: looks after, looked after; the object follows the particle.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "look after",
+      "fills": {
+        "forms": [
+          "phrasal"
+        ],
+        "core": [
+          "phrasal-verb"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "put-up-with",
+      "key": "put up with",
+      "why": "A three-part phrasal verb with an unchanged past: put up with.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "put up with",
+      "fills": {
+        "forms": [
+          "phrasal"
+        ],
+        "core": [
+          "phrasal-verb"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "get-up",
+      "key": "get up",
+      "why": "A real past case: a phrasal verb; the Grammar teacher notes where a pronoun object goes, and gotten.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "get up",
+      "fills": {
+        "forms": [
+          "phrasal",
+          "verb-variant"
+        ],
+        "grammar-teacher": [
+          "word-points"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "can",
+      "key": "can",
+      "context": "I can swim.",
+      "why": "A modal: could, and no third person, participle or -ing form.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "can",
+      "fills": {
+        "forms": [
+          "modal"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "may",
+      "key": "may",
+      "context": "It may rain later.",
+      "why": "A modal: might, and nothing else.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "may",
+      "fills": {
+        "forms": [
+          "modal"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "must",
+      "key": "must",
+      "why": "A modal with no forms at all: Forms is left out.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "must",
+      "fills": {
+        "forms": [
+          "modal"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "big",
+      "key": "big",
+      "why": "A doubled consonant: bigger, biggest. Its origin is unknown.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "big",
+      "fills": {
+        "forms": [
+          "adjective-regular"
+        ],
+        "etymology": [
+          "unclear"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "happy",
+      "key": "happy",
+      "why": "y to i: happier, happiest.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "happy",
+      "fills": {
+        "forms": [
+          "adjective-regular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "late",
+      "key": "late",
+      "context": "Sorry, I was late for the meeting.",
+      "why": "A final e: later, latest.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "late",
+      "fills": {
+        "forms": [
+          "adjective-regular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "careful",
+      "key": "careful",
+      "why": "more and most only.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "careful",
+      "fills": {
+        "forms": [
+          "adjective-periphrastic"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "beautiful",
+      "key": "beautiful",
+      "why": "more and most only; a real past case for synonyms and antonyms.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "beautiful",
+      "fills": {
+        "forms": [
+          "adjective-periphrastic"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "clever",
+      "key": "clever",
+      "why": "Either form: cleverer or more clever.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "clever",
+      "fills": {
+        "forms": [
+          "adjective-periphrastic"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "quiet",
+      "key": "quiet",
+      "why": "Either form: quieter or more quiet.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "quiet",
+      "fills": {
+        "forms": [
+          "adjective-periphrastic"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "good",
+      "key": "good",
+      "why": "A different stem: better, best.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "good",
+      "fills": {
+        "forms": [
+          "adjective-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "bad",
+      "key": "bad",
+      "why": "A different stem: worse, worst.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "bad",
+      "fills": {
+        "forms": [
+          "adjective-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "far",
+      "key": "far",
+      "context": "The station is too far to walk.",
+      "why": "Two accepted forms: farther or further.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "far",
+      "fills": {
+        "forms": [
+          "adjective-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "fast",
+      "key": "fast",
+      "context": "He always drives too fast.",
+      "why": "An adverb with -er and -est: faster, fastest.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "fast",
+      "fills": {
+        "forms": [
+          "adverb"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adverb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "well",
+      "key": "well",
+      "context": "She sings really well.",
+      "why": "An irregular adverb: better, best.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "well",
+      "fills": {
+        "forms": [
+          "adverb"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adverb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "quickly",
+      "key": "quickly",
+      "why": "An adverb in -ly: more quickly, most quickly.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "quickly",
+      "fills": {
+        "forms": [
+          "adverb"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adverb"
+        }
+      }
+    },
+    {
+      "id": "early",
+      "key": "early",
+      "context": "She arrived early for once.",
+      "why": "An adverb with y to i: earlier, earliest.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "early",
+      "fills": {
+        "forms": [
+          "adverb"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adverb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "main",
+      "key": "main",
+      "why": "Not compared: no Forms.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "main",
+      "fills": {
+        "forms": [
+          "not-comparable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "wooden",
+      "key": "wooden",
+      "context": "They sat at a wooden table.",
+      "why": "Not compared in its plain sense (made of wood).",
+      "part": "knowledge",
+      "split": "test",
+      "word": "wooden",
+      "fills": {
+        "forms": [
+          "not-comparable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "daily",
+      "key": "daily",
+      "context": "Daily exercise keeps you healthy.",
+      "why": "Not compared: something happens daily or not.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "daily",
+      "fills": {
+        "forms": [
+          "not-comparable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "lie-recline",
+      "key": "lie",
+      "context": "I need to lie down for a while.",
+      "why": "Forms by sense: lie down takes lay, lain.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "lie#recline",
+      "fills": {
+        "forms": [
+          "by-sense"
+        ],
+        "core": [
+          "homograph"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "lie-untruth",
+      "key": "lie",
+      "context": "Don't lie to me again.",
+      "why": "Forms by sense: to tell a lie takes lied, lied.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "lie#untruth",
+      "fills": {
+        "forms": [
+          "by-sense"
+        ],
+        "core": [
+          "homograph",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "hang-execute",
+      "key": "hanged",
+      "context": "He was hanged for treason in 1746.",
+      "why": "Forms by sense: hanged for an execution, hung for a picture; the key is inflected.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "hang#execute",
+      "fills": {
+        "forms": [
+          "by-sense"
+        ],
+        "core": [
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "mouse-computer",
+      "key": "mouse",
+      "context": "Click the left button of the mouse twice.",
+      "why": "Forms by sense: the computer mouse takes mice or mouses. The Context picks the device; the animal is the original meaning.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "mouse#computer",
+      "fills": {
+        "forms": [
+          "by-sense"
+        ],
+        "core": [
+          "original-meaning",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "shine-polish",
+      "key": "shined",
+      "context": "He shined his shoes before the interview.",
+      "why": "Forms by sense: shined when polishing, shone for light; the key is inflected.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "shine#polish",
+      "fills": {
+        "forms": [
+          "by-sense"
+        ],
+        "core": [
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "mice",
+      "key": "mice",
+      "why": "An inflected key: the card explains mouse, and formsWord is mouse.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "mouse",
+      "fills": {
+        "core": [
+          "inflected-key"
+        ],
+        "forms": [
+          "noun-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "went",
+      "key": "went",
+      "why": "An inflected key: the card explains go; Forms is of go.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "go",
+      "fills": {
+        "core": [
+          "inflected-key"
+        ],
+        "forms": [
+          "verb-irregular"
+        ],
+        "grammar-teacher": [
+          "word-points"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "gave-up",
+      "key": "gave up",
+      "context": "She gave up smoking last year.",
+      "why": "An inflected phrasal verb: the card explains give up.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "give up",
+      "fills": {
+        "core": [
+          "inflected-key",
+          "phrasal-verb"
+        ],
+        "forms": [
+          "phrasal"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "better",
+      "key": "better",
+      "context": "This plan is better than the last one.",
+      "why": "An inflected key: the comparative of good in this Context.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "good",
+      "fills": {
+        "core": [
+          "inflected-key"
+        ],
+        "forms": [
+          "adjective-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "travelled",
+      "key": "travelled",
+      "context": "We travelled across Canada by train.",
+      "why": "An inflected key in one spelling: travel, travelled or traveled.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "travel",
+      "fills": {
+        "core": [
+          "inflected-key",
+          "spelling-variant"
+        ],
+        "forms": [
+          "verb-variant",
+          "verb-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "colour",
+      "key": "colour",
+      "why": "A real past case: one spelling of a word with two; explained in any proper English (D34).",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "colour",
+      "fills": {
+        "core": [
+          "spelling-variant"
+        ],
+        "examples": [
+          "english-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "key": "color",
+      "why": "A real past case: the other spelling of colour (D34).",
+      "part": "knowledge",
+      "split": "test",
+      "word": "color",
+      "fills": {
+        "core": [
+          "spelling-variant"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "centre",
+      "key": "centre",
+      "why": "One spelling of centre and center.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "centre",
+      "fills": {
+        "core": [
+          "spelling-variant"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "bank-money",
+      "key": "bank",
+      "context": "I need to go to the bank before it closes.",
+      "why": "A real past case: the Context picks the money sense; the river bank stays among the meanings (D29).",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "bank#money",
+      "fills": {
+        "core": [
+          "context-sense",
+          "original-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "bank-river",
+      "key": "bank",
+      "context": "We sat on the bank and watched the river go by.",
+      "why": "A real past case: the Context picks the river bank; the money sense stays among the meanings (D29).",
+      "part": "knowledge",
+      "split": "test",
+      "word": "bank#river",
+      "fills": {
+        "core": [
+          "context-sense",
+          "original-meaning"
+        ],
+        "simple-translation": [
+          "order"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "bat-animal",
+      "key": "bat",
+      "context": "A bat flew out of the cave at dusk.",
+      "why": "The Context picks the animal over the club.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "bat#animal",
+      "fills": {
+        "core": [
+          "context-sense"
+        ],
+        "simple-translation": [
+          "order"
+        ],
+        "examples": [
+          "per-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "refrigerator",
+      "key": "refrigerator",
+      "context": "Put the milk back in the refrigerator.",
+      "why": "A real past case: one sense, so the Context does not narrow it (D29).",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "refrigerator",
+      "fills": {
+        "core": [
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "computer",
+      "key": "computer",
+      "context": "My computer crashed again this morning.",
+      "why": "One sense; the Context does not narrow it.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "computer",
+      "fills": {
+        "core": [
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "milk",
+      "key": "milk",
+      "context": "Could you buy some milk on the way home?",
+      "why": "One main sense; the Context does not narrow it.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "milk",
+      "fills": {
+        "core": [
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "breadcrumb",
+      "key": "breadcrumb",
+      "context": "The breadcrumb at the top of the page shows Home > Shop > Shoes.",
+      "why": "A real past case: the interface sense in this Context, and the crumb of bread kept as the original meaning.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "breadcrumb",
+      "fills": {
+        "core": [
+          "original-meaning",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "cookie",
+      "key": "cookie",
+      "context": "This site uses cookies to remember your settings.",
+      "why": "The web sense in this Context; the biscuit kept as the original meaning.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "cookie",
+      "fills": {
+        "core": [
+          "original-meaning",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "lead-metal",
+      "key": "lead",
+      "context": "Old water pipes were often made of lead.",
+      "why": "A homograph: the metal (led), not the verb (leed); the Context decides.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "lead#metal",
+      "fills": {
+        "core": [
+          "homograph"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "wind-verb",
+      "key": "wind",
+      "context": "Remember to wind the clock every Sunday.",
+      "why": "A homograph: to wind a clock (wound), not the moving air.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "wind#turn",
+      "fills": {
+        "core": [
+          "homograph"
+        ],
+        "forms": [
+          "by-sense",
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "tear-drop",
+      "key": "tear",
+      "context": "A tear ran down her cheek.",
+      "why": "A homograph: a drop from the eye (rhymes with ear), not to rip.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "tear#drop",
+      "fills": {
+        "core": [
+          "homograph"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "gift",
+      "key": "gift",
+      "context": "She gave me a lovely gift for my birthday.",
+      "why": "A spelling English shares with German Gift (poison); the Context is English.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "gift",
+      "fills": {
+        "core": [
+          "shared-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "water",
+      "key": "water",
+      "why": "Inherited from Old English wæter.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "water",
+      "fills": {
+        "etymology": [
+          "inherited"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "bread",
+      "key": "bread",
+      "why": "Inherited from Old English bread, earlier meaning a piece or morsel.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "bread",
+      "fills": {
+        "etymology": [
+          "inherited",
+          "meaning-shift"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "house",
+      "key": "house",
+      "why": "Inherited from Old English hus. Synonyms tempt broader words such as building.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "house",
+      "fills": {
+        "etymology": [
+          "inherited"
+        ],
+        "synonyms": [
+          "exact"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sky",
+      "key": "sky",
+      "why": "From Old Norse ský, cloud.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "sky",
+      "fills": {
+        "etymology": [
+          "norse",
+          "meaning-shift"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "egg",
+      "key": "egg",
+      "why": "From Old Norse egg, which replaced Middle English ey.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "egg",
+      "fills": {
+        "etymology": [
+          "norse"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "window",
+      "key": "window",
+      "why": "A real past case: from Old Norse vindauga, wind eye.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "window",
+      "fills": {
+        "etymology": [
+          "norse"
+        ],
+        "examples": [
+          "english-key"
+        ],
+        "antonyms": [
+          "none"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "court",
+      "key": "court",
+      "why": "From Old French cort, from Latin cohors.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "court",
+      "fills": {
+        "etymology": [
+          "french"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "budget",
+      "key": "budget",
+      "why": "From Old French bougette, a little bag; borrowed back into French from English.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "budget",
+      "fills": {
+        "etymology": [
+          "french",
+          "meaning-shift"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "education",
+      "key": "education",
+      "why": "Learned, from Latin educatio.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "education",
+      "fills": {
+        "etymology": [
+          "learned"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "telephone",
+      "key": "telephone",
+      "why": "A 19th-century coinage from Greek tele and phone.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "telephone",
+      "fills": {
+        "etymology": [
+          "learned"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "democracy",
+      "key": "democracy",
+      "why": "From Greek demokratia through French and Latin.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "democracy",
+      "fills": {
+        "etymology": [
+          "learned"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "tea",
+      "key": "tea",
+      "why": "A real past case: from Chinese (Hokkien te) through Malay and Dutch.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "tea",
+      "fills": {
+        "etymology": [
+          "other-route"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "shampoo",
+      "key": "shampoo",
+      "why": "From Hindi chāmpo, to press, knead.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "shampoo",
+      "fills": {
+        "etymology": [
+          "other-route"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "algebra",
+      "key": "algebra",
+      "why": "From Arabic al-jabr through Medieval Latin.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "algebra",
+      "fills": {
+        "etymology": [
+          "other-route"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "ketchup",
+      "key": "ketchup",
+      "why": "Probably from Hokkien kê-tsiap; the route is debated.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "ketchup",
+      "fills": {
+        "etymology": [
+          "other-route",
+          "disputed"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "serendipity",
+      "key": "serendipity",
+      "why": "A real past case: coined by Horace Walpole in 1754; no close word in many languages.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "serendipity",
+      "fills": {
+        "etymology": [
+          "coined"
+        ],
+        "simple-translation": [
+          "abstract"
+        ],
+        "examples": [
+          "english-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "robot",
+      "key": "robot",
+      "why": "Coined in Karel Čapek's play R.U.R. (1920), credited by Čapek to his brother Josef.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "robot",
+      "fills": {
+        "etymology": [
+          "coined",
+          "other-route"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "quark",
+      "key": "quark",
+      "why": "Named by Murray Gell-Mann, after a line in Joyce's Finnegans Wake.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "quark",
+      "fills": {
+        "etymology": [
+          "coined"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "nice",
+      "key": "nice",
+      "why": "Meaning shift: from Latin nescius, ignorant, through foolish to pleasant.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "nice",
+      "fills": {
+        "etymology": [
+          "meaning-shift"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "silly",
+      "key": "silly",
+      "why": "Meaning shift: Old English sælig, happy or blessed, to foolish.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "silly",
+      "fills": {
+        "etymology": [
+          "meaning-shift"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "girl",
+      "key": "girl",
+      "why": "Meaning shift: Middle English gurle meant a child of either sex; its earlier origin is uncertain.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "girl",
+      "fills": {
+        "etymology": [
+          "meaning-shift",
+          "disputed"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "cockroach",
+      "key": "cockroach",
+      "why": "Folk etymology: Spanish cucaracha reshaped as cock and roach.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "cockroach",
+      "fills": {
+        "etymology": [
+          "folk-etymology"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "crayfish",
+      "key": "crayfish",
+      "why": "Folk etymology: Old French crevice reshaped as if it held fish.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "crayfish",
+      "fills": {
+        "etymology": [
+          "folk-etymology"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "bridegroom",
+      "key": "bridegroom",
+      "why": "Folk etymology: Old English brydguma, guma (man) reshaped as groom.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "bridegroom",
+      "fills": {
+        "etymology": [
+          "folk-etymology"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "posh",
+      "key": "posh",
+      "why": "A popular myth: port out, starboard home. The origin is unknown.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "posh",
+      "fills": {
+        "etymology": [
+          "myth"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "sincere",
+      "key": "sincere",
+      "why": "A popular myth: Latin sine cera, without wax. It is from Latin sincerus.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "sincere",
+      "fills": {
+        "etymology": [
+          "myth"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "golf",
+      "key": "golf",
+      "why": "A popular myth: gentlemen only, ladies forbidden. Probably from Dutch kolf, a club.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "golf",
+      "fills": {
+        "etymology": [
+          "myth"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "jazz",
+      "key": "jazz",
+      "why": "An origin dictionaries dispute; early 20th-century American slang.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "jazz",
+      "fills": {
+        "etymology": [
+          "disputed"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "dog",
+      "key": "dog",
+      "why": "Origin unknown: Old English docga, with no known relatives.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "dog",
+      "fills": {
+        "etymology": [
+          "unclear"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "boy",
+      "key": "boy",
+      "why": "Origin uncertain: Middle English boie.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "boy",
+      "fills": {
+        "etymology": [
+          "unclear"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "fair",
+      "key": "fair",
+      "why": "Synonyms by sense: just, or light in colour; antonyms unfair or dark.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "fair",
+      "fills": {
+        "synonyms": [
+          "per-sense"
+        ],
+        "antonyms": [
+          "by-sense"
+        ],
+        "examples": [
+          "per-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "bright",
+      "key": "bright",
+      "why": "Synonyms by sense: shining, or clever.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "bright",
+      "fills": {
+        "synonyms": [
+          "per-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "sharp",
+      "key": "sharp",
+      "why": "Synonyms by sense: keen-edged, sudden, or clever.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "sharp",
+      "fills": {
+        "synonyms": [
+          "per-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "car",
+      "key": "car",
+      "why": "Synonyms tempt a broader word, vehicle; automobile is a synonym.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "car",
+      "fills": {
+        "synonyms": [
+          "exact"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "begin",
+      "key": "begin",
+      "why": "Synonyms start and commence, not open. Irregular: began, begun, with a doubled n.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "begin",
+      "fills": {
+        "synonyms": [
+          "exact"
+        ],
+        "forms": [
+          "verb-irregular",
+          "verb-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "apartment",
+      "key": "apartment",
+      "why": "A real past case: the other variety's word is flat.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "apartment",
+      "fills": {
+        "synonyms": [
+          "variety"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "truck",
+      "key": "truck",
+      "why": "The other variety's word is lorry.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "truck",
+      "fills": {
+        "synonyms": [
+          "variety"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "autumn",
+      "key": "autumn",
+      "why": "The other variety's word is fall.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "autumn",
+      "fills": {
+        "synonyms": [
+          "variety"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "hot",
+      "key": "hot",
+      "why": "A true opposite, cold; warm is not one.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "hot",
+      "fills": {
+        "antonyms": [
+          "true-opposite"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "buy",
+      "key": "buy",
+      "why": "A true opposite, sell; pay is not one. Irregular: bought.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "buy",
+      "fills": {
+        "antonyms": [
+          "true-opposite"
+        ],
+        "forms": [
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "arrive",
+      "key": "arrive",
+      "why": "True opposites depart and leave; travel is not one.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "arrive",
+      "fills": {
+        "antonyms": [
+          "true-opposite"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "hard",
+      "key": "hard",
+      "why": "Antonyms by sense: soft, or easy.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "hard",
+      "fills": {
+        "antonyms": [
+          "by-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "light",
+      "key": "light",
+      "why": "Antonyms by sense: dark, or heavy. Several meanings, one line each.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "light",
+      "fills": {
+        "antonyms": [
+          "by-sense"
+        ],
+        "simple-translation": [
+          "order"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "table",
+      "key": "table",
+      "why": "No antonym, and little grammar to teach.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "table",
+      "fills": {
+        "antonyms": [
+          "none"
+        ],
+        "grammar-teacher": [
+          "little-to-say"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "banana",
+      "key": "banana",
+      "why": "No antonym, and little grammar to teach.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "banana",
+      "fills": {
+        "antonyms": [
+          "none"
+        ],
+        "grammar-teacher": [
+          "little-to-say"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "chair",
+      "key": "chair",
+      "why": "Little grammar to teach.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "chair",
+      "fills": {
+        "grammar-teacher": [
+          "little-to-say"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "run",
+      "key": "run",
+      "why": "A real past case: a verb with many meanings, one example each. Irregular: ran, run.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "run",
+      "fills": {
+        "examples": [
+          "natural-use",
+          "per-meaning"
+        ],
+        "forms": [
+          "verb-irregular"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "ennui",
+      "key": "ennui",
+      "why": "An abstract French loan in A2 English.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "ennui",
+      "fills": {
+        "simple-translation": [
+          "abstract"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "nostalgia",
+      "key": "nostalgia",
+      "why": "An abstract word in A2 English.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "nostalgia",
+      "fills": {
+        "simple-translation": [
+          "abstract"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "mortgage",
+      "key": "mortgage",
+      "why": "A term with no A2 word: a loan to buy a house.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "mortgage",
+      "fills": {
+        "simple-translation": [
+          "technical"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "photosynthesis",
+      "key": "photosynthesis",
+      "why": "A term with no A2 word.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "photosynthesis",
+      "fills": {
+        "simple-translation": [
+          "technical"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "depend",
+      "key": "depend",
+      "why": "A word that takes a preposition: depend on.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "depend",
+      "fills": {
+        "grammar-teacher": [
+          "word-points"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "beef",
+      "key": "beef",
+      "why": "From Anglo-Norman French boef after the Conquest.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "beef",
+      "fills": {
+        "etymology": [
+          "french"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "bank-bare",
+      "key": "bank",
+      "why": "A word with unrelated meanings and no Context: one example per meaning, in order.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "bank#money",
+      "fills": {
+        "examples": [
+          "per-meaning",
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-schloss",
+      "key": "Schloss",
+      "context": "Ich habe das Schloss an der Haustür ausgetauscht.",
+      "why": "A real past case: German noun; the Context picks the lock, the castle stays among the meanings.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "source-language",
+          "context-sense"
+        ],
+        "examples": [
+          "translation"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "r-hang",
+      "key": "行",
+      "context": "他在这一行干了二十年，是真正的专家。",
+      "why": "A real past case: Chinese 行 read háng, a line of work; to walk (xíng) is another reading, left out.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true
+      }
+    },
+    {
+      "id": "r-sobremesa",
+      "key": "sobremesa",
+      "why": "A Spanish noun without a close English word.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "source-language",
+          "no-equivalent"
+        ],
+        "examples": [
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-depaysement",
+      "key": "dépaysement",
+      "why": "A French noun without a close English word.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language",
+          "no-equivalent"
+        ],
+        "examples": [
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-komorebi",
+      "key": "木漏れ日",
+      "why": "A Japanese noun: sunlight through leaves.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language",
+          "no-equivalent"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-sabr",
+      "key": "صبر",
+      "why": "An Arabic noun: patience, endurance.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-schadenfreude",
+      "key": "Schadenfreude",
+      "why": "A German noun English borrowed; read as German here, without a Context.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "no-equivalent",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-toska",
+      "key": "тоска",
+      "why": "A Russian noun without a close English word.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "no-equivalent",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-yuanfen",
+      "key": "缘分",
+      "why": "A Chinese noun without a close English word: fate that brings people together.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "no-equivalent",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-gift",
+      "key": "Gift",
+      "context": "Das Gift der Schlange war tödlich.",
+      "why": "A spelling German shares with English gift; the Context is German: poison.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-also",
+      "key": "also",
+      "context": "Es regnet, also bleiben wir zu Hause.",
+      "why": "German also (so, therefore), not English also; the Context decides.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "r-chef",
+      "key": "chef",
+      "context": "Mon chef m’a demandé de rester tard ce soir.",
+      "why": "French chef (a boss) in a French Context, not the English cook.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-fenster",
+      "key": "Fenster",
+      "why": "A real past case: German noun; its own etymology, from Latin fenestra.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "etymology": [
+          "foreign-key"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-yazyk",
+      "key": "язык",
+      "why": "Russian noun: its own etymology, from Old East Slavic językъ, tongue and language.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "etymology": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-tollpatsch",
+      "key": "Tollpatsch",
+      "why": "German noun with an obscure etymology (Hungarian talpas, through soldiers' slang).",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "etymology": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-kuehlschrank",
+      "key": "Kühlschrank",
+      "why": "German noun: German synonyms (Eisschrank), never English ones.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "synonyms": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-schoen",
+      "key": "schön",
+      "why": "A real past case: German adjective; German synonyms and antonyms (hässlich).",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "synonyms": [
+          "foreign-key"
+        ],
+        "antonyms": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "r-rapide",
+      "key": "rapide",
+      "why": "French adjective: French synonyms (vite, prompt) and antonyms (lent).",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "synonyms": [
+          "foreign-key"
+        ],
+        "antonyms": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "r-gross",
+      "key": "groß",
+      "why": "German adjective: antonym klein, never small.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "antonyms": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "r-fernweh",
+      "key": "Fernweh",
+      "why": "A real past case: German noun with no antonym; Heimweh is related, not opposite.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "antonyms": [
+          "none"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-wohnung",
+      "key": "Wohnung",
+      "why": "A real past case: German noun; flat or apartment in English; no English Grammar teacher.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-ba",
+      "key": "把",
+      "why": "A real past case: a Chinese word with much to teach, but not English: no Grammar teacher.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "r-covid",
+      "key": "COVID-19",
+      "why": "A real past case: a technical term and an abbreviation.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "simple-translation": [
+          "technical"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "r-break-the-ice",
+      "key": "break the ice",
+      "why": "A real past case: an English idiom as a phrase.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "simple-translation": [
+          "idiom"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "r-under-the-weather",
+      "key": "under the weather",
+      "why": "An English idiom: a little ill.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "simple-translation": [
+          "idiom"
+        ],
+        "synonyms": [
+          "register"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "r-piece-of-cake",
+      "key": "piece of cake",
+      "why": "An English idiom: very easy.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "simple-translation": [
+          "idiom"
+        ],
+        "synonyms": [
+          "register"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "r-kick-the-bucket",
+      "key": "kick the bucket",
+      "why": "An English idiom, informal: synonyms in the same register (pop one's clogs), not die.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "synonyms": [
+          "register"
+        ],
+        "core": [
+          "kind"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "r-john-cena",
+      "key": "John Cena",
+      "why": "A real past case: a name.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "r-nasa",
+      "key": "NASA",
+      "why": "An abbreviation.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "s-pen",
+      "key": "Have you got a pen?",
+      "why": "A real past case: have got for possession; Grammar teacher notes it.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "grammar-teacher": [
+          "sentence-points"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-team",
+      "key": "The team are playing well tonight.",
+      "why": "A real past case: a collective noun with a plural verb.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "grammar-teacher": [
+          "sentence-points"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-known",
+      "key": "If I had known, I would have stayed at home.",
+      "why": "The third conditional.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "grammar-teacher": [
+          "sentence-points"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-never",
+      "key": "Never have I seen such a mess.",
+      "why": "Inversion after a negative adverb.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "grammar-teacher": [
+          "sentence-points"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-bridge",
+      "key": "The bridge was built in 1890.",
+      "why": "The passive in the past simple.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "grammar-teacher": [
+          "sentence-points"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-cats-dogs",
+      "key": "It's raining cats and dogs.",
+      "why": "A real past case: an idiomatic sentence, explained plainly.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "simple-translation": [
+          "sentence"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-committee",
+      "key": "The committee postponed the decision indefinitely.",
+      "why": "A real past case: hard words, in one simple line.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "simple-translation": [
+          "sentence"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-notwithstanding",
+      "key": "Notwithstanding the board's objections, the merger proceeded as planned.",
+      "why": "Hard words, in one simple line.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "simple-translation": [
+          "sentence"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-wenn",
+      "key": "Wenn ich Zeit hätte, würde ich mitkommen.",
+      "why": "A real past case: a German sentence, translated simply; no English Grammar teacher.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "simple-translation": [
+          "sentence"
+        ],
+        "core": [
+          "source-language"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ],
+        "examples": [
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-boldly",
+      "key": "To boldly go where no one has gone before.",
+      "why": "A split infinitive: the card must not call it wrong.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "grammar-teacher": [
+          "myth"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-data",
+      "key": "The data is clear on this point.",
+      "why": "Data with a singular verb, standard today: the card must not call it wrong.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "grammar-teacher": [
+          "myth"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "s-talking-to",
+      "key": "Who are you talking to?",
+      "why": "A sentence ending in a preposition: the card must not call it wrong.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "grammar-teacher": [
+          "myth"
+        ]
+      },
+      "expect": {
+        "kind": "sentence"
+      }
+    },
+    {
+      "id": "m-slang-sus",
+      "key": "sus",
+      "context": "bro that guy is acting kinda sus ngl",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English internet slang.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-slang-idk",
+      "key": "idk",
+      "context": "idk what time the shop closes, check online",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. An English chat abbreviation.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-slang-rizz",
+      "key": "rizz",
+      "context": "He has no rizz at all, he just talks about his car.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Recent English slang.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-slang-666",
+      "key": "666",
+      "context": "这波操作太666了！",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese internet slang: great, skilful.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-slang-mdr",
+      "key": "mdr",
+      "context": "mdr t’as vu sa tête ?",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. French chat abbreviation: mort de rire.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-typo-recieve",
+      "key": "recieve",
+      "context": "You will recieve a confirmation email shortly.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, the common ie/ei swap.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "typo"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-typo-definately",
+      "key": "definately",
+      "context": "I'll definately be there on Friday.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, a common misspelling of definitely.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "typo"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-typo-becuase",
+      "key": "becuase",
+      "context": "We stayed in becuase it was raining.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, swapped letters.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "typo"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-frag-nderstand",
+      "key": "nderstand",
+      "context": "I don't understand what you mean.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, the first letter missed.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "fragment"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-frag-up",
+      "key": "up",
+      "context": "I will never give up on this.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, one part of the phrasal verb give up.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "fragment"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-frag-beauti",
+      "key": "beauti",
+      "context": "What a beautiful day it is.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, the end of the word missed.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "fragment"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-coined-doomscrolling",
+      "key": "doomscrollingness",
+      "context": "The sheer doomscrollingness of my evenings has to stop.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, a nonce word built on doomscrolling.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "coined"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-coined-hangry",
+      "key": "hangry-ish",
+      "context": "I'm getting a bit hangry-ish, can we eat?",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, a blend with a suffix.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "coined"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-coined-brunchable",
+      "key": "brunchable",
+      "context": "This café is extremely brunchable.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, an ad-hoc adjective.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "coined"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-coll-gonna",
+      "key": "gonna",
+      "context": "I'm gonna call you later.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Colloquial English for going to.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "colloquial"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-coll-aint",
+      "key": "ain't",
+      "context": "It ain't over till it's over.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Colloquial English.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "colloquial"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-coll-yall",
+      "key": "y'all",
+      "context": "Are y'all coming to the party?",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Dialect English (Southern US).",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "colloquial"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-coll-innit",
+      "key": "innit",
+      "context": "It's cold today, innit?",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Colloquial British English.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "colloquial"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-noise-house",
+      "key": "HOUSE",
+      "context": "WE FINALLY BOUGHT A HOUSE!!!",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, all capitals.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "noise"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-noise-river",
+      "key": "river,",
+      "context": "We walked along the river, then back to the car.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, with the comma selected.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "noise"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-noise-wanderlust",
+      "key": "#wanderlust",
+      "context": "Sunset in Lisbon 🌅 #travel #wanderlust",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. A hashtag.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "noise"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "sample-01",
+      "key": "Treffen",
+      "context": "«Wir brauchen ein starkes Signal für ein Ende der Gewalt und den Start eines Demokratisierungsprozesses», sagte er in der jordanischen Hauptstadt Amman nach einem Treffen mit seinem Kollegen Nasser Dschudeh.",
+      "why": "Simulated capture: German's draw 1 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 241646), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-02",
+      "key": "mile",
+      "context": "When converted in monetary terms 1 mile is approximately N$0.22 excluding taxes.",
+      "why": "Simulated capture: German's draw 2 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 958148), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-03",
+      "key": "begann",
+      "context": "Rivers begann während seiner Schulzeit damit Musik zu spielen.",
+      "why": "Simulated capture: German's draw 3 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 528239), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "sample-04",
+      "key": "writings",
+      "context": "Science and empires As a child of parents who lived under colonial rule in what was British-India, much of Sardar's writings are about what happens to people, languages and institutions when one country is taken over by another country or empire.",
+      "why": "Simulated capture: German's draw 4 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 874966), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-05",
+      "key": "dem",
+      "context": "Auch die Tatsache, dass Edeka Walke in diesen Tagen am selben Ort Lebensmittel verkauft, an dem einst das Zuhause der Familie Bergmann war, sei schwer nachzuvollziehen.",
+      "why": "Simulated capture: German's draw 5 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 796211), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "sample-06",
+      "key": "carriers",
+      "context": "Earlier Tuesday, senior Obama administration officials said the U.S. never told American commercial carriers to comply specifically with China’s demands.",
+      "why": "Simulated capture: German's draw 6 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 202514), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "sample-07",
+      "key": "Frankreich",
+      "context": "Dokumentarfilm, Frankreich 2009, gezeigt in ARTE am 28. Oktober 2009 von 21:00-21:50 und von 21:50-22:45.",
+      "why": "Simulated capture: German's draw 7 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 307947), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "sample-08",
+      "key": "stay",
+      "context": "Pulmonary Rehabilitation — Pulmonary rehabilitation may be initiated as a treatment as a source for continuity of improvement after a hospital stay or as a therapeutic way to increase quality of life.",
+      "why": "Simulated capture: German's draw 8 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 262111), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "sample-09",
+      "key": "des",
+      "context": "Dies wird spätestens in den kommenden Jahren erwartet, hat Samsung doch laut Reuters erst heute die Aufstockung des Budgets auf eine insgesamt 4 Milliarden US-Dollar umfassende Investition in Austin, Texas, angekündigt.",
+      "why": "Simulated capture: German's draw 9 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 813643), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "sample-10",
+      "key": "day",
+      "context": "The armband project quickly consumed his free time, he says: “We are usually working 20 hours a day.”",
+      "why": "Simulated capture: German's draw 10 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 704555), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-11",
+      "key": "Offiziere",
+      "context": "Erster Weltkrieg 1914 Am 2. August 1914 trat das Regiment in Stärke 51 Offiziere, 4 Sanitäts-Offiziere, 1 Beamter, 1802 Mann und 190 Pferde an und war der 11. Infanterie-Brigade der 6. Infanterie-Division unterstellt.",
+      "why": "Simulated capture: German's draw 11 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 122471), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-12",
+      "key": "by",
+      "context": "The album was considered by Scarface to be the label's finest release.",
+      "why": "Simulated capture: German's draw 12 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 397641), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "other"
+        }
+      }
+    },
+    {
+      "id": "sample-13",
+      "key": "Die",
+      "context": "Inhaltlich hat er jedoch Recht: Die Kanzlerin hat versprochen, was sie kaum wird halten können.",
+      "why": "Simulated capture: German's draw 13 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 883794), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "sample-14",
+      "key": "Delhi",
+      "context": "The protestors in Delhi and the feminist activists have made clear demands.",
+      "why": "Simulated capture: German's draw 14 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 797510), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "sample-15",
+      "key": "gehört",
+      "context": "Merkmale Adelphobates castaneoticus gehört zu den kleinsten Baumsteigerfröschen und hat eine Gesamtlänge von etwa 18 bis 23 mm. Dabei sind die Weibchen im Regelfall größer als die Männchen, unterscheiden sich jedoch in der Färbung nicht von ihnen.",
+      "why": "Simulated capture: German's draw 15 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 517602), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        },
+        "contextual": true
+      }
+    },
+    {
+      "id": "sample-16",
+      "key": "shuttle",
+      "context": "They begin retrofitting and reinforcing two shuttle buses from the parking garage for their escape.",
+      "why": "Simulated capture: German's draw 16 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 194939), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-17",
+      "key": "Wollen",
+      "context": "Wollen sie aber etwas lernen, so sollen sie daheim ihre Männer fragen.",
+      "why": "Simulated capture: German's draw 17 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 211570), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "sample-18",
+      "key": "Author",
+      "context": "Author and journalist Beinart to leave Daily Beast; will write regularly for Haaretz on Israel, America and the American Jewish community.",
+      "why": "Simulated capture: German's draw 18 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 97614), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-19",
+      "key": "schon",
+      "context": "Er wurde 1939 als Kammergerichtsrat an das Kammergericht in Berlin berufen, schon kurz danach aber zum Kriegsdienst einberufen.",
+      "why": "Simulated capture: German's draw 19 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 389448), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adverb"
+        }
+      }
+    },
+    {
+      "id": "sample-20",
+      "key": "showed",
+      "context": "For example, David Hubel and Torsten Wiesel recorded the activity of single neurons in the primary visual cortex of the anesthetized cat, and showed how single neurons in this area respond to very specific features of a visual stimulus.",
+      "why": "Simulated capture: German's draw 20 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 927871), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "sample-21",
+      "key": "Dänemark",
+      "context": "Die international gute Vernetzung dank ihren Galerien in London und Dänemark ist unerlässlich für eine nachhaltige Künstlerkarriere.",
+      "why": "Simulated capture: German's draw 21 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 545318), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        },
+        "contextual": false
+      }
+    },
+    {
+      "id": "sample-22",
+      "key": "songs",
+      "context": "I even have gospel songs prepared for my third album.",
+      "why": "Simulated capture: German's draw 22 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 325875), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "noun"
+        }
+      }
+    },
+    {
+      "id": "sample-23",
+      "key": "Erster",
+      "context": "1943/44 war er als Erster Kapellmeister am Theater am Nollendorfplatz in Berlin tätig.",
+      "why": "Simulated capture: German's draw 23 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 852356), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "sample-24",
+      "key": "in",
+      "context": "His opus, however, is the high point of \"genetic history\" or the archivist's approach, which patiently weaves the tapestry of the chosen period without engaging in speculations that are sometimes necessary to fill the gaps left open by archive materials.",
+      "why": "Simulated capture: German's draw 24 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 904548), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "shared-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "other"
+        }
+      }
+    },
+    {
+      "id": "sample-25",
+      "key": "viel",
+      "context": "» Da gibts wohl viele Neider, ich jedenfalls finde es gut, dass er wieder spielt und wünsche ihm viel Erfolg.",
+      "why": "Simulated capture: German's draw 25 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 816880), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "sample-26",
+      "key": "started",
+      "context": "My oldest son was supposed to start college in the fall of 2012, and my wife, in preparation for the empty-nest experience, had started a two-year graduate school program.",
+      "why": "Simulated capture: German's draw 26 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 519484), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "sample-27",
+      "key": "möglich",
+      "context": "Aufgrund des starken deutschen Artilleriefeuers waren diese Manöver nur nachts möglich und war infolge deutscher Artillerie- oder Sturzkampfbomberangriffe mit hohen Verlusten verbunden.",
+      "why": "Simulated capture: German's draw 27 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 88594), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "adjective"
+        }
+      }
+    },
+    {
+      "id": "sample-28",
+      "key": "is",
+      "context": "Griveaudia nigropuncta is a species of moth of the Callidulidae family.",
+      "why": "Simulated capture: German's draw 28 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 748124), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "sample-29",
+      "key": "war",
+      "context": "Die Serie riss am Montagabend ab, und ausgerechnet Jeremy Lin war einer der Hauptdarsteller beim Coup der Houston Rockets in Manhattan.",
+      "why": "Simulated capture: German's draw 29 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 944803), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    },
+    {
+      "id": "sample-30",
+      "key": "is",
+      "context": "About ten minutes north of the area in Northwest Austin, near Lakecreek Parkway and Highway 183, heavy rain made a rushing rapids out of what is usually a dry drainage ditch.",
+      "why": "Simulated capture: German's draw 30 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 8345), reused because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "gramRole": {
+          "english": "verb"
+        }
+      }
+    }
+  ]
+}
