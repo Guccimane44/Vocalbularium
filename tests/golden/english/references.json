@@ -1,0 +1,3001 @@
+{
+  "words": {
+    "box": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has boxes by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "box"
+          ],
+          "plural": [
+            "boxes"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "city": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has cities by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "city"
+          ],
+          "plural": [
+            "cities"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "potato": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists potatoes (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "potato"
+          ],
+          "plural": [
+            "potatoes"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "mouse": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists mice (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "mouse"
+          ],
+          "plural": [
+            "mice"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "child": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists children (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "child"
+          ],
+          "plural": [
+            "children"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "tooth": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists teeth (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "tooth"
+          ],
+          "plural": [
+            "teeth"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "ox": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists oxen (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "ox"
+          ],
+          "plural": [
+            "oxen"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "criterion": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists criteria (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "criterion"
+          ],
+          "plural": [
+            "criteria"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "analysis": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists analyses (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "analysis"
+          ],
+          "plural": [
+            "analyses"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "cactus": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists cacti; has cactuses by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "cactus"
+          ],
+          "plural": [
+            "cacti",
+            "cactuses"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "appendix": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists appendices; has appendixes by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "appendix"
+          ],
+          "plural": [
+            "appendices",
+            "appendixes"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "sheep": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe sheep (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "sheep"
+          ],
+          "plural": [
+            "sheep"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "deer": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe deer (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "deer"
+          ],
+          "plural": [
+            "deer"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "series": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe series (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "series"
+          ],
+          "plural": [
+            "series"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "aircraft": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe aircraft (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "aircraft"
+          ],
+          "plural": [
+            "aircraft"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "information": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "information"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "advice": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "advice"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "furniture": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "furniture"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "luggage": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "luggage"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "scissors": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe plural only (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "scissors"
+          ],
+          "plural": [],
+          "number": [
+            "plural only"
+          ]
+        }
+      ]
+    },
+    "trousers": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe plural only (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "trousers"
+          ],
+          "plural": [],
+          "number": [
+            "plural only"
+          ]
+        }
+      ]
+    },
+    "outskirts": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe plural only (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "outskirts"
+          ],
+          "plural": [],
+          "number": [
+            "plural only"
+          ]
+        }
+      ]
+    },
+    "stop": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists stopped, stopping; has stops by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "stop"
+          ],
+          "thirdPerson": [
+            "stops"
+          ],
+          "past": [
+            "stopped"
+          ],
+          "pastParticiple": [
+            "stopped"
+          ],
+          "ing": [
+            "stopping"
+          ]
+        }
+      ]
+    },
+    "try": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists tried; has tries, trying by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "try"
+          ],
+          "thirdPerson": [
+            "tries"
+          ],
+          "past": [
+            "tried"
+          ],
+          "pastParticiple": [
+            "tried"
+          ],
+          "ing": [
+            "trying"
+          ]
+        }
+      ]
+    },
+    "hope": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has hopes, hoped, hoping by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "hope"
+          ],
+          "thirdPerson": [
+            "hopes"
+          ],
+          "past": [
+            "hoped"
+          ],
+          "pastParticiple": [
+            "hoped"
+          ],
+          "ing": [
+            "hoping"
+          ]
+        }
+      ]
+    },
+    "panic": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists panicked, panicking; has panics by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "panic"
+          ],
+          "thirdPerson": [
+            "panics"
+          ],
+          "past": [
+            "panicked"
+          ],
+          "pastParticiple": [
+            "panicked"
+          ],
+          "ing": [
+            "panicking"
+          ]
+        }
+      ]
+    },
+    "sing": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists sang, sung, singing; has sings by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "sing"
+          ],
+          "thirdPerson": [
+            "sings"
+          ],
+          "past": [
+            "sang"
+          ],
+          "pastParticiple": [
+            "sung"
+          ],
+          "ing": [
+            "singing"
+          ]
+        }
+      ]
+    },
+    "bring": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists brought; has brings, bringing by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bring"
+          ],
+          "thirdPerson": [
+            "brings"
+          ],
+          "past": [
+            "brought"
+          ],
+          "pastParticiple": [
+            "brought"
+          ],
+          "ing": [
+            "bringing"
+          ]
+        }
+      ]
+    },
+    "write": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists wrote, written; has writes, writing by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "write"
+          ],
+          "thirdPerson": [
+            "writes"
+          ],
+          "past": [
+            "wrote"
+          ],
+          "pastParticiple": [
+            "written"
+          ],
+          "ing": [
+            "writing"
+          ]
+        }
+      ]
+    },
+    "swim": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists swam, swum, swimming; has swims by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "swim"
+          ],
+          "thirdPerson": [
+            "swims"
+          ],
+          "past": [
+            "swam"
+          ],
+          "pastParticiple": [
+            "swum"
+          ],
+          "ing": [
+            "swimming"
+          ]
+        }
+      ]
+    },
+    "learn": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists learnt; has learns, learned, learning by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "learn"
+          ],
+          "thirdPerson": [
+            "learns"
+          ],
+          "past": [
+            "learned",
+            "learnt"
+          ],
+          "pastParticiple": [
+            "learned",
+            "learnt"
+          ],
+          "ing": [
+            "learning"
+          ]
+        }
+      ]
+    },
+    "dream": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists dreamt; has dreams, dreamed, dreaming by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "dream"
+          ],
+          "thirdPerson": [
+            "dreams"
+          ],
+          "past": [
+            "dreamed",
+            "dreamt"
+          ],
+          "pastParticiple": [
+            "dreamed",
+            "dreamt"
+          ],
+          "ing": [
+            "dreaming"
+          ]
+        }
+      ]
+    },
+    "prove": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists proven; has proves, proved, proving by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "prove"
+          ],
+          "thirdPerson": [
+            "proves"
+          ],
+          "past": [
+            "proved"
+          ],
+          "pastParticiple": [
+            "proved",
+            "proven"
+          ],
+          "ing": [
+            "proving"
+          ]
+        }
+      ]
+    },
+    "get": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists got, gotten, getting; has gets by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "get"
+          ],
+          "thirdPerson": [
+            "gets"
+          ],
+          "past": [
+            "got"
+          ],
+          "pastParticiple": [
+            "got",
+            "gotten"
+          ],
+          "ing": [
+            "getting"
+          ]
+        }
+      ]
+    },
+    "go": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists went, gone; has goes, going by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "go"
+          ],
+          "thirdPerson": [
+            "goes"
+          ],
+          "past": [
+            "went"
+          ],
+          "pastParticiple": [
+            "gone"
+          ],
+          "ing": [
+            "going"
+          ]
+        }
+      ]
+    },
+    "watch": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has watches, watched, watching by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "watch"
+          ],
+          "thirdPerson": [
+            "watches"
+          ],
+          "past": [
+            "watched"
+          ],
+          "pastParticiple": [
+            "watched"
+          ],
+          "ing": [
+            "watching"
+          ]
+        }
+      ]
+    },
+    "have": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists has, had; has having by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "have"
+          ],
+          "thirdPerson": [
+            "has"
+          ],
+          "past": [
+            "had"
+          ],
+          "pastParticiple": [
+            "had"
+          ],
+          "ing": [
+            "having"
+          ]
+        }
+      ]
+    },
+    "give up": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists gave up, given up; has gives up, giving up by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "give up"
+          ],
+          "thirdPerson": [
+            "gives up"
+          ],
+          "past": [
+            "gave up"
+          ],
+          "pastParticiple": [
+            "given up"
+          ],
+          "ing": [
+            "giving up"
+          ]
+        }
+      ]
+    },
+    "look after": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has looks after, looked after, looking after by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "look after"
+          ],
+          "thirdPerson": [
+            "looks after"
+          ],
+          "past": [
+            "looked after"
+          ],
+          "pastParticiple": [
+            "looked after"
+          ],
+          "ing": [
+            "looking after"
+          ]
+        }
+      ]
+    },
+    "put up with": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists putting up with; has puts up with by its rules; does not describe put up with (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "put up with"
+          ],
+          "thirdPerson": [
+            "puts up with"
+          ],
+          "past": [
+            "put up with"
+          ],
+          "pastParticiple": [
+            "put up with"
+          ],
+          "ing": [
+            "putting up with"
+          ]
+        }
+      ]
+    },
+    "get up": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists got up, gotten up, getting up; has gets up by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "get up"
+          ],
+          "thirdPerson": [
+            "gets up"
+          ],
+          "past": [
+            "got up"
+          ],
+          "pastParticiple": [
+            "got up",
+            "gotten up"
+          ],
+          "ing": [
+            "getting up"
+          ]
+        }
+      ]
+    },
+    "can": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lacks could, kept by dispute (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "past",
+          "form": "could",
+          "decided": "kept: WordNet lists no forms of the modal verbs"
+        },
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "canned",
+          "decided": "dropped: another verb, to can food"
+        },
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "canning",
+          "decided": "dropped: another verb, to can food"
+        }
+      ],
+      "forms": [
+        {
+          "word": [
+            "can"
+          ],
+          "thirdPerson": [],
+          "past": [
+            "could"
+          ],
+          "pastParticiple": [],
+          "ing": []
+        }
+      ]
+    },
+    "may": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lacks might, kept by dispute (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "may",
+          "decided": "kept: WordNet has no modal verbs"
+        },
+        {
+          "facet": "forms",
+          "cell": "past",
+          "form": "might",
+          "decided": "kept: WordNet lists no forms of the modal verbs"
+        }
+      ],
+      "forms": [
+        {
+          "word": [
+            "may"
+          ],
+          "thirdPerson": [],
+          "past": [
+            "might"
+          ],
+          "pastParticiple": [],
+          "ing": []
+        }
+      ]
+    },
+    "must": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has no verb must and does not say whether a word has forms; \"none\" rests on the draft (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "must",
+          "decided": "kept: WordNet has no modal verbs"
+        }
+      ],
+      "forms": "none"
+    },
+    "big": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists bigger, biggest (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "big"
+          ],
+          "comparative": [
+            "bigger"
+          ],
+          "superlative": [
+            "biggest"
+          ]
+        }
+      ]
+    },
+    "happy": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists happier, happiest (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "happy"
+          ],
+          "comparative": [
+            "happier"
+          ],
+          "superlative": [
+            "happiest"
+          ]
+        }
+      ]
+    },
+    "late": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has later, latest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "late"
+          ],
+          "comparative": [
+            "later"
+          ],
+          "superlative": [
+            "latest"
+          ]
+        }
+      ]
+    },
+    "careful": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe more careful, most careful (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "careful"
+          ],
+          "comparative": [
+            "more careful"
+          ],
+          "superlative": [
+            "most careful"
+          ]
+        }
+      ]
+    },
+    "beautiful": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe more beautiful, most beautiful (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "beautiful"
+          ],
+          "comparative": [
+            "more beautiful"
+          ],
+          "superlative": [
+            "most beautiful"
+          ]
+        }
+      ]
+    },
+    "clever": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has cleverer, cleverest by its rules; does not describe more clever, most clever (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "clever"
+          ],
+          "comparative": [
+            "cleverer",
+            "more clever"
+          ],
+          "superlative": [
+            "cleverest",
+            "most clever"
+          ]
+        }
+      ]
+    },
+    "quiet": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has quieter, quietest by its rules; does not describe more quiet, most quiet (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "quiet"
+          ],
+          "comparative": [
+            "quieter",
+            "more quiet"
+          ],
+          "superlative": [
+            "quietest",
+            "most quiet"
+          ]
+        }
+      ]
+    },
+    "good": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists better, best (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "good"
+          ],
+          "comparative": [
+            "better"
+          ],
+          "superlative": [
+            "best"
+          ]
+        }
+      ]
+    },
+    "bad": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists worse, worst (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bad"
+          ],
+          "comparative": [
+            "worse"
+          ],
+          "superlative": [
+            "worst"
+          ]
+        }
+      ]
+    },
+    "far": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists farther, further; lacks farthest, furthest, kept by dispute (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "superlative",
+          "form": "farthest",
+          "decided": "kept: WordNet lists the comparatives farther and further only"
+        },
+        {
+          "facet": "forms",
+          "cell": "superlative",
+          "form": "furthest",
+          "decided": "kept: WordNet lists the comparatives farther and further only"
+        }
+      ],
+      "forms": [
+        {
+          "word": [
+            "far"
+          ],
+          "comparative": [
+            "farther",
+            "further"
+          ],
+          "superlative": [
+            "farthest",
+            "furthest"
+          ]
+        }
+      ]
+    },
+    "fast": {
+      "pos": "adverb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has faster, fastest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "fast"
+          ],
+          "comparative": [
+            "faster"
+          ],
+          "superlative": [
+            "fastest"
+          ]
+        }
+      ]
+    },
+    "well": {
+      "pos": "adverb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists better, best (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "well"
+          ],
+          "comparative": [
+            "better"
+          ],
+          "superlative": [
+            "best"
+          ]
+        }
+      ]
+    },
+    "quickly": {
+      "pos": "adverb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe more quickly, most quickly (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "quickly"
+          ],
+          "comparative": [
+            "more quickly"
+          ],
+          "superlative": [
+            "most quickly"
+          ]
+        }
+      ]
+    },
+    "early": {
+      "pos": "adverb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists earlier, earliest (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "early"
+          ],
+          "comparative": [
+            "earlier"
+          ],
+          "superlative": [
+            "earliest"
+          ]
+        }
+      ]
+    },
+    "main": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has adjective main and does not say whether a word has forms; \"none\" rests on the draft (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": "none"
+    },
+    "wooden": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has adjective wooden and does not say whether a word has forms; \"none\" rests on the draft (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": "none"
+    },
+    "daily": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has adjective daily and does not say whether a word has forms; \"none\" rests on the draft (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": "none"
+    },
+    "lie#recline": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists lay, lain, lying; has lies by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "lie"
+          ],
+          "thirdPerson": [
+            "lies"
+          ],
+          "past": [
+            "lay"
+          ],
+          "pastParticiple": [
+            "lain"
+          ],
+          "ing": [
+            "lying"
+          ]
+        }
+      ]
+    },
+    "lie#untruth": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists lying; has lies, lied by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "lain",
+          "decided": "dropped: the forms of lie, to recline"
+        },
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "lay",
+          "decided": "dropped: the forms of lie, to recline"
+        }
+      ],
+      "forms": [
+        {
+          "word": [
+            "lie"
+          ],
+          "thirdPerson": [
+            "lies"
+          ],
+          "past": [
+            "lied"
+          ],
+          "pastParticiple": [
+            "lied"
+          ],
+          "ing": [
+            "lying"
+          ]
+        }
+      ]
+    },
+    "hang#execute": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has hangs, hanged, hanging by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "hung",
+          "decided": "dropped: hung is for things, hanged for an execution"
+        }
+      ],
+      "forms": [
+        {
+          "word": [
+            "hang"
+          ],
+          "thirdPerson": [
+            "hangs"
+          ],
+          "past": [
+            "hanged"
+          ],
+          "pastParticiple": [
+            "hanged"
+          ],
+          "ing": [
+            "hanging"
+          ]
+        }
+      ]
+    },
+    "mouse#computer": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists mice; has mouses by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "mouse"
+          ],
+          "plural": [
+            "mice",
+            "mouses"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "shine#polish": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has shines, shined, shining by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "shone",
+          "decided": "dropped: shone is for light, shined for polishing"
+        }
+      ],
+      "forms": [
+        {
+          "word": [
+            "shine"
+          ],
+          "thirdPerson": [
+            "shines"
+          ],
+          "past": [
+            "shined"
+          ],
+          "pastParticiple": [
+            "shined"
+          ],
+          "ing": [
+            "shining"
+          ]
+        }
+      ]
+    },
+    "travel": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists travelled, travelling; has travels, traveled, traveling by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "travel"
+          ],
+          "thirdPerson": [
+            "travels"
+          ],
+          "past": [
+            "travelled",
+            "traveled"
+          ],
+          "pastParticiple": [
+            "travelled",
+            "traveled"
+          ],
+          "ing": [
+            "travelling",
+            "traveling"
+          ]
+        }
+      ]
+    },
+    "colour": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has colours by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "colour"
+          ],
+          "plural": [
+            "colours"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "color": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has colors by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "color"
+          ],
+          "plural": [
+            "colors"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "centre": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has centres by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "centre"
+          ],
+          "plural": [
+            "centres"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "bank#money": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has banks by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bank"
+          ],
+          "plural": [
+            "banks"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "bank#river": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has banks by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bank"
+          ],
+          "plural": [
+            "banks"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "bat#animal": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has bats by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bat"
+          ],
+          "plural": [
+            "bats"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "refrigerator": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has refrigerators by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "refrigerator"
+          ],
+          "plural": [
+            "refrigerators"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "computer": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has computers by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "computer"
+          ],
+          "plural": [
+            "computers"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "milk": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "milk"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "breadcrumb": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has breadcrumbs by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "breadcrumb"
+          ],
+          "plural": [
+            "breadcrumbs"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "cookie": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has cookies by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "cookie"
+          ],
+          "plural": [
+            "cookies"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "lead#metal": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "lead"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "wind#turn": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists wound; has winds, winding by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "wind"
+          ],
+          "thirdPerson": [
+            "winds"
+          ],
+          "past": [
+            "wound"
+          ],
+          "pastParticiple": [
+            "wound"
+          ],
+          "ing": [
+            "winding"
+          ]
+        }
+      ]
+    },
+    "tear#drop": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has tears by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "tear"
+          ],
+          "plural": [
+            "tears"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "gift": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has gifts by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "gift"
+          ],
+          "plural": [
+            "gifts"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "water": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has waters by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "water"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "water"
+          ],
+          "plural": [
+            "waters"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "bread": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has breads by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bread"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "bread"
+          ],
+          "plural": [
+            "breads"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "house": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has houses by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "house"
+          ],
+          "plural": [
+            "houses"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "sky": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has skies by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "sky"
+          ],
+          "plural": [
+            "skies"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "egg": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has eggs by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "egg"
+          ],
+          "plural": [
+            "eggs"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "window": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has windows by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "window"
+          ],
+          "plural": [
+            "windows"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "court": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has courts by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "court"
+          ],
+          "plural": [
+            "courts"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "budget": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has budgets by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "budget"
+          ],
+          "plural": [
+            "budgets"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "education": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has educations by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "education"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "education"
+          ],
+          "plural": [
+            "educations"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "telephone": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has telephones by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "telephone"
+          ],
+          "plural": [
+            "telephones"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "democracy": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has democracies by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "democracy"
+          ],
+          "plural": [
+            "democracies"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "tea": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has teas by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "tea"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "tea"
+          ],
+          "plural": [
+            "teas"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "shampoo": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has shampoos by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "shampoo"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "shampoo"
+          ],
+          "plural": [
+            "shampoos"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "algebra": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has algebras by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "algebra"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "algebra"
+          ],
+          "plural": [
+            "algebras"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "ketchup": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has ketchups by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "ketchup"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "ketchup"
+          ],
+          "plural": [
+            "ketchups"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "serendipity": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "serendipity"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "robot": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has robots by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "robot"
+          ],
+          "plural": [
+            "robots"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "quark": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has quarks by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "quark"
+          ],
+          "plural": [
+            "quarks"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "nice": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has nicer, nicest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "nice"
+          ],
+          "comparative": [
+            "nicer"
+          ],
+          "superlative": [
+            "nicest"
+          ]
+        }
+      ]
+    },
+    "silly": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists sillier, silliest (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "silly"
+          ],
+          "comparative": [
+            "sillier"
+          ],
+          "superlative": [
+            "silliest"
+          ]
+        }
+      ]
+    },
+    "girl": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has girls by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "girl"
+          ],
+          "plural": [
+            "girls"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "cockroach": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has cockroaches by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "cockroach"
+          ],
+          "plural": [
+            "cockroaches"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "crayfish": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists crayfishes; does not describe crayfish (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "crayfish"
+          ],
+          "plural": [
+            "crayfish",
+            "crayfishes"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "bridegroom": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has bridegrooms by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bridegroom"
+          ],
+          "plural": [
+            "bridegrooms"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "posh": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has posher, poshest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "posh"
+          ],
+          "comparative": [
+            "posher"
+          ],
+          "superlative": [
+            "poshest"
+          ]
+        }
+      ]
+    },
+    "sincere": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has sincerer, sincerest by its rules; does not describe more sincere, most sincere (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "sincere"
+          ],
+          "comparative": [
+            "sincerer",
+            "more sincere"
+          ],
+          "superlative": [
+            "sincerest",
+            "most sincere"
+          ]
+        }
+      ]
+    },
+    "golf": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "golf"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "jazz": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "jazz"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "dog": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has dogs by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "dog"
+          ],
+          "plural": [
+            "dogs"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "boy": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has boys by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "boy"
+          ],
+          "plural": [
+            "boys"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "fair": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has fairer, fairest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "fair"
+          ],
+          "comparative": [
+            "fairer"
+          ],
+          "superlative": [
+            "fairest"
+          ]
+        }
+      ]
+    },
+    "bright": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has brighter, brightest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "bright"
+          ],
+          "comparative": [
+            "brighter"
+          ],
+          "superlative": [
+            "brightest"
+          ]
+        }
+      ]
+    },
+    "sharp": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has sharper, sharpest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "sharp"
+          ],
+          "comparative": [
+            "sharper"
+          ],
+          "superlative": [
+            "sharpest"
+          ]
+        }
+      ]
+    },
+    "car": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has cars by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "car"
+          ],
+          "plural": [
+            "cars"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "begin": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists began, begun, beginning; has begins by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "begin"
+          ],
+          "thirdPerson": [
+            "begins"
+          ],
+          "past": [
+            "began"
+          ],
+          "pastParticiple": [
+            "begun"
+          ],
+          "ing": [
+            "beginning"
+          ]
+        }
+      ]
+    },
+    "apartment": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has apartments by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "apartment"
+          ],
+          "plural": [
+            "apartments"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "truck": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has trucks by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "truck"
+          ],
+          "plural": [
+            "trucks"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "autumn": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has autumns by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "autumn"
+          ],
+          "plural": [
+            "autumns"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "hot": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists hotter, hottest (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "hot"
+          ],
+          "comparative": [
+            "hotter"
+          ],
+          "superlative": [
+            "hottest"
+          ]
+        }
+      ]
+    },
+    "buy": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists bought; has buys, buying by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "buy"
+          ],
+          "thirdPerson": [
+            "buys"
+          ],
+          "past": [
+            "bought"
+          ],
+          "pastParticiple": [
+            "bought"
+          ],
+          "ing": [
+            "buying"
+          ]
+        }
+      ]
+    },
+    "arrive": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has arrives, arrived, arriving by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "arrive"
+          ],
+          "thirdPerson": [
+            "arrives"
+          ],
+          "past": [
+            "arrived"
+          ],
+          "pastParticiple": [
+            "arrived"
+          ],
+          "ing": [
+            "arriving"
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists harder, hardest (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "hard"
+          ],
+          "comparative": [
+            "harder"
+          ],
+          "superlative": [
+            "hardest"
+          ]
+        }
+      ]
+    },
+    "light": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has lighter, lightest by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "light"
+          ],
+          "comparative": [
+            "lighter"
+          ],
+          "superlative": [
+            "lightest"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has tables by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "table"
+          ],
+          "plural": [
+            "tables"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "banana": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has bananas by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "banana"
+          ],
+          "plural": [
+            "bananas"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "chair": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has chairs by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "chair"
+          ],
+          "plural": [
+            "chairs"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "run": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 lists ran, running; has runs by its rules; does not describe run (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "run"
+          ],
+          "thirdPerson": [
+            "runs"
+          ],
+          "past": [
+            "ran"
+          ],
+          "pastParticiple": [
+            "run"
+          ],
+          "ing": [
+            "running"
+          ]
+        }
+      ]
+    },
+    "ennui": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "ennui"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "nostalgia": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "nostalgia"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "mortgage": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has mortgages by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "mortgage"
+          ],
+          "plural": [
+            "mortgages"
+          ],
+          "number": []
+        }
+      ]
+    },
+    "photosynthesis": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "photosynthesis"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        }
+      ]
+    },
+    "depend": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has depends, depended, depending by its rules (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [],
+      "forms": [
+        {
+          "word": [
+            "depend"
+          ],
+          "thirdPerson": [
+            "depends"
+          ],
+          "past": [
+            "depended"
+          ],
+          "pastParticiple": [
+            "depended"
+          ],
+          "ing": [
+            "depending"
+          ]
+        }
+      ]
+    },
+    "beef": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-01, from standard modern English usage; the English Wiktionary was out of reach of the cloud run, so no page and revision"
+      },
+      "checked": "Open English WordNet 2025 has beefs by its rules; does not describe uncountable (npm run golden:wordnet, 2026-12-01)",
+      "disputes": [
+        {
+          "facet": "forms",
+          "cell": "*",
+          "form": "beeves",
+          "decided": "dropped: archaic, the plural of beef as cattle"
+        }
+      ],
+      "forms": [
+        {
+          "word": [
+            "beef"
+          ],
+          "plural": [],
+          "number": [
+            "uncountable"
+          ]
+        },
+        {
+          "word": [
+            "beef"
+          ],
+          "plural": [
+            "beefs"
+          ],
+          "number": []
+        }
+      ]
+    }
+  }
+}

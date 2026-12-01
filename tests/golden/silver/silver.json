@@ -1,8 +1,8 @@
 {
-  "about": "The silver set: a tenth of the golden set's cards (45 of 443), one or more from every content module that has golden cards, and each kind of hard case (a Context that picks a sense, a sentence, a foreign key, an unrelated key, a Chinese grammar word, a messy capture such as slang, a typo or a broken selection). Each pick names a golden input by its set, key and Context, and the one module it runs on; the input's expectation comes from the golden file, so the two never drift apart. It is for quick comparisons, such as the reasoning experiment (npm run silver), not for a module's gate.",
+  "about": "The silver set: a tenth of the golden set's cards (63 of 624), one or more from every content module that has golden cards, and each kind of hard case (a Context that picks a sense, a sentence, a foreign key, an unrelated key, a Chinese grammar word, a messy capture such as slang, a typo or a broken selection). Each pick names a golden input by its set, key and Context, and the one module it runs on; the input's expectation comes from the golden file, so the two never drift apart. It is for quick comparisons, such as the reasoning experiment (npm run silver), not for a module's gate.",
   "picks": [
     {
-      "set": "parents",
+      "set": "english",
       "key": "bank",
       "context": "We sat on the bank and watched the river go by.",
       "module": "english"
@@ -14,7 +14,7 @@
       "module": "chinese"
     },
     {
-      "set": "parents",
+      "set": "english",
       "key": "run",
       "module": "english"
     },
@@ -29,7 +29,7 @@
       "module": "chinese"
     },
     {
-      "set": "parents",
+      "set": "english",
       "key": "John Cena",
       "module": "english"
     },
@@ -44,12 +44,12 @@
       "module": "chinese"
     },
     {
-      "set": "parents",
+      "set": "english",
       "key": "colour",
       "module": "english"
     },
     {
-      "set": "parents",
+      "set": "english",
       "key": "Have you got a pen?",
       "module": "english"
     },
@@ -237,6 +237,103 @@
       "key": "Homeofficemüdigkeit",
       "context": "Nach zwei Jahren macht sich bei vielen Homeofficemüdigkeit breit.",
       "module": "german"
+    },
+    {
+      "set": "english",
+      "key": "mice",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "went",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "get up",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "information",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "criterion",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "can",
+      "context": "I can swim.",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "clever",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "lie",
+      "context": "Don't lie to me again.",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "mouse",
+      "context": "Click the left button of the mouse twice.",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "serendipity",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "posh",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "Fenster",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "schön",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "break the ice",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "sus",
+      "context": "bro that guy is acting kinda sus ngl",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "definately",
+      "context": "I'll definately be there on Friday.",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "up",
+      "context": "I will never give up on this.",
+      "module": "english"
+    },
+    {
+      "set": "english",
+      "key": "mile",
+      "context": "When converted in monetary terms 1 mile is approximately N$0.22 excluding taxes.",
+      "module": "english"
     }
   ]
 }

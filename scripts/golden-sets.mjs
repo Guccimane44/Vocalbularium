@@ -20,6 +20,11 @@ const PARTS = ['knowledge', 'reading', 'sample'];
 const SPLITS = ['dev', 'test'];
 // What a card writes for a form a word does not have.
 const NO_FORM = new Set(['', '—', '-', '–']);
+// How a module's draft references are checked against its dictionary.
+const CHECKS = /** @type {Record<string, (folder: string) => string>} */ ({
+  german: folder => `check it against DWDS (npm run golden:draft -- german --check --pages <dir>) and set "checked" in ${folder}/references.json`,
+  english: folder => `run npm run golden:wordnet -- --write, which sets "checked" in ${folder}/references.json once a dispute decides each disagreement`
+});
 // A plural cell: the article's plural, or a table's Plural column.
 const PLURAL = /^plural(\|.*)?$/i;
 
@@ -118,7 +123,7 @@ export function moduleSet(module, raw) {
     }
   }
   const draft = /** @param {string} word */ word => `run npm run golden:draft -- ${module} ${word.split('#')[0]}`;
-  for (const item of live.filter(each => each.part === 'knowledge' && each.frequency === null)) {
+  if (plan.bands) for (const item of live.filter(each => each.part === 'knowledge' && each.frequency === null)) {
     gaps.push({ kind: 'no-frequency', message: `item "${item.id}" has no frequency; ${draft(item.word ?? item.key)}.` });
   }
   const named = new Set(live.flatMap(item => Object.keys(item.fills).some(facet => byFacet.get(facet)?.scoring === 'reference') ? (item.word ? [item.word] : item.candidates) : []));
@@ -128,7 +133,7 @@ export function moduleSet(module, raw) {
     for (const facet of closed.filter(each => selects(reference.pos, each.facet) && !reference.answers.has(each.facet))) {
       gaps.push({ kind: 'no-reference', message: `${word} has no ${facet.facet} reference; ${draft(word)}, or enter it by hand.` });
     }
-    if (reference.checked === null) gaps.push({ kind: 'unchecked', message: `${word} is a draft; check it against DWDS and set "checked" in ${folder}/references.json.` });
+    if (reference.checked === null) gaps.push({ kind: 'unchecked', message: `${word} is a draft; ${(CHECKS[module] ?? (where => `check it against a dictionary and set "checked" in ${where}/references.json`))(folder)}.` });
     for (const dispute of reference.disputes.filter(each => each.decided === null)) {
       gaps.push({ kind: 'undecided', message: `${word} ${dispute.facet} ${dispute.cell}: the owner decides the dispute in ${folder}/references.json.` });
     }
@@ -143,6 +148,9 @@ export function moduleSet(module, raw) {
 
 /** @param {GoldenPlan} plan @returns {Facet[]} */
 function facetsOf(plan) {
+  for (const [facet, value] of Object.entries(plan.facets)) {
+    if (value.perBand && !plan.bands) throw new Error(`The ${plan.module} golden plan has no bands, so ${facet} cannot be perBand: remove "perBand", or give the plan "bands".`);
+  }
   return Object.entries(plan.facets).map(([facet, value]) => ({
     facet, scoring: value.scoring, shape: value.scoring === 'reference' ? value.shape : null, perBand: Boolean(value.perBand),
     points: value.points.map(point => ({ id: point.id, what: point.what, abstain: Boolean(point.abstain), cells: 'cells' in point ? point.cells : null, noWordsIn: point.noWordsIn ?? {} }))
@@ -167,11 +175,12 @@ function parseItems(file, raw, facets, plan) {
     if (!SPLITS.includes(item.split)) wrong(`"split" is one of ${SPLITS.join(', ')}`);
     if (typeof item.expect !== 'object' || item.expect === null) wrong('needs "expect", the flags its card must get');
     const knowledge = item.part === 'knowledge';
-    if (knowledge && (typeof item.word !== 'string' || !item.word)) wrong('is a German key and names its "word"');
+    if (knowledge && (typeof item.word !== 'string' || !item.word)) wrong(`is a key in ${plan.language} and names its "word"`);
     if (!knowledge && item.word !== undefined) wrong('is a foreign key and names "candidates", not a "word"');
     const candidates = item.candidates ?? [];
-    if (!Array.isArray(candidates) || candidates.some(word => typeof word !== 'string') || (knowledge && item.candidates !== undefined)) wrong('"candidates" lists a foreign key\'s German words');
-    if (item.frequency !== undefined && !(knowledge && Number.isInteger(item.frequency) && item.frequency >= 0 && item.frequency <= 6)) wrong('"frequency" is a German key\'s DWDS frequency class, 0 to 6');
+    if (!Array.isArray(candidates) || candidates.some(word => typeof word !== 'string') || (knowledge && item.candidates !== undefined)) wrong(`"candidates" lists the words in ${plan.language} a foreign key may translate to`);
+    if (item.frequency !== undefined && !plan.bands) wrong(`has a "frequency", but the ${plan.module} plan has no bands (${plan.noBands})`);
+    if (item.frequency !== undefined && !(knowledge && Number.isInteger(item.frequency) && item.frequency >= 0 && item.frequency <= 6)) wrong('"frequency" is the key\'s DWDS frequency class, 0 to 6');
     if (typeof item.fills !== 'object' || item.fills === null || !Object.keys(item.fills).length) wrong('needs "fills", the failure points it fills by facet');
     for (const [facet, points] of Object.entries(item.fills)) {
       const known = facets.get(facet);
@@ -182,7 +191,7 @@ function parseItems(file, raw, facets, plan) {
     if (item.retired !== undefined && (typeof item.retired?.on !== 'string' || typeof item.retired?.why !== 'string')) wrong('"retired" is { "on": date, "why": text }');
     if (item.retired && item.split === 'test') wrong('is in the test split, which is never retired');
     const frequency = knowledge ? item.frequency ?? null : null;
-    const band = frequency === null ? null : frequency >= plan.bands.common ? 'common' : frequency >= plan.bands.middle ? 'middle' : 'rare';
+    const band = frequency === null || !plan.bands ? null : frequency >= plan.bands.common ? 'common' : frequency >= plan.bands.middle ? 'middle' : 'rare';
     return { id: item.id, key: item.key, ...(item.context ? { context: item.context } : {}), why: item.why, part: item.part, split: item.split,
       word: knowledge ? item.word : null, candidates, frequency, band, fills: item.fills, expect: item.expect, retired: item.retired ?? null };
   });
@@ -320,7 +329,7 @@ function compareCells(cells, alternatives) {
 }
 
 /**
- * Which of a foreign key's German words the card chose: the word its grammar
+ * Which of a foreign key's words in the module's language the card chose: the word its grammar
  * facets describe, the meaning in this Context or else the first, read after
  * an optional article.
  * @param {any} core @param {readonly string[]} candidates

@@ -41,10 +41,13 @@ export type GoldenPlan<M extends ContentModuleDefinition = ContentModuleDefiniti
   // language of every reference word.
   language: string;
   retired?: readonly Retired[];
-  // The lowest DWDS frequency class (0 to 6) of a common and of a middle word;
-  // anything below is rare.
-  bands: Readonly<{ common: number; middle: number }>;
   facets: Readonly<{ core: GoldenFacet } & { [F in M['facets'][number] as F['id'] extends Retired ? never : F['id']]: GoldenFacet }>;
-}>;
+}> & Frequency;
+
+// How a knowledge item's frequency class gives its band. German reads DWDS's
+// classes (0 to 6): `bands` holds the lowest class of a common and of a middle
+// word, and anything below is rare. A plan with no frequency source says why in
+// `noBands`; its items carry no frequency and none of its facets is `perBand`.
+type Frequency = Readonly<{ bands: Readonly<{ common: number; middle: number }>; noBands?: never } | { bands?: never; noBands: string }>;
 
 export const defineGoldenPlan = <M extends ContentModuleDefinition, const Retired extends M['facets'][number]['id'] = never>(plan: GoldenPlan<M, Retired>) => plan;

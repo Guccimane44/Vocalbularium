@@ -32,6 +32,7 @@
     "golden:coverage": "npm run build:packages && node --env-file-if-exists=.env scripts/golden-coverage.mjs",
     "golden:draft": "npm run build:packages && node --env-file-if-exists=.env scripts/golden-draft.mjs",
     "golden:sample": "npm run build:packages && node scripts/golden-sample.mjs",
+    "golden:wordnet": "npm run build:packages && node scripts/golden-wordnet.mjs",
     "silver": "npm run build:packages && node --env-file-if-exists=.env scripts/silver-set.mjs",
     "calibration:review": "npm run build:packages && node scripts/calibration-review.mjs",
     "judge": "npm run build:packages && node --env-file-if-exists=.env --env-file-if-exists=.env.postgres scripts/judge.mjs",

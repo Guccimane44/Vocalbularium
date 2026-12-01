@@ -1,5 +1,5 @@
 {
-  "note": "Golden set for every Languages module (D08, C8). Every input runs through each of them with all its facets; the owner reviews the outputs before a prompt change merges.",
+  "note": "Golden set for the Languages modules with no golden folder of their own (D08, C8): Chinese, since German (v0.17.0) and English (step 9) have theirs. Every input runs through each of them with all its facets; the owner reviews the outputs before a prompt change merges.",
   "family": "translation",
   "inputs": [
     {

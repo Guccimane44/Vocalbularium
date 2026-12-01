@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { moduleSet } from '../scripts/golden-sets.mjs';
 import { decides, disagreements, grammarLines } from '../scripts/golden-dwds.mjs';
+import { compare, describe } from '../scripts/golden-wordnet.mjs';
 
 // A small German golden folder, inline, read through the same moduleSet the
 // runners and the catalog test use.
@@ -174,4 +176,53 @@ test('a plural left out, every given form right, is weak; a wrong form beside it
   const article = plural => score([card('joghurt', 'noun', { article: { singular: singular[0], ...(plural === undefined ? {} : { plural }) } })], 'article');
   assert.equal(article(undefined).verdict, 'weak');
   assert.equal(article('die Joghurts').verdict, 'pass');
+});
+
+// English's folder, read through the same reader: a plan with no frequency
+// bands, and Forms scored field by field.
+const englishRaw = () => ({ items: JSON.parse(readFileSync(new URL('golden/english/items.json', import.meta.url), 'utf8')), references: JSON.parse(readFileSync(new URL('golden/english/references.json', import.meta.url), 'utf8')) });
+
+test('a plan with no bands takes no frequency, and asks for none', () => {
+  const raw = englishRaw();
+  assert.ok(!moduleSet('english', raw).gaps.some(gap => gap.kind === 'no-frequency' || gap.kind === 'band'));
+  raw.items.items[0].frequency = 4;
+  assert.throws(() => moduleSet('english', raw), /has a "frequency", but the english plan has no bands/);
+});
+
+test('English Forms are scored by field: mice passes, mouses fails, and uncountable fails a noun with a plural', () => {
+  const english = moduleSet('english', englishRaw());
+  const forms = (id, value, gramRole) => english.score({ results: [{ id, parent: 'english', sample: 1, json: { core: { kind: 'word', gramRole, meanings: ['—'] }, facets: { forms: value } }, facets: ['forms'] }] })
+    .scores.find(score => score.facet === 'forms');
+  assert.equal(forms('mouse-animal', { word: 'mouse', plural: 'mice' }, 'noun').verdict, 'pass');
+  assert.equal(forms('mouse-animal', { word: 'mouse', plural: 'mouses' }, 'noun').verdict, 'fail');
+  assert.equal(forms('mouse-computer', { word: 'mouse', plural: 'mice / mouses' }, 'noun').verdict, 'pass');
+  assert.equal(forms('box', { word: 'box', number: 'uncountable' }, 'noun').verdict, 'fail');
+  assert.equal(forms('information', { word: 'information', number: 'uncountable' }, 'noun').verdict, 'pass');
+  assert.equal(forms('information', { word: 'information', plural: 'informations' }, 'noun').verdict, 'fail');
+  // Two accepted forms in one slot, either alone or both.
+  assert.equal(forms('dream', { word: 'dream', thirdPerson: 'dreams', past: 'dreamt', pastParticiple: 'dreamed / dreamt', ing: 'dreaming' }, 'verb').verdict, 'pass');
+  // A modal writes only the forms it has.
+  assert.equal(forms('can', { word: 'can', past: 'could' }, 'verb').verdict, 'pass');
+  assert.equal(forms('can', { word: 'can', past: 'could', ing: 'canning' }, 'verb').verdict, 'fail');
+  assert.equal(forms('main', { word: 'main', comparative: 'more main', superlative: 'most main' }, 'adjective').verdict, 'fail');
+});
+
+test('the WordNet check confirms listed and regular forms, sets aside what WordNet does not describe, and holds the rest against the reference', () => {
+  const wordnet = new Map([['mouse|n', new Set(['mice'])], ['go|v', new Set(['went', 'gone'])], ['give|v', new Set(['gave', 'given'])], ['give up|v', new Set()], ['lie|v', new Set(['lay', 'lain', 'lying'])], ['clever|a', new Set()], ['information|n', new Set()]]);
+  assert.equal(describe(wordnet, 'mouse', 'noun', 'mice'), 'listed');
+  assert.equal(describe(wordnet, 'mouse', 'noun', 'mouses'), 'regular');
+  assert.equal(describe(wordnet, 'go', 'verb', 'goes'), 'regular');
+  assert.equal(describe(wordnet, 'go', 'verb', 'goed'), 'regular', 'a regular form the rules give; the reference, not WordNet, rules it out');
+  assert.equal(describe(wordnet, 'go', 'verb', 'wented'), 'unconfirmed');
+  assert.equal(describe(wordnet, 'give up', 'verb', 'gave up'), 'listed');
+  assert.equal(describe(wordnet, 'give up', 'verb', 'gave out'), 'unconfirmed');
+  assert.equal(describe(wordnet, 'clever', 'adjective', 'more clever'), 'outside');
+  assert.equal(describe(wordnet, 'clever', 'adjective', 'cleverer'), 'regular');
+  assert.equal(describe(wordnet, 'information', 'noun', 'uncountable'), 'outside');
+  const lied = { pos: 'verb', disputes: [], forms: [{ word: ['lie'], thirdPerson: ['lies'], past: ['lied'], pastParticiple: ['lied'], ing: ['lying'] }] };
+  assert.deepEqual(compare(wordnet, 'lie#untruth', lied).open.map(each => each.form), ['lain', 'lay']);
+  lied.disputes = ['lain', 'lay'].map(form => ({ facet: 'forms', cell: '*', form, decided: 'dropped: the other sense' }));
+  assert.deepEqual(compare(wordnet, 'lie#untruth', lied).open, []);
+  assert.match(compare(wordnet, 'go', { pos: 'verb', forms: [{ word: ['go'], thirdPerson: ['goes'], past: ['went'], pastParticiple: ['gone'], ing: ['going'] }] }).line, /lists went, gone; has goes, going by its rules/);
+  assert.deepEqual(compare(wordnet, 'must', { pos: 'verb', forms: 'none' }).open.map(each => each.note), ['WordNet has no verb must']);
 });
