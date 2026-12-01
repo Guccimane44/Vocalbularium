@@ -28,6 +28,7 @@ Options:
 - `--seed full`: the screens fixture, with completed, loading and failed pages for every module group, a hand-made page and a second, empty deck.
 - `--provider samples`: each module answers with its catalog sample. This is the default, and nothing reaches a model.
 - `--provider unavailable`: every generation fails.
+- `--provider live`: generation as the server runs it, on Go with the references and the fallback model ([D385](../../../docs/decisions/d385-routing-by-lookup.md)). It spends Go usage and needs `OPENCODE_API_KEY` in `.env`. It copies the OpenThesaurus tables from `DATABASE_URL`'s database, reading only, so synonyms route as on the owner's API. While it runs, `npm run drive -- lookups fail` makes every Wiktionary request fail, until `npm run drive -- lookups work`.
 - `--headed`: shows the browser window.
 
 ## Doctor
@@ -76,7 +77,7 @@ A proof meets four standards:
 - **The real user path.** Go through the pages and buttons a user would use, not internal setters.
 - **The action and the result.** Show the action and the state it led to, not only the final screen.
 - **The side effect.** Show it in the database with `query`, as well as on screen.
-- **Mocks only at the provider.** Generation and speech are the only things replaced, by the samples and a silent voice.
+- **Mocks only at the provider.** Generation and speech are the only things replaced, by the samples and a silent voice; with `--provider live`, speech alone.
 
 For a PR or review packet, attach the screenshots and say which journey and seed made them.
 

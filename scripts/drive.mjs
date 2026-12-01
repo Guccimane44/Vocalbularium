@@ -1,8 +1,9 @@
 // Starts Vocabularium for an agent to drive by hand, the way a user does, and
 // keeps evidence of what it saw. The vocabularium-drive skill says when to use it.
 //
-//   npm run drive -- launch [--port 4360] [--seed empty|full] [--provider samples|unavailable] [--headed]
+//   npm run drive -- launch [--port 4360] [--seed empty|full] [--provider samples|unavailable|live] [--headed]
 //   npm run drive -- doctor
+//   npm run drive -- lookups fail|work
 //   npm run drive -- run <journey.mjs> [--name <label>]
 //   npm run drive -- stop
 //
@@ -10,7 +11,12 @@
 // builds its own copy of the extension for its port, so the owner's
 // artifacts/extension and their API on 4318 are left alone, and it works on a
 // disposable database it drops when it stops. Evidence stays in .data/drive/evidence.
-import { execFileSync } from 'node:child_process';
+// `--provider live` generates as the server does, on Go with references and the
+// fallback (D385), spending usage; it copies the OpenThesaurus tables from
+// DATABASE_URL's database, read only. `lookups fail` then makes every Wiktionary
+// request of that API fail until `lookups work`, to drive a failed lookup.
+import { execFileSync, execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -24,6 +30,8 @@ import { buildExtensionCopy } from './extension-copy.mjs';
 const root = resolve('.');
 const home = resolve('.data/drive');
 const sessionFile = join(home, 'session.json');
+// While it exists, a live session's Wiktionary requests fail.
+const failLookups = join(home, 'lookups-fail');
 const evidenceRoot = join(home, 'evidence');
 const [command, ...rest] = process.argv.slice(2);
 const { values: options, positionals } = parseArgs({ args: rest, allowPositionals: true, options: {
@@ -47,7 +55,8 @@ if (command === 'launch') await launch();
 else if (command === 'doctor') process.exitCode = await doctor();
 else if (command === 'run') await journey(positionals[0]);
 else if (command === 'stop') await stop();
-else { console.error('Usage: npm run drive -- launch | doctor | run <journey.mjs> | stop'); process.exitCode = 2; }
+else if (command === 'lookups') await lookups(positionals[0]);
+else { console.error('Usage: npm run drive -- launch | doctor | run <journey.mjs> | lookups fail|work | stop'); process.exitCode = 2; }
 
 async function launch() {
   const existing = await readFile(sessionFile, 'utf8').then(JSON.parse, () => null);
@@ -55,7 +64,10 @@ async function launch() {
   const port = Number(options.port), cdpPort = port + 1;
   for (const candidate of [port, cdpPort]) if (!await free(candidate)) throw new Error(`Port ${candidate} is taken: pass another --port. Never stop a process you did not start.`);
   if (!['empty', 'full'].includes(options.seed)) throw new Error('--seed is empty or full.');
-  if (!['samples', 'unavailable'].includes(options.provider)) throw new Error('--provider is samples or unavailable.');
+  if (!['samples', 'unavailable', 'live'].includes(options.provider)) throw new Error('--provider is samples, unavailable or live.');
+  const live = options.provider === 'live';
+  if (live && !process.env.OPENCODE_API_KEY) throw new Error('--provider live needs OPENCODE_API_KEY in the ignored .env file.');
+  if (live && !process.env.DATABASE_URL) throw new Error('--provider live copies OpenThesaurus from DATABASE_URL: set it in .env.postgres.');
 
   const scratch = await mkdtemp(join(tmpdir(), 'vocabularium-drive-'));
   const extension = join(scratch, 'extension');
@@ -79,7 +91,17 @@ async function launch() {
   // The helpers keep their databases per test; a drive session is one test of its own.
   const fixture = /** @type {import('node:test').TestContext} */ (/** @type {unknown} */ ({}));
   const database = await createTestDatabase(fixture, 'drive');
-  const application = await createTestApplication(fixture, { databaseKey: 'drive', provider, speechProvider: new SilentSpeech() });
+  if (live) {
+    // The OpenThesaurus copy the owner loaded, so synonyms route as they do on their API.
+    for (const table of ['openthesaurus_copy', 'openthesaurus_senses', 'openthesaurus_terms', 'openthesaurus_antonyms'])
+      execSync(`psql "$FROM" -Atqc "\\copy ${table} to stdout" | psql "$TO" -Atqc "\\copy ${table} from stdin"`, { env: { ...process.env, FROM: process.env.DATABASE_URL, TO: database.databaseUrl }, stdio: ['ignore', 'ignore', 'inherit'] });
+    await rm(failLookups, { force: true });
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (input, init) => existsSync(failLookups) && /(^|\.)wiktionary\.org$/.test(new URL(String(input instanceof Request ? input.url : input)).hostname)
+      ? Promise.reject(new TypeError('fetch failed (drive: lookups fail)')) : realFetch(input, init);
+  }
+  const application = await createTestApplication(fixture, { databaseKey: 'drive', speechProvider: new SilentSpeech(),
+    ...(live ? { provider: undefined, references: { fallbackModel: process.env.OPENCODE_FALLBACK_MODEL ?? 'gemini-4-argon' } } : { provider }) });
   await application.start();
   if (options.seed === 'full') await seed(application, database.databaseUrl);
 
@@ -107,6 +129,7 @@ async function launch() {
     await database.cleanup().catch(error => console.error(error.message));
     await rm(scratch, { recursive: true, force: true });
     await rm(sessionFile, { force: true });
+    await rm(failLookups, { force: true });
     console.log(`Stopped. Evidence stays in ${evidenceRoot}.`);
     process.exit(0);
   };
@@ -191,6 +214,15 @@ async function journey(/** @type {string | undefined} */ file) {
   }
   console.log(`${record.ok ? 'Passed' : 'Failed'}: ${label}. Evidence: ${evidence}`);
   if (record.error) console.error(record.error);
+}
+
+async function lookups(/** @type {string | undefined} */ mode) {
+  if (!['fail', 'work'].includes(mode ?? '')) throw new Error('Usage: npm run drive -- lookups fail|work');
+  const state = await session();
+  if (state.provider !== 'live') throw new Error('Lookups run only in a session launched with --provider live.');
+  if (mode === 'fail') await writeFile(failLookups, '');
+  else await rm(failLookups, { force: true });
+  console.log(mode === 'fail' ? 'Wiktionary lookups now fail.' : 'Wiktionary lookups work again.');
 }
 
 async function stop() {
