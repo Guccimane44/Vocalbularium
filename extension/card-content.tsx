@@ -326,13 +326,14 @@ export function Content({ type, rendered, mainKey, controls, spoken, sources }: 
 }
 
 // A facet's credit (D385): its source's name, linked to the page it came from,
-// such as "Source: Wiktionary" or "Source: Wiktionary · OpenThesaurus". The
-// links are followed, as OpenThesaurus asks, and open beside the page.
+// such as "Source: Wiktionary" or "Source: Wiktionary · OpenThesaurus" (or
+// "· Open English WordNet" on an English card). The links are followed, as
+// OpenThesaurus asks, and open beside the page.
 function FacetSources({ urls }: { urls?: readonly string[] }) {
   const names = [...new Map((urls ?? []).flatMap(url => {
     let host: string;
     try { host = new URL(url).hostname; } catch { return []; }
-    const name = host.endsWith('wiktionary.org') ? 'Wiktionary' : host.endsWith('openthesaurus.de') ? 'OpenThesaurus' : null;
+    const name = host.endsWith('wiktionary.org') ? 'Wiktionary' : host.endsWith('openthesaurus.de') ? 'OpenThesaurus' : host === 'en-word.net' ? 'Open English WordNet' : null;
     return name ? [[name, url] as const] : [];
   })).entries()];
   if (!names.length) return null;

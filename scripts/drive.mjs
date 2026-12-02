@@ -92,8 +92,8 @@ async function launch() {
   const fixture = /** @type {import('node:test').TestContext} */ (/** @type {unknown} */ ({}));
   const database = await createTestDatabase(fixture, 'drive');
   if (live) {
-    // The OpenThesaurus copy the owner loaded, so synonyms route as they do on their API.
-    for (const table of ['openthesaurus_copy', 'openthesaurus_senses', 'openthesaurus_terms', 'openthesaurus_antonyms'])
+    // The OpenThesaurus and WordNet copies the owner loaded, so synonyms and forms route as they do on their API.
+    for (const table of ['openthesaurus_copy', 'openthesaurus_senses', 'openthesaurus_terms', 'openthesaurus_antonyms', 'wordnet_copy', 'wordnet_synsets', 'wordnet_senses', 'wordnet_forms'])
       execSync(`psql "$FROM" -Atqc "\\copy ${table} to stdout" | psql "$TO" -Atqc "\\copy ${table} from stdin"`, { env: { ...process.env, FROM: process.env.DATABASE_URL, TO: database.databaseUrl }, stdio: ['ignore', 'ignore', 'inherit'] });
     await rm(failLookups, { force: true });
     const realFetch = globalThis.fetch;

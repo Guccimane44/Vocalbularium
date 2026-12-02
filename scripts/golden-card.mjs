@@ -47,14 +47,16 @@ export function unexpected(type, flags, expect = {}, context, shown = []) {
 // The result the golden set records for one input on one module: the card and
 // what was found wrong with it, or the error that stopped it.
 // What the reference checks read from a card's references (D385): the
-// etymology of the entry its core named, and every word of its lists.
+// etymology of the entry its core named, and every word of its lists, WordNet's
+// senses included for an English card.
 function checkReferences(references, entry) {
   const entries = references.request.references;
   const thesaurus = references.request.thesaurus ?? [];
+  const wordnet = (references.request.wordnet ?? []).flatMap(each => each.senses);
   const words = list => list.flatMap(each => each.words);
   return { ...(entry > 0 && entries[entry - 1]?.etymology ? { etymology: entries[entry - 1].etymology } : {}),
-    synonyms: [...entries.flatMap(each => words(each.synonyms ?? [])), ...thesaurus.flatMap(sense => sense.words)],
-    antonyms: [...entries.flatMap(each => words(each.antonyms ?? [])), ...thesaurus.flatMap(sense => sense.antonyms ?? [])] };
+    synonyms: [...entries.flatMap(each => words(each.synonyms ?? [])), ...thesaurus.flatMap(sense => sense.words), ...wordnet.flatMap(sense => sense.synonyms ?? [])],
+    antonyms: [...entries.flatMap(each => words(each.antonyms ?? [])), ...thesaurus.flatMap(sense => sense.antonyms ?? []), ...wordnet.flatMap(sense => sense.antonyms ?? [])] };
 }
 
 // With `references` (the service generation is given) the card is written as
@@ -65,7 +67,7 @@ export async function runCard({ provider, input, type, language, sample, session
   // Kept so a failed output can be read in the review, not only its error.
   let raw = null;
   const mismatches = [];
-  const found = references && type === 'german' ? await references.forSelection(input.key) : null;
+  const found = references ? await references.forSelection(input.key, type) : null;
   let current = null;
   const written = referencedWriter({ references: found, asked: module.facets, provider, fallback,
     send: (writer, extra) => steady(() => writer.generate({ ...current, context: input.context, language, ...extra, sessionId })) });

@@ -28,7 +28,7 @@ const EN_PARTS = ['Noun', 'Proper noun', 'Verb', 'Adjective', 'Adverb', 'Preposi
  * }} Entry
  */
 /** @typedef {{ status: 'found' | 'none' | 'failed', entries: Entry[], sources: { url: string, revision: number }[], lemma?: string, reason?: string }} Result */
-/** @typedef {{ fetch?: typeof fetch, timeoutMs?: number, cache?: string, offline?: boolean }} Options */
+/** @typedef {{ fetch?: typeof fetch, timeoutMs?: number, cache?: string, offline?: boolean, hosts?: readonly ('de' | 'en')[] }} Options */
 
 /**
  * The client for one Wiktionary: requests with the User-Agent and the time
@@ -73,14 +73,17 @@ function wiktionaryClient(host, { fetch: fetchImpl = fetch, timeoutMs = Number(p
 }
 
 /**
- * Every entry a selection has in both Wiktionaries, looked up in parallel.
- * A page that is missing gives "none"; a request that fails or times out gives
- * "failed", kept apart so a facet can be retried.
+ * Every entry a selection has in both Wiktionaries, looked up in parallel, or
+ * in those `hosts` names (an English card reads only the English one; the
+ * other is "none" without a request). A page that is missing gives "none"; a
+ * request that fails or times out gives "failed", kept apart so a facet can be retried.
  * @param {string} selection @param {Options} [options]
  * @returns {Promise<Record<'de' | 'en', Result>>}
  */
-export async function lookUp(selection, options = {}) {
-  const [de, en] = await Promise.all(HOSTS.map(host => lookUpOn(host, selection.trim(), options)));
+export async function lookUp(selection, { hosts = HOSTS, ...options } = {}) {
+  /** @type {Result} */
+  const skipped = { status: 'none', entries: [], sources: [] };
+  const [de, en] = await Promise.all(HOSTS.map(host => hosts.includes(host) ? lookUpOn(host, selection.trim(), options) : skipped));
   return { de, en };
 }
 

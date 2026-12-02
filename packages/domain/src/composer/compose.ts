@@ -103,16 +103,16 @@ export function moduleSchema(parent: ParentType, asked: readonly FacetType[], wi
   if (withCore) return schemaOf({ facets: facetSchema });
   // With references, the core names the entry it describes (D385): read by
   // generation, then dropped before the module's shapes check the core.
-  const core = withReferences ? withReferenceFields(module.core.shape.schema) : module.core.shape.schema;
+  const core = withReferences ? withReferenceFields(module.core.shape.schema, parent === 'german') : module.core.shape.schema;
   return schemaOf({ core, facets: facetSchema });
 }
 
 // The core's schema with "entry", the number of the reference entry the card
-// describes (0 for none), and "separable", whether a German verb is the
+// describes (0 for none), and for German "separable", whether a verb is the
 // separable one where its entry has both.
-function withReferenceFields(schema: JsonSchema): JsonSchema {
+function withReferenceFields(schema: JsonSchema, separable: boolean): JsonSchema {
   const object = schema as JsonSchema & { properties?: Record<string, JsonSchema> };
-  return { ...object, properties: { ...(object.properties ?? {}), entry: { type: 'integer' }, separable: { type: 'boolean' } } } as JsonSchema;
+  return { ...object, properties: { ...(object.properties ?? {}), entry: { type: 'integer' }, ...(separable ? { separable: { type: 'boolean' } } : {}) } } as JsonSchema;
 }
 
 // A retired facet a deck still lists is never asked for.

@@ -9,7 +9,7 @@ import { parentContentOf } from '@vocabularium/domain/content';
 /** @import { AttemptResult } from '../core/store-records.js' */
 // What generation needs of a provider (D11); see Provider in provider.mjs.
 /** @typedef {{ generate(request: Parameters<GenerateModule>[0] & { context?: string, language?: import('@vocabularium/contracts').InterfaceLanguage, references?: Readonly<Record<string, unknown>>, sessionId: string }, signal: AbortSignal): Promise<unknown>, model?: string | null, apiKey?: string, diagnostic?: (event: Record<string, unknown>) => void }} GenerationProvider */
-/** @typedef {{ forSelection(mainKey: string): Promise<import('./references/index.mjs').SelectionReferences | null> }} ReferenceService */
+/** @typedef {{ forSelection(mainKey: string, module?: string): Promise<import('./references/index.mjs').SelectionReferences | null> }} ReferenceService */
 // An admitted attempt, queued or active.
 /** @typedef {{ attemptId: string, pageId: string, sessionId: string, admittedAt: number, outcome?: string }} Job */
 /** @typedef {{ count: number }} Reservation */
@@ -25,10 +25,7 @@ function contextOf(components) {
 }
 import { createProvider } from './providers.mjs';
 import { referencedWriter } from './references/writer.mjs';
-
-// The modules whose cards are written from references (D385): German only,
-// until v0.17.0 step 9 gives others sources of their own.
-const REFERENCE_MODULES = new Set(['german']);
+import { REFERENCE_MODULES } from './references/index.mjs';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { diagnosticContext } from './diagnostics.mjs';
@@ -43,8 +40,8 @@ function existingContent(component) {
 
 /**
  * The sources of a card's assisted parts, for its credit links: the Wiktionary
- * pages for an etymology, antonyms or forms from a table, and OpenThesaurus
- * too for synonyms when it had a sense.
+ * pages for an etymology, antonyms or forms from a table, and a local copy
+ * too (OpenThesaurus, WordNet) for the lists it had a sense for.
  * @param {any} content @param {import('./references/index.mjs').SelectionReferences} references @param {string[]} filled @param {number} entry
  * @returns {Record<string, string[]>}
  */
@@ -56,8 +53,10 @@ function sourcesOf(content, references, filled, entry) {
   /** @type {Record<string, string[]>} */
   const sources = {};
   if (pages.length && has('etymology')) sources.etymology = pages;
-  if (has('synonyms') && (pages.length || references.status.openthesaurus === 'found')) sources.synonyms = [...pages, ...(references.status.openthesaurus === 'found' ? ['https://www.openthesaurus.de'] : [])];
-  if (pages.length && has('antonyms')) sources.antonyms = pages;
+  for (const facet of /** @type {const} */ (['synonyms', 'antonyms'])) {
+    const all = [...pages, ...references.credits[facet]];
+    if (all.length && has(facet)) sources[facet] = all;
+  }
   for (const facet of filled) if (pages.length && has(facet)) sources[facet] = pages;
   return sources;
 }
@@ -198,7 +197,7 @@ export class Generation {
       // The Expertise modules write in the account's interface language (D14, K36).
       const language = await this.store.language();
       // The selection's references and the model that writes the card (D385).
-      const references = this.references && REFERENCE_MODULES.has(attempt.module.type) ? await this.references.forSelection(input.mainKey) : null;
+      const references = this.references && REFERENCE_MODULES.has(attempt.module.type) ? await this.references.forSelection(input.mainKey, attempt.module.type) : null;
       const asked = attempt.module.retry && attempt.module.retry !== 'core' ? [attempt.module.retry] : attempt.module.facets ?? [];
       const written = referencedWriter({ references, asked, provider: this.provider, fallback: this.fallback,
         send: (writer, extra) => writer.generate({ ...current, context: input.context, language, ...extra, sessionId: pageId }, controller.signal),
@@ -207,7 +206,7 @@ export class Generation {
       const { routed, writer } = written.state;
       if (references) this.emit({ event: 'generation.route', attemptId, pageId, componentId: attempt.component_id, outcome: 'succeeded',
         category: writer === this.provider ? 'default' : 'fallback', model: writer.model ?? undefined, reasons: routed.reasons.join(','),
-        lookups: `de:${references.status.de},en:${references.status.en},openthesaurus:${references.status.openthesaurus}` });
+        lookups: Object.entries(references.status).map(([lookup, status]) => `${lookup}:${status}`).join(',') });
       /** @type {any} the module request the domain asks for, which `send` passes on */
       let current = null;
       /** @type {GenerateModule} */
