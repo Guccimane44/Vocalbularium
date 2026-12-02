@@ -54,16 +54,24 @@ test('every calibration file reads, and each module\'s set has passing cards tha
 });
 
 // v0.17.0 step 2: enough fails on each criterion and open facet that each part
-// alone, the held-out part above all, can show a judge is blind to one.
+// alone, the held-out part above all, can show a judge is blind to one. German
+// grades etymology as a criterion of its own; English grades it under facets
+// (v0.17.0 step 9), with the same minimums.
+const PER_CRITERION = { dev: 3, 'held-out': 2 };
+const ETYMOLOGY = { dev: 6, 'held-out': 4 };
 const MINIMUM_FAILS = {
-  etymology: { dev: 6, 'held-out': 4 },
-  ...Object.fromEntries(['sense', 'german', 'examples', 'simple-translation', 'grammar-teacher', 'facets/synonyms', 'facets/antonyms']
-    .map(key => [key, { dev: 3, 'held-out': 2 }]))
+  german: {
+    etymology: ETYMOLOGY,
+    ...Object.fromEntries(['sense', 'german', 'examples', 'simple-translation', 'grammar-teacher', 'facets/synonyms', 'facets/antonyms'].map(key => [key, PER_CRITERION]))
+  },
+  english: {
+    'facets/etymology': ETYMOLOGY,
+    ...Object.fromEntries(['sense', 'english', 'examples', 'facets/simple-translation', 'facets/grammar-teacher', 'facets/synonyms', 'facets/antonyms'].map(key => [key, PER_CRITERION]))
+  }
 };
 
-test('German\'s calibration set has the minimum fails per criterion and open facet in each part', async () => {
-  const set = (await calibrations()).find(each => each.module === 'german');
-  assert.ok(set);
+/** What a calibration set falls short of its minimums, one line per criterion or facet and part. */
+const shortOf = (set, minimums) => {
   const fails = new Map();
   for (const card of set.cards) {
     if (!('criteria' in card)) continue;
@@ -73,10 +81,24 @@ test('German\'s calibration set has the minimum fails per criterion and open fac
       for (const key of keys) fails.set(`${key} ${card.split}`, (fails.get(`${key} ${card.split}`) ?? 0) + 1);
     }
   }
-  const short = Object.entries(MINIMUM_FAILS).flatMap(([key, parts]) => Object.entries(parts)
+  return Object.entries(minimums).flatMap(([key, parts]) => Object.entries(parts)
     .filter(([part, minimum]) => (fails.get(`${key} ${part}`) ?? 0) < minimum)
-    .map(([part, minimum]) => `${key} has ${fails.get(`${key} ${part}`) ?? 0} fails in the ${part} part, not ${minimum}; add real faults, or planted ones where none exist`));
-  assert.deepEqual(short, []);
+    .map(([part, minimum]) => `${set.module}: ${key} has ${fails.get(`${key} ${part}`) ?? 0} fails in the ${part} part, not ${minimum}; add real faults, or planted ones where none exist`));
+};
+
+for (const [module, minimums] of Object.entries(MINIMUM_FAILS)) {
+  test(`${module}'s calibration set has the minimum fails per criterion and open facet in each part`, async () => {
+    const set = (await calibrations()).find(each => each.module === module);
+    assert.ok(set);
+    assert.deepEqual(shortOf(set, minimums), []);
+  });
+}
+
+test('a calibration set short of a minimum is named with its part', async () => {
+  const set = (await calibrations()).find(each => each.module === 'english');
+  const without = { ...set, cards: set.cards.filter(card => !(card.split === 'held-out' && card.criteria?.facets === 'fail' && card.reasons.facets.some(reason => reason.facet === 'etymology'))) };
+  assert.deepEqual(shortOf(without, MINIMUM_FAILS.english),
+    ['english: facets/etymology has 0 fails in the held-out part, not 4; add real faults, or planted ones where none exist']);
 });
 
 // v0.17.0: a calibration card graded per criterion shows where the judge
