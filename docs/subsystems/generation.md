@@ -156,6 +156,8 @@ A German card is written with the selection's dictionary entries beside its requ
 
 Without a references service (the tests, and other modules), a card is written as before. The OpenThesaurus copy is loaded by `npm run references:openthesaurus` (migration `0021`); until it is, the server says so once at start (`references.openthesaurus_missing`) and German synonyms come from Wiktionary alone.
 
+English's local reference, a copy of Open English WordNet 2025, is loaded by `npm run references:wordnet` (migration `0022`) and read by `lookUpWordNet` ([`references/wordnet.mjs`](../../src/server/references/wordnet.mjs)): each entry of the selection, or of the lemma it is a form of, with its irregular forms and, per sense, a gloss, synonyms, antonyms and broader words. Generation does not read it yet ([step 9](../plans/v0.17.0/09-rollout.md#english)).
+
 ### How the record is stored
 
 Each generated facet, the core included, records with its component the **model** and the **prompt version** that produced it. The prompt version is a fingerprint (a hash) of the composed request's instructions and schema, so it changes whenever a prompt file, the rules, a writing guide or a shape changes; a guide changes it for its language only. A whole attempt writes the record for the core and every facet it generated; a facet's own Retry rewrites only that facet's record. The record is evidence for comparing prompts and models and for finding components made with an earlier prompt; the interface does not show it.
