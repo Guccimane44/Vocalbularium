@@ -102,7 +102,7 @@ Until v0.17.0 step 3, the judge still scores closed facets too, and the gate doe
 
 | Check | What it covers |
 | --- | --- |
-| [`tests/judge.test.mjs`](../../tests/judge.test.mjs) | Every module with a rubric has named criteria; how a card's verdict follows from its checks and criteria; every calibration file reads, with at least 5 pass and 5 fail cards per module; which fails a judgement misses; how the audit matches two judges' verdicts; the Claude Code adapter against a fake `claude`; the rubric's notes reaching the judge; the report's missed and unsteady counts across runs |
+| [`tests/judge.test.mjs`](../../tests/judge.test.mjs) | Every module with a rubric has named criteria; how a card's verdict follows from its checks and criteria; every calibration file reads, with at least 5 pass and 5 fail cards per module; German's and English's sets have the minimum fails per criterion and open facet in each part, and a set short of one is named with its part; which fails a judgement misses; how the audit matches two judges' verdicts; the Claude Code adapter against a fake `claude`; the rubric's notes reaching the judge; the report's missed and unsteady counts across runs |
 | [`tests/content-checks.test.mjs`](../../tests/content-checks.test.mjs) | Each facet's checks on recorded good and bad cards |
 | `npm run judge -- --calibrate [module] [--part dev\|held-out] [--runs n]` | Live: a judge model against the calibration sets, or one part of them; reports agreement and missed fails per criterion |
 | `npm run judge:report -- <runs…>` | Offline: combines calibration runs into the per-criterion and per-facet report |
