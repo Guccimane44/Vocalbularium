@@ -1,5 +1,6 @@
 // @ts-check
-// The judge's way to Opus (v0.17.0 step 3): headless Claude Code, one
+// The judge's way to Opus (v0.17.0 step 3), and the golden runs' way to Haiku
+// on the owner's plan while Go is off (step 9): headless Claude Code, one
 // `claude -p` per request, signed in with the owner's plan token
 // (CLAUDE_CODE_OAUTH_TOKEN). The owner's own CLAUDE.md, rules, skills and
 // settings must never shape a verdict, so `claude` runs from an empty folder,
@@ -48,4 +49,26 @@ export class ClaudeCodeProvider extends OpenCodeProvider {
     if (result.is_error) throw failure('provider_response', `Claude Code: ${String(result.result).slice(0, 300)}`);
     reply.content = String(result.result).trim().replace(/^```(?:json)?\s*|\s*```$/g, '');
   }
+}
+
+/**
+ * The model a golden run writes its cards with (step 9). GOLDEN_MODEL=claude-code/<model>
+ * writes through Claude Code on the owner's plan, and never calls OpenCode: it has no
+ * fallback, so a card that would route is written by the same model and its route is
+ * only recorded. Any other GOLDEN_MODEL, or none, writes through OpenCode as before.
+ * The model's name keeps claude-code/ so a run on the plan stays apart from Go's.
+ * @param {Record<string, string | undefined>} env
+ * @param {{ command?: string, folder?: string }} [options] a fake `claude` for the tests
+ * @returns {{ provider: OpenCodeProvider, model: string, service: string, viaClaude: boolean }}
+ */
+export function goldenWriter(env, options = {}) {
+  const name = env.GOLDEN_MODEL || undefined;
+  if (name?.startsWith(CLAUDE_CODE)) {
+    // A card is shorter than a judgement, but Haiku through `claude -p` starts slower than over HTTP.
+    const provider = new ClaudeCodeProvider({ model: name.slice(CLAUDE_CODE.length), token: env.CLAUDE_CODE_OAUTH_TOKEN, timeout: 180000, ...options });
+    return { provider, model: name, service: 'Claude Code', viaClaude: true };
+  }
+  if (!env.OPENCODE_API_KEY) throw new Error('Configure OPENCODE_API_KEY in the ignored .env file first, or set GOLDEN_MODEL=claude-code/claude-haiku-5-5 to write through Claude Code.');
+  const provider = new OpenCodeProvider({ apiKey: env.OPENCODE_API_KEY, ...(name ? { model: name } : {}) });
+  return { provider, model: provider.model, service: 'OpenCode Go', viaClaude: false };
 }

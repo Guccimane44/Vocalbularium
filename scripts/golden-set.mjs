@@ -1,7 +1,9 @@
 // Runs the content modules' golden sets (D08, D11, C8) against the live
 // provider and writes the outputs for the owner's review, every set that
-// scripts/golden-sets.mjs reads from tests/golden. It calls OpenCodeProvider
-// directly, without the API, database or extension, and spends provider usage.
+// scripts/golden-sets.mjs reads from tests/golden. It calls the provider
+// directly, without the API, database or extension, and spends provider usage:
+// OpenCode Go's, or with GOLDEN_MODEL=claude-code/<model> the owner's Claude plan
+// (scripts/claude-code.mjs), which never calls Go and so writes routed cards itself.
 // Usage: npm run smoke:generation -- [module] [language] [samples], such as
 // `computer-science zh-Hans 3`: the language is the preference the Expertise
 // modules write in (English by default), and each input runs `samples` times.
@@ -9,6 +11,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { OpenCodeProvider } from '../src/server/opencode.mjs';
+import { goldenWriter } from './claude-code.mjs';
 import { createReferences } from '../src/server/references/index.mjs';
 import { PARENTS } from '@vocabularium/domain/parents';
 import { goldenSets } from './golden-sets.mjs';
@@ -16,13 +19,12 @@ import { runCard } from './golden-card.mjs';
 import { meter } from './meter.mjs';
 import { INTERFACE_LANGUAGES } from '@vocabularium/contracts';
 
-if (!process.env.OPENCODE_API_KEY) throw new Error('Configure OPENCODE_API_KEY in the ignored .env file first.');
 const [only, language = 'en', count = '1'] = process.argv.slice(2);
 if (!INTERFACE_LANGUAGES.includes(language)) throw new Error(`Unknown language ${language}; use one of ${INTERFACE_LANGUAGES.join(', ')}.`);
 const samples = Number(count);
 if (!Number.isInteger(samples) || samples < 1) throw new Error('Samples must be a whole number of at least 1.');
 const sets = goldenSets().map(set => ({ types: set.modules.filter(type => !only || type === only), inputs: set.inputs })).filter(set => set.types.length);
-const provider = new OpenCodeProvider();
+const { provider, model, service, viaClaude } = goldenWriter(process.env);
 // German and English cards are written as generation writes them (D385): from their references, by the fallback
 // when a needed lookup finds nothing. Wiktionary's answers are kept under .data/references/ for reruns;
 // OpenThesaurus and WordNet are read from DATABASE_URL's copies. VOCABULARIUM_REFERENCES=off writes them without.
@@ -30,11 +32,12 @@ const withReferences = (process.env.VOCABULARIUM_REFERENCES ?? 'on') !== 'off';
 const database = withReferences && process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2 }) : null;
 const references = withReferences ? createReferences({ database, cache: process.env.VOCABULARIUM_REFERENCE_CACHE ?? '.data/references' }) : null;
 const fallbackModel = process.env.OPENCODE_FALLBACK_MODEL ?? 'gemini-4-argon';
-const fallback = withReferences && fallbackModel !== provider.model ? new OpenCodeProvider({ model: fallbackModel }) : null;
+// Argon is on Go only: through Claude Code a card that would route is written by the same model, its reasons kept.
+const fallback = withReferences && !viaClaude && fallbackModel !== provider.model ? new OpenCodeProvider({ model: fallbackModel }) : null;
 // The fallback's calls count too: a routed card costs what Argon spent on it.
 const meters = [meter(provider), ...(fallback ? [meter(fallback)] : [])];
 const spent = () => meters.reduce((sum, each) => sum + each.spent(), 0);
-const evidence = { date: new Date().toISOString(), provider: 'OpenCode Go', model: provider.model, ...(references ? { references: true, fallback: fallback?.model ?? null } : {}), language, samples, results: [] };
+const evidence = { date: new Date().toISOString(), provider: service, model, ...(references ? { references: true, fallback: fallback?.model ?? null } : {}), language, samples, results: [] };
 for (const { types, inputs } of sets) for (const input of inputs) for (let sample = 1; sample <= samples; sample++) {
   const sessionId = randomUUID();
   for (const type of types) {
@@ -57,6 +60,7 @@ const review = [`# Golden set ${evidence.date}`, '', `Model: ${evidence.model} �
     `${result.why}${result.context ? ` · Context: ${result.context}` : ''}${result.flags ? ` · flags ${JSON.stringify(result.flags)}` : ''}`, '',
     ...(result.unexpected?.length ? [`**Unexpected flags:** ${result.unexpected.join('; ')}`, ''] : []),
     ...(result.mismatches?.length ? [`**Facets the flags rule out, dropped:** ${result.mismatches.join(', ')}`, ''] : []),
+    ...(result.references?.reasons?.length ? [`**Routes:** ${result.references.reasons.join(', ')}${evidence.fallback ? `, written by ${result.references.model}` : ', written here by the same model'}`, ''] : []),
     ...(result.checks?.length ? [`**Checks failed:** ${result.checks.map(check => `${check.part}.${check.check}: ${check.message}`).join('; ')}`, ''] : []),
     result.error ? `**Failed:** ${result.error}${result.content ? `\n\n${json(result.content)}` : ''}` : `Facets shown: ${result.facets.join(', ') || 'none'}\n\n${markdown(result.content)}\n\n${json(result.json)}`, ''])].join('\n');
 await writeFile(`.data/golden/${stamp}.md`, review);
@@ -64,4 +68,5 @@ const failed = evidence.results.filter(result => result.error).length;
 const flagged = evidence.results.filter(result => result.unexpected?.length).length;
 const dropped = evidence.results.reduce((sum, result) => sum + (result.mismatches?.length ?? 0), 0);
 const checked = evidence.results.filter(result => result.checks?.length).length;
-console.log(`Golden set finished: ${evidence.results.length - failed} outputs, ${failed} failures, ${flagged} with unexpected flags, ${checked} failing a content check, ${dropped} facets dropped. Review .data/golden/${stamp}.md.`);
+const wouldRoute = viaClaude ? evidence.results.filter(result => result.references?.reasons?.length).length : 0;
+console.log(`Golden set finished: ${evidence.results.length - failed} outputs, ${failed} failures, ${flagged} with unexpected flags, ${checked} failing a content check, ${dropped} facets dropped${viaClaude && references ? `, ${wouldRoute} that would route to ${fallbackModel}` : ''}. Review .data/golden/${stamp}.md.`);
