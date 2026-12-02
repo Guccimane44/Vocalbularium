@@ -12,6 +12,8 @@ import databaseTest, { createTestDatabase } from './helpers/database.mjs';
 import { USER_AGENT, lookUp, plain } from '../src/server/references/wiktionary.mjs';
 import { bare, lookUpOpenThesaurus } from '../src/server/references/openthesaurus.mjs';
 import { load, row, trim } from '../scripts/references-openthesaurus.mjs';
+import { candidates, lookUpWordNet } from '../src/server/references/wordnet.mjs';
+import { checked, load as loadWordNet, trim as trimWordNet } from '../scripts/references-wordnet.mjs';
 
 const RECORDED = 'tests/fixtures/references/wiktionary';
 const offline = { cache: RECORDED, offline: true };
@@ -198,4 +200,75 @@ test('a form whose page has entries in other languages still finds its German le
   assert.ok(war.de.entries.some(entry => entry.language === 'Englisch'), 'the page\'s own English entry stays');
   const hashed = await lookUp('#Fernweh', offline);
   assert.deepEqual([hashed.de.status, hashed.en.status], ['none', 'none']);
+});
+
+const wordnetCopy = () => trimWordNet(readFileSync('tests/fixtures/references/wordnet-mini.xml', 'utf8'));
+
+test('the trimmed WordNet copy keeps each synset\'s words, first gloss and example, antonyms both direct and by a satellite\'s head, and the irregular forms', () => {
+  const copy = wordnetCopy();
+  assert.equal(copy.edition, '2025');
+  const synset = (/** @type {string} */ id) => copy.synsets.find(each => each.id === id);
+  assert.deepEqual(synset('oewn-03799022-n')?.words, ['mouse', 'computer mouse']);
+  assert.deepEqual(synset('oewn-02332897-n')?.broader, ['rodent']);
+  assert.equal(synset('oewn-02561888-a')?.definition, 'free from liquid or moisture');
+  assert.equal(synset('oewn-01126910-a')?.example, 'good news from the hospital');
+  assert.equal(synset('oewn-01128406-a')?.example, 'a bad "report" card');
+  const sense = (/** @type {string} */ id) => copy.senses.find(each => each.id === id);
+  assert.deepEqual(sense('oewn-good__3.00.01..')?.antonyms, ['bad']);
+  // arid has no antonym of its own: it is similar to dry, whose antonym is wet.
+  assert.deepEqual([sense('oewn-arid__5.00.00.dry.01')?.antonyms, sense('oewn-arid__5.00.00.dry.01')?.indirect], [[], ['wet']]);
+  assert.deepEqual([sense('oewn-mouse__1.05.00..')?.rank, sense('oewn-mouse__1.06.00..')?.rank], [0, 1]);
+  assert.deepEqual(copy.forms.filter(each => each.lemma === 'mouse'), [{ form: 'mice', lemma: 'mouse', pos: 'n' }]);
+});
+
+test('a regular form gives the lemmas WordNet\'s rules allow, in their order', () => {
+  assert.deepEqual(candidates('hoped'), [{ lemma: 'hope', pos: 'v' }, { lemma: 'hop', pos: 'v' }]);
+  assert.deepEqual(candidates('looked up').map(each => each.lemma), ['looke up', 'look up']);
+  assert.deepEqual(candidates('nicer').map(each => `${each.lemma}|${each.pos}`), ['nic|a', 'nice|a', 'nic|s', 'nice|s']);
+});
+
+databaseTest('the WordNet copy gives every entry of a word or of the lemma it is a form of, with glosses, synonyms and antonyms', async t => {
+  const database = await createTestDatabase(t);
+  const client = new pg.Client({ connectionString: database.databaseUrl });
+  await client.connect();
+  database.resources.push({ close: () => client.end() });
+  assert.equal((await lookUpWordNet('mouse', client)).status, 'none', 'nothing is found before the copy is loaded');
+  await loadWordNet(client, wordnetCopy(), { edition: '2025', sha256: 'test' });
+  const mouse = await lookUpWordNet('mouse', client);
+  assert.equal(mouse.status, 'found');
+  assert.deepEqual(mouse.source, { url: 'https://en-word.net', edition: '2025' });
+  assert.equal(mouse.lemma, undefined);
+  assert.deepEqual(mouse.entries.map(entry => [entry.lemma, entry.partOfSpeech, entry.forms]), [['mouse', 'noun', ['mice']]]);
+  // The commonest sense first; the selection is not its own synonym.
+  assert.deepEqual(mouse.entries[0].senses.map(sense => sense.synonyms), [[], ['computer mouse']]);
+  assert.deepEqual(mouse.entries[0].senses[0].broader, ['rodent']);
+  // An irregular form, a regular one with two possible lemmas, and a phrasal verb's irregular first word.
+  assert.equal((await lookUpWordNet('mice', client)).lemma, 'mouse');
+  assert.deepEqual((await lookUpWordNet('hoped', client)).entries.map(entry => entry.lemma), ['hope', 'hop']);
+  assert.deepEqual((await lookUpWordNet('gave up', client)).entries.map(entry => entry.lemma), ['give up']);
+  const better = await lookUpWordNet('better', client);
+  assert.equal(better.lemma, 'good');
+  assert.deepEqual(better.entries[0].senses[0].antonyms, ['bad']);
+  const arid = (await lookUpWordNet('arid', client)).entries[0].senses[0];
+  assert.deepEqual([arid.synonyms, arid.antonyms, arid.indirect, arid.example], [['waterless'], [], ['wet'], 'an arid climate']);
+  // A capitalised capture reads the capitalised entry first, then the lower-case one.
+  assert.deepEqual((await lookUpWordNet('March', client)).entries.map(entry => entry.lemma), ['March', 'march']);
+  assert.deepEqual((await lookUpWordNet('Hope', client)).entries.map(entry => entry.lemma), ['hope']);
+  assert.equal((await lookUpWordNet('Quatschwort', client)).status, 'none');
+  // Loading again replaces the copy rather than adding to it.
+  await loadWordNet(client, wordnetCopy(), { edition: '2025', sha256: 'test' });
+  assert.equal((await lookUpWordNet('mouse', client)).entries[0].senses.length, 2);
+});
+
+test('a WordNet lookup on a database that cannot answer is "failed"', async () => {
+  const broken = { query: async () => { throw new Error('connection refused'); } };
+  assert.deepEqual(await lookUpWordNet('mouse', broken), { status: 'failed', entries: [], source: { url: 'https://en-word.net', edition: null }, reason: 'connection refused' });
+});
+
+test('the WordNet import refuses a file whose SHA-256 is not the pinned one', async () => {
+  assert.throws(() => checked(Buffer.from('not the file')), /SHA-256 is .*, not the pinned 9ca6d1dc/);
+  const file = join(tmpdir(), `wordnet-${process.pid}.xml.gz`);
+  writeFileSync(file, 'not the file');
+  const run = promisify(execFile)('node', ['scripts/references-wordnet.mjs', '--file', file], { env: { ...process.env, MIGRATION_DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/none' } });
+  await assert.rejects(run, /not the pinned 9ca6d1dc/);
 });

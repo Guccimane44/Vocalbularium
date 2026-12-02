@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A few entries written for tests/references.test.mjs in the format of Open English WordNet 2025 (CC BY 4.0, https://github.com/globalwordnet/english-wordnet; derived from Princeton WordNet 3.0, Copyright 2006 by Princeton University). Some are trimmed. -->
+<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
+  <Lexicon id="oewn"
+           label="Open English Wordnet"
+           language="en"
+           license="https://creativecommons.org/licenses/by/4.0"
+           version="2025"
+           url="https://github.com/globalwordnet/english-wordnet">
+    <LexicalEntry id="oewn-arid-a">
+      <Lemma writtenForm="arid" partOfSpeech="a"/>
+      <Sense id="oewn-arid__5.00.00.dry.01" synset="oewn-02563185-s"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-bad-a">
+      <Lemma writtenForm="bad" partOfSpeech="a"/>
+      <Form writtenForm="worse"/>
+      <Form writtenForm="worst"/>
+      <Sense id="oewn-bad__3.00.00.." synset="oewn-01128406-a">
+        <SenseRelation relType="antonym" target="oewn-good__3.00.01.."/>
+        </Sense>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-dry-a">
+      <Lemma writtenForm="dry" partOfSpeech="a"/>
+      <Sense id="oewn-dry__3.00.01.." synset="oewn-02561888-a">
+        <SenseRelation relType="antonym" target="oewn-wet__3.00.01.."/>
+        </Sense>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-give_up-v">
+      <Lemma writtenForm="give up" partOfSpeech="v"/>
+      <Sense id="oewn-give_up__2.41.00.." synset="oewn-02385102-v"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-give-v">
+      <Lemma writtenForm="give" partOfSpeech="v"/>
+      <Form writtenForm="gave"/>
+      <Form writtenForm="given"/>
+      <Sense id="oewn-give__2.40.00.." synset="oewn-02204104-v"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-good-a">
+      <Lemma writtenForm="good" partOfSpeech="a"/>
+      <Form writtenForm="best"/>
+      <Form writtenForm="better"/>
+      <Sense id="oewn-good__3.00.01.." synset="oewn-01126910-a">
+        <SenseRelation relType="antonym" target="oewn-bad__3.00.00.."/>
+        </Sense>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-hop-v">
+      <Lemma writtenForm="hop" partOfSpeech="v"/>
+      <Form writtenForm="hopped"/>
+      <Form writtenForm="hopping"/>
+      <Sense id="oewn-hop__2.38.00.." synset="oewn-01970868-v"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-hope-v">
+      <Lemma writtenForm="hope" partOfSpeech="v"/>
+      <Sense id="oewn-hope__2.31.00.." synset="oewn-01830665-v"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-March-n">
+      <Lemma writtenForm="March" partOfSpeech="n"/>
+      <Sense id="oewn-march__1.28.00.." synset="oewn-15235666-n"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-march-v">
+      <Lemma writtenForm="march" partOfSpeech="v"/>
+      <Sense id="oewn-march__2.38.00.." synset="oewn-01928631-v"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-mouse-n">
+      <Lemma writtenForm="mouse" partOfSpeech="n">
+        <Pronunciation variety="GB">maʊs</Pronunciation>
+      </Lemma>
+      <Form writtenForm="mice"/>
+      <Sense id="oewn-mouse__1.05.00.." synset="oewn-02332897-n"/>
+      <Sense id="oewn-mouse__1.06.00.." synset="oewn-03799022-n"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-rodent-n">
+      <Lemma writtenForm="rodent" partOfSpeech="n"/>
+      <Sense id="oewn-rodent__1.05.00.." synset="oewn-02332053-n"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-computer_mouse-n">
+      <Lemma writtenForm="computer mouse" partOfSpeech="n"/>
+      <Sense id="oewn-computer_mouse__1.06.00.." synset="oewn-03799022-n"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-waterless-a">
+      <Lemma writtenForm="waterless" partOfSpeech="a"/>
+      <Sense id="oewn-waterless__5.00.00.dry.01" synset="oewn-02563185-s"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-wet-a">
+      <Lemma writtenForm="wet" partOfSpeech="a"/>
+      <Sense id="oewn-wet__3.00.01.." synset="oewn-02571207-a">
+        <SenseRelation relType="antonym" target="oewn-dry__3.00.01.."/>
+        </Sense>
+    </LexicalEntry>
+    <Synset id="oewn-01126910-a" ili="i5569" members="oewn-good-a" partOfSpeech="a" lexfile="adj.all">
+      <Definition>having desirable or positive qualities especially those suitable for a thing specified</Definition>
+      <Example>good news from the hospital</Example>
+      <Example>a good report card</Example>
+    </Synset>
+    <Synset id="oewn-01128406-a" ili="i5579" members="oewn-bad-a" partOfSpeech="a" lexfile="adj.all">
+      <Definition>having undesirable or negative qualities</Definition>
+      <Example dc:source="Shakespeare">a bad &quot;report&quot; card</Example>
+    </Synset>
+    <Synset id="oewn-01830665-v" ili="i25264" members="oewn-hope-v" partOfSpeech="v" lexfile="verb.emotion">
+      <Definition>expect and wish</Definition>
+    </Synset>
+    <Synset id="oewn-01928631-v" ili="i25683" members="oewn-march-v" partOfSpeech="v" lexfile="verb.motion">
+      <Definition>march in a procession</Definition>
+    </Synset>
+    <Synset id="oewn-01970868-v" ili="i25905" members="oewn-hop-v" partOfSpeech="v" lexfile="verb.motion">
+      <Definition>jump lightly</Definition>
+    </Synset>
+    <Synset id="oewn-02204104-v" ili="i27154" members="oewn-give-v" partOfSpeech="v" lexfile="verb.possession">
+      <Definition>transfer possession of something concrete or abstract to somebody</Definition>
+    </Synset>
+    <Synset id="oewn-02332053-n" ili="i47794" members="oewn-rodent-n" partOfSpeech="n" lexfile="noun.animal">
+      <Definition>relatively small placental mammals having a single pair of constantly growing incisor teeth</Definition>
+    </Synset>
+    <Synset id="oewn-02332897-n" ili="i47795" members="oewn-mouse-n" partOfSpeech="n" lexfile="noun.animal">
+      <Definition>any of numerous small rodents</Definition>
+      <SynsetRelation relType="hypernym" target="oewn-02332053-n"/>
+    </Synset>
+    <Synset id="oewn-02385102-v" ili="i28009" members="oewn-give_up-v" partOfSpeech="v" lexfile="verb.possession">
+      <Definition>give up rights</Definition>
+    </Synset>
+    <Synset id="oewn-02561888-a" ili="i12345" members="oewn-dry-a" partOfSpeech="a" lexfile="adj.all">
+      <Definition>free from liquid or moisture</Definition>
+      <Definition>a second definition, left out</Definition>
+    </Synset>
+    <Synset id="oewn-02563185-s" ili="i12352" members="oewn-arid-a oewn-waterless-a" partOfSpeech="s" lexfile="adj.all">
+      <Definition>lacking sufficient water or rainfall</Definition>
+      <SynsetRelation relType="similar" target="oewn-02561888-a"/>
+      <Example>an arid climate</Example>
+    </Synset>
+    <Synset id="oewn-02571207-a" ili="i12400" members="oewn-wet-a" partOfSpeech="a" lexfile="adj.all">
+      <Definition>covered or soaked with a liquid such as water</Definition>
+    </Synset>
+    <Synset id="oewn-03799022-n" ili="i52000" members="oewn-mouse-n oewn-computer_mouse-n" partOfSpeech="n" lexfile="noun.artifact">
+      <Definition>a hand-operated electronic device that controls the coordinates of a cursor on your computer screen</Definition>
+    </Synset>
+    <Synset id="oewn-15235666-n" ili="i117000" members="oewn-March-n" partOfSpeech="n" lexfile="noun.time">
+      <Definition>the month following February and preceding April</Definition>
+    </Synset>
+  </Lexicon>
+</LexicalResource>

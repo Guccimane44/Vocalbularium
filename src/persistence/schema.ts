@@ -155,3 +155,36 @@ export const openthesaurusAntonyms = pgTable('openthesaurus_antonyms', {
 export const openthesaurusCopy = pgTable('openthesaurus_copy', {
   id: integer().primaryKey(), exported: text().notNull(), sha256: text().notNull(), loaded_at: text().notNull()
 }, table => [check('openthesaurus_copy_singleton', sql`${table.id} = 1`)]);
+
+// Open English WordNet (v0.17.0 step 9), English's local reference beside the
+// English Wiktionary: synonyms, antonyms, a gloss per sense and the irregular
+// forms. A pinned copy of its 2025 release is loaded by
+// `npm run references:wordnet`. It is source data under CC BY 4.0 over the
+// Princeton WordNet licence (credited in src/server/references/wordnet-LICENSE.md),
+// not generated content. One row per synset, one per sense of a word, one per irregular form.
+export const wordnetSynsets = pgTable('wordnet_synsets', {
+  // oewn-02332897-n; part of speech n, v, a, s (an adjective satellite) or r.
+  id: text().primaryKey(), pos: text().notNull(),
+  definition: text().notNull(), example: text(),
+  // The synset's words, and its broader synsets' first words, as JSON arrays of text.
+  words: text().notNull(), broader: text().notNull()
+});
+export const wordnetSenses = pgTable('wordnet_senses', {
+  id: text().primaryKey(),
+  synset_id: text().notNull().references(() => wordnetSynsets.id, { onDelete: 'cascade' }),
+  // The word as WordNet writes it, and lower-cased for a capitalised capture.
+  lemma: text().notNull(), key: text().notNull(),
+  // The entry's part of speech, and the sense's place in it (WordNet lists the commonest sense first).
+  pos: text().notNull(), rank: integer().notNull(),
+  // The words WordNet marks as this sense's antonyms, and for an adjective
+  // satellite with none, its head adjective's (dry for arid), as JSON arrays of text.
+  antonyms: text().notNull(), indirect: text().notNull()
+}, table => [index('wordnet_senses_lemma').on(table.lemma), index('wordnet_senses_key').on(table.key)]);
+export const wordnetForms = pgTable('wordnet_forms', {
+  // An irregular form (mice, went, better) and the entry it belongs to.
+  form: text().notNull(), lemma: text().notNull(), pos: text().notNull()
+}, table => [primaryKey({ columns: [table.form, table.lemma, table.pos] }), index('wordnet_forms_lemma').on(table.lemma)]);
+// The copy loaded: its edition and the SHA-256 of the file it came from.
+export const wordnetCopy = pgTable('wordnet_copy', {
+  id: integer().primaryKey(), edition: text().notNull(), sha256: text().notNull(), loaded_at: text().notNull()
+}, table => [check('wordnet_copy_singleton', sql`${table.id} = 1`)]);

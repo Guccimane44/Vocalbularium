@@ -10,7 +10,8 @@
 // noun's "uncountable" or "plural only". Every other form, and every form
 // WordNet lists that no reference accepts, is a disagreement, which a dispute
 // in references.json decides ({ "facet": "forms", "cell", "form", "decided" }).
-// The copy is read from .data/sources/ (never committed); its hash is pinned.
+// The copy is read from .data/sources/ (never committed); its hash is pinned
+// in src/server/references/wordnet.json, and its rules are the lookup's.
 // Usage: npm run golden:wordnet -- [words…] [--write] [--source <file>]
 //   --write sets "checked" on each reference with no undecided disagreement.
 import { createHash } from 'node:crypto';
@@ -19,28 +20,13 @@ import { createInterface } from 'node:readline';
 import { createGunzip } from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { moduleSet } from './golden-sets.mjs';
-
-export const WORDNET = Object.freeze({
-  file: '.data/sources/english-wordnet-2025.xml.gz',
-  url: 'https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz',
-  bytes: 11363503,
-  sha256: '9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe',
-  name: 'Open English WordNet 2025'
-});
+import { RULES, WORDNET } from '../src/server/references/wordnet.mjs';
 
 // An adverb is compared as its adjective is (faster, earlier), which WordNet's
 // rules cover only for adjectives; a comparison it lists for one is taken for
 // both (WordNet lists farther and further under the adverb far only).
 const POS = /** @type {Record<string, readonly string[]>} */ ({ noun: ['n'], verb: ['v'], adjective: ['a', 's'], adverb: ['r', 'a'] });
 const LISTED = /** @type {Record<string, readonly string[]>} */ ({ noun: ['n'], verb: ['v'], adjective: ['a', 's', 'r'], adverb: ['r', 'a', 's'] });
-// WordNet's detachment rules (morphy): a suffix and what replaces it.
-const RULES = /** @type {Record<string, readonly (readonly [string, string])[]>} */ ({
-  n: [['s', ''], ['ses', 's'], ['xes', 'x'], ['zes', 'z'], ['ches', 'ch'], ['shes', 'sh'], ['men', 'man'], ['ies', 'y']],
-  v: [['s', ''], ['ies', 'y'], ['es', 'e'], ['es', ''], ['ed', 'e'], ['ed', ''], ['ing', 'e'], ['ing', '']],
-  a: [['er', ''], ['est', ''], ['er', 'e'], ['est', 'e']],
-  s: [['er', ''], ['est', ''], ['er', 'e'], ['est', 'e']],
-  r: []
-});
 const NOTES = new Set(['uncountable', 'plural only']);
 
 /** @param {string} text */

@@ -44,6 +44,7 @@
     "references:report": "node scripts/references-report.mjs",
     "references:prototype": "node --env-file-if-exists=.env --env-file-if-exists=.env.postgres scripts/references-prototype.mjs",
     "references:openthesaurus": "node --env-file-if-exists=.env.postgres scripts/references-openthesaurus.mjs",
+    "references:wordnet": "node --env-file-if-exists=.env.postgres scripts/references-wordnet.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env.postgres scripts/migrate.mjs",
     "db:setup": "node scripts/setup-postgres.mjs",

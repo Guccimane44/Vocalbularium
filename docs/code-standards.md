@@ -22,7 +22,7 @@ How to describe and review a change to a subsystem is in the [subsystem referenc
 | Rule | Enforced by |
 | --- | --- |
 | Provider calls never run inside a database transaction or the ordered executor. | one test in `tests/postgres.test.mjs` (a waiting model call doesn't hold the executor); nothing for transactions |
-| No generated content is cached, audio included. Reference data is not generated content: the OpenThesaurus copy and the Wiktionary responses a test run keeps under `VOCABULARIUM_REFERENCE_CACHE` are source data ([step 3b](plans/v0.17.0/03b-references.md#the-lookups)). | nothing |
+| No generated content is cached, audio included. Reference data is not generated content: the OpenThesaurus and WordNet copies and the Wiktionary responses a test run keeps under `VOCABULARIUM_REFERENCE_CACHE` are source data ([step 3b](plans/v0.17.0/03b-references.md#the-lookups)). | nothing |
 | A prompt change shows as a change to `tests/prompts/*.txt`. | `tests/prompts.test.mjs` (`UPDATE_PROMPTS=1` after a deliberate change) |
 | A facet comes with its failure points, and its module's golden set fills each one (at least 3 items, one in the test split) before the facet merges ([golden folders](subsystems/quality-gate.md#golden-folders)). | for a module with a golden plan: the plan's type (a facet without points does not compile) and `tests/catalog.test.mjs` (every failure point filled); nothing for modules without a plan until v0.17.0 step 9 |
 
@@ -31,7 +31,7 @@ How to describe and review a change to a subsystem is in the [subsystem referenc
 | Rule | Enforced by |
 | --- | --- |
 | A report's page and logs never leave this computer: its GitHub issue carries only the user's text, the screen, the module type and the builds ([D336](decisions/d336-report-a-problem.md)). | `tests/reports.test.mjs` (the issue `scripts/reports.mjs` writes names no page content and no logs) |
-| A reference lookup sends Wiktionary only the selected word and a User-Agent naming the repository, never the user's sentence, page or account; OpenThesaurus is read from its local copy, so nothing goes to it ([step 3b](plans/v0.17.0/03b-references.md#terms-credit-and-privacy-owner-2026-11-28)). | `tests/references.test.mjs` (every request a lookup makes holds only the selection, the pages Wiktionary points to, and the User-Agent) |
+| A reference lookup sends Wiktionary only the selected word and a User-Agent naming the repository, never the user's sentence, page or account; OpenThesaurus and WordNet are read from their local copies, so nothing goes to them ([step 3b](plans/v0.17.0/03b-references.md#terms-credit-and-privacy-owner-2026-11-28)). | `tests/references.test.mjs` (every request a lookup makes holds only the selection, the pages Wiktionary points to, and the User-Agent) |
 
 ## Releases and merging
 
