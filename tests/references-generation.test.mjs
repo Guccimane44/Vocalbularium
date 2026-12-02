@@ -17,6 +17,7 @@ const found = (overrides = {}) => ({
   request: { references: [{ entry: 1, source: 'de.wiktionary.org', language: 'Deutsch', heading: 'Substantiv, f, Bänke', etymology: 'mittelhochdeutsch banc' }], thesaurus: [{ words: ['Sitzbank'] }] },
   tables: [{ article: [{ singular: ['die Bank'], plural: ['die Bänke'] }], declension: [{ Singular: { Nominativ: ['die Bank'], Genitiv: ['der Bank'], Dativ: ['der Bank'], Akkusativ: ['die Bank'] }, Plural: { Nominativ: ['die Bänke'], Genitiv: ['der Bänke'], Dativ: ['den Bänken'], Akkusativ: ['die Bänke'] } }] }],
   headings: ['Substantiv, f, Bänke'], sources: ['https://de.wiktionary.org/wiki/Bank'],
+  credits: { synonyms: ['https://www.openthesaurus.de'], antonyms: [] },
   status: { de: 'found', en: 'none', openthesaurus: 'found' },
   german: { entries: true, inflected: true, table: true, synonyms: true }, foreign: { synonyms: false },
   ...overrides
@@ -33,6 +34,15 @@ unit('a card routes to the fallback only for a lookup it needs that found nothin
   assert.deepEqual(route(ALL, found({ german: { entries: false, inflected: false, table: false, synonyms: false }, foreign: { synonyms: false } })).reasons, ['no-synonym-list'], 'a foreign word without a list');
   assert.deepEqual(route(ALL, found({ german: { entries: false, inflected: false, table: false, synonyms: false }, foreign: { synonyms: true } })).reasons, []);
   assert.deepEqual(route(ALL, found({ status: { de: 'failed', en: 'none', openthesaurus: 'found' } })).reasons, ['lookup-failed']);
+  // An English card routes on WordNet: no synonym list, or no forms for a word that has them.
+  const english = (/** @type {Partial<{ inflects: boolean, forms: boolean, synonyms: boolean }>} */ flags, status = { en: 'found', wordnet: 'found' }) =>
+    route(['forms', 'synonyms', 'etymology'], /** @type {any} */ ({ status, english: { inflects: true, forms: true, synonyms: true, ...flags } })).reasons;
+  assert.deepEqual(english({}), []);
+  assert.deepEqual(english({ forms: false }), ['no-forms'], 'put up with: a verb WordNet lacks');
+  assert.deepEqual(english({ inflects: false, forms: false }), [], 'a word with no forms needs none');
+  assert.deepEqual(english({ synonyms: false }), ['no-synonym-list']);
+  assert.deepEqual(english({}, { en: 'found', wordnet: 'failed' }), ['lookup-failed']);
+  assert.deepEqual(route(['etymology'], /** @type {any} */ ({ status: { en: 'found', wordnet: 'none' }, english: { inflects: true, forms: false, synonyms: false } })).reasons, [], 'neither Forms nor Synonyms asked');
   assert.ok(isSentence('Wir saßen auf der Bank.') && !isSentence('Bank') && !isSentence('ins Gras beißen'));
   // A capture's punctuation, quotes, hashtag or emoji are dropped before a lookup; an abbreviation's period stays.
   assert.deepEqual(['Ufer,', '#Fernweh', 'ocean 🌊', '«liberté»', 'z.B.', 'ins Gras beißen'].map(cleaned), ['Ufer', 'Fernweh', 'ocean', 'liberté', 'z.B.', 'ins Gras beißen']);
@@ -190,4 +200,34 @@ test("a facet's own Retry looks the selection up again and routes by what it fin
   const record = /** @type {any} */ (Object.values(await store.generationRecords(page.id))[0]);
   assert.equal(record.synonyms.model, 'gemini-4-argon', 'the Retry records the model that wrote the facet');
   assert.equal(record.article.model, 'claude-haiku-5-5', 'the other parts keep theirs');
+});
+
+/** An English card's references: WordNet's senses of mouse, and the Wiktionary page of its English entry. */
+const englishFound = () => ({
+  word: 'mouse',
+  request: { references: [{ entry: 1, source: 'en.wiktionary.org', language: 'English', heading: 'English, Noun', etymology: 'From Old English mūs.' }],
+    wordnet: [{ lemma: 'mouse', partOfSpeech: 'noun', forms: ['mice'], senses: [{ gloss: 'a small rodent', synonyms: [] }, { gloss: 'a hand-operated pointing device', synonyms: ['computer mouse'] }] }] },
+  tables: [null], headings: ['English, Noun'], sources: ['https://en.wiktionary.org/wiki/mouse'],
+  credits: { synonyms: ['https://en-word.net'], antonyms: [] },
+  status: { en: 'found', wordnet: 'found' }, english: { inflects: true, forms: true, synonyms: true }
+});
+
+test('an English card is looked up as English and credits WordNet for its synonyms', async t => {
+  /** @type {string[]} */
+  const modules = [];
+  const main = provider({ model: 'claude-haiku-5-5', replies: [() => ({
+    core: { kind: 'word', language: 'English', key: 'mouse', gramRole: 'noun', formsWord: 'mouse', meanings: ['a pointing device'], entry: 1 },
+    facets: { synonyms: ['computer mouse'], etymology: { origins: ['Old English'], text: 'From Old English mūs.' }, forms: { word: 'mouse', plural: 'mice' } } })] });
+  const references = { forSelection: async (/** @type {string} */ _key, /** @type {string} */ module) => { modules.push(module); return englishFound(); } };
+  const { store, generation, capture } = await fixture(t, main, [], { references });
+  await useModules(store, ['english']);
+  const page = await capture('mouse');
+  await finish(store, generation);
+  assert.deepEqual(modules, ['english'], 'the service is told which module the card is for');
+  assert.deepEqual(main.requests[0].references, englishFound().request, 'WordNet\'s senses go into the request beside the entries');
+  const english = /** @type {any} */ ((await store.page(page.id)).components.find(component => component.moduleType === 'english'));
+  assert.equal(english?.status, 'completed');
+  assert.deepEqual(english.sources.synonyms, ['https://en.wiktionary.org/wiki/mouse', 'https://en-word.net']);
+  assert.deepEqual(english.sources.etymology, ['https://en.wiktionary.org/wiki/mouse']);
+  assert.equal(english.sources.forms, undefined, 'no form came from a table');
 });

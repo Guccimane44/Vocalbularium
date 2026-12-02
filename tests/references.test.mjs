@@ -14,6 +14,7 @@ import { bare, lookUpOpenThesaurus } from '../src/server/references/openthesauru
 import { load, row, trim } from '../scripts/references-openthesaurus.mjs';
 import { candidates, lookUpWordNet } from '../src/server/references/wordnet.mjs';
 import { checked, load as loadWordNet, trim as trimWordNet } from '../scripts/references-wordnet.mjs';
+import { createReferences } from '../src/server/references/index.mjs';
 
 const RECORDED = 'tests/fixtures/references/wiktionary';
 const offline = { cache: RECORDED, offline: true };
@@ -271,4 +272,55 @@ test('the WordNet import refuses a file whose SHA-256 is not the pinned one', as
   writeFileSync(file, 'not the file');
   const run = promisify(execFile)('node', ['scripts/references-wordnet.mjs', '--file', file], { env: { ...process.env, MIGRATION_DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/none' } });
   await assert.rejects(run, /not the pinned 9ca6d1dc/);
+});
+
+/** A Wiktionary that has no page for anything, keeping the hosts it was asked. @param {string[]} hosts */
+const noPages = hosts => /** @type {typeof fetch} */ (async (url, init) => {
+  hosts.push(new URL(String(url)).hostname);
+  return Response.json({ query: { pages: [{ title: new URLSearchParams(String(init?.body)).get('titles'), missing: true }] } });
+});
+
+databaseTest('an English card reads the English Wiktionary and the WordNet copy, and routes on what they found', async t => {
+  const database = await createTestDatabase(t);
+  const client = new pg.Client({ connectionString: database.databaseUrl });
+  await client.connect();
+  database.resources.push({ close: () => client.end() });
+  await loadWordNet(client, wordnetCopy(), { edition: '2025', sha256: 'test' });
+  /** @type {string[]} */
+  const hosts = [];
+  const references = createReferences({ database: client, fetch: noPages(hosts) });
+  const mice = /** @type {any} */ (await references.forSelection('mice,', 'english'));
+  assert.deepEqual([...new Set(hosts)], ['en.wiktionary.org'], 'an English card never asks the German Wiktionary');
+  assert.deepEqual(mice.status, { en: 'none', wordnet: 'found' });
+  assert.deepEqual(mice.request.references, []);
+  assert.deepEqual(mice.request.wordnet.map((/** @type {any} */ entry) => [entry.lemma, entry.partOfSpeech, entry.forms]), [['mouse', 'noun', ['mice']]]);
+  assert.deepEqual(mice.request.wordnet[0].senses[1], { gloss: mice.request.wordnet[0].senses[1].gloss, synonyms: ['computer mouse'] });
+  assert.deepEqual(mice.english, { inflects: true, forms: true, synonyms: true });
+  assert.deepEqual(mice.credits, { synonyms: ['https://en-word.net'], antonyms: [] });
+  // A satellite adjective's head's antonyms stand in for its own; "to" before a single verb is not looked up.
+  const arid = /** @type {any} */ (await references.forSelection('arid', 'english'));
+  assert.deepEqual(arid.request.wordnet[0].senses[0].antonyms, ['wet']);
+  assert.deepEqual(arid.credits.antonyms, ['https://en-word.net']);
+  assert.equal(/** @type {any} */ (await references.forSelection('to hope', 'english')).word, 'hope');
+  // A word neither knows has no forms to route on, and no synonyms.
+  const none = /** @type {any} */ (await references.forSelection('Quatschwort', 'english'));
+  assert.deepEqual([none.status, none.english, none.request], [{ en: 'none', wordnet: 'none' }, { inflects: false, forms: false, synonyms: false }, { references: [] }]);
+  // A sentence, and a module without references, make no lookup.
+  hosts.length = 0;
+  assert.equal(await references.forSelection('The mice ran away.', 'english'), null);
+  assert.equal(await references.forSelection('mouse', 'chinese'), null);
+  assert.deepEqual(hosts, []);
+});
+
+test('an English card with no database reads the English Wiktionary alone; a failed lookup is kept apart', async () => {
+  /** @type {string[]} */
+  const hosts = [];
+  const mouse = /** @type {any} */ (await createReferences({ fetch: noPages(hosts) }).forSelection('mouse', 'english'));
+  assert.deepEqual(mouse.status, { en: 'none', wordnet: 'none' });
+  const refused = /** @type {any} */ (await createReferences({ fetch: async () => new Response('', { status: 429 }) }).forSelection('mouse', 'english'));
+  assert.equal(refused.status.en, 'failed');
+  // A German card still reads both Wiktionaries.
+  hosts.length = 0;
+  await createReferences({ fetch: noPages(hosts) }).forSelection('Bank', 'german');
+  assert.deepEqual([...new Set(hosts)].sort(), ['de.wiktionary.org', 'en.wiktionary.org']);
 });

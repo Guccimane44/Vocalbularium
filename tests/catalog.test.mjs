@@ -8,6 +8,7 @@ import { validateGenerated } from '@vocabularium/domain/generated';
 import { INTERFACE_LANGUAGES } from '@vocabularium/contracts';
 import { GOLDEN_PLANS } from '@vocabularium/domain/golden';
 import { goldenSets, moduleSet } from '../scripts/golden-sets.mjs';
+import { REFERENCE_MODULES } from '../src/server/references/index.mjs';
 
 // Catalog conformance (D11): every module, facet and input type is complete,
 // so a module or facet added to the catalog cannot miss its prompt, shape,
@@ -60,8 +61,8 @@ test('each facet has one prompt, the core its own, a Retry prompt and a reading 
   for (const id of content) {
     const module = MODULES[id];
     const folder = new URL(`${folderOf(id)}/`, SRC);
-    // A module written from dictionary entries (D385) also has its rules for them.
-    assert.deepEqual(promptFiles(folder).filter(file => !(id === 'german' && file === 'references.prompt.md')), ['module.prompt.md'], id);
+    // A module written from dictionary entries (D385) also has its rules for them, and no other module has.
+    assert.deepEqual(promptFiles(folder), REFERENCE_MODULES.has(id) ? ['module.prompt.md', 'references.prompt.md'] : ['module.prompt.md'], id);
     // A module without facets has no facet to Retry, so no Retry prompt (D24).
     // What the facets rely on from the core may sit in its own file (facets.prompt.md).
     assert.deepEqual(promptFiles(new URL('facets/core/', folder)).filter(file => file !== 'facets.prompt.md'), ['core.prompt.md', 'reading.prompt.md', ...(module.facets.length ? ['retry.prompt.md'] : [])], `${id}.core`);

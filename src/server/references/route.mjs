@@ -5,7 +5,7 @@
 
 const GRAMMAR = ['article', 'declension', 'conjugation', 'comparison'];
 
-/** @typedef {'no-inflection-table' | 'no-synonym-list' | 'lookup-failed'} Reason */
+/** @typedef {'no-inflection-table' | 'no-forms' | 'no-synonym-list' | 'lookup-failed'} Reason */
 
 /**
  * @param {readonly string[]} facets the facets the request asks for
@@ -16,13 +16,17 @@ export function route(facets, references) {
   if (!references) return { fallback: false, reasons: [] };
   /** @type {Reason[]} */
   const reasons = [];
-  const { status, german, foreign } = references;
+  const { status, german, foreign, english } = references;
   // A lookup that failed counts as not found, whatever else came back.
-  if (status.de === 'failed' || status.en === 'failed' || status.openthesaurus === 'failed') reasons.push('lookup-failed');
-  // A selection with a German Wiktionary entry is German; otherwise foreign.
-  if (german.entries) {
+  if (Object.values(status).includes('failed')) reasons.push('lookup-failed');
+  if (english) {
+    // An English word that has forms (WordNet or the English Wiktionary names it a noun, verb, adjective or adverb) needs WordNet's entry for them.
+    if (english.inflects && !english.forms && facets.includes('forms')) reasons.push('no-forms');
+    if (!english.synonyms && facets.includes('synonyms')) reasons.push('no-synonym-list');
+  } else if (german?.entries) {
+    // A selection with a German Wiktionary entry is German; otherwise foreign.
     if (german.inflected && !german.table && facets.some(facet => GRAMMAR.includes(facet))) reasons.push('no-inflection-table');
     if (!german.synonyms && facets.includes('synonyms')) reasons.push('no-synonym-list');
-  } else if (!foreign.synonyms && facets.includes('synonyms')) reasons.push('no-synonym-list');
+  } else if (!foreign?.synonyms && facets.includes('synonyms')) reasons.push('no-synonym-list');
   return { fallback: reasons.length > 0, reasons };
 }

@@ -1,4 +1,5 @@
-node_modules/
+# Also the symlink npm run test-build makes in its checkout.
+node_modules
 packages/*/dist/
 packages/domain/src/catalog/about.generated.ts
 .env
