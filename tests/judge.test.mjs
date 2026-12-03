@@ -56,7 +56,8 @@ test('every calibration file reads, and each module\'s set has passing cards tha
 // v0.17.0 step 2: enough fails on each criterion and open facet that each part
 // alone, the held-out part above all, can show a judge is blind to one. German
 // grades etymology as a criterion of its own; English grades it under facets
-// (v0.17.0 step 9), with the same minimums.
+// (v0.17.0 step 9), with the same minimums. Chinese grades each facet as a
+// criterion of its own, Pinyin among them, so each takes the minimums of one.
 const PER_CRITERION = { dev: 3, 'held-out': 2 };
 const ETYMOLOGY = { dev: 6, 'held-out': 4 };
 const MINIMUM_FAILS = {
@@ -67,6 +68,10 @@ const MINIMUM_FAILS = {
   english: {
     'facets/etymology': ETYMOLOGY,
     ...Object.fromEntries(['sense', 'english', 'examples', 'facets/simple-translation', 'facets/grammar-teacher', 'facets/synonyms', 'facets/antonyms'].map(key => [key, PER_CRITERION]))
+  },
+  chinese: {
+    etymology: ETYMOLOGY,
+    ...Object.fromEntries(['sense', 'chinese', 'pinyin', 'examples', 'simple-translation', 'grammar-teacher'].map(key => [key, PER_CRITERION]))
   }
 };
 
