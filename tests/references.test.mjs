@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -15,6 +16,8 @@ import { load, row, trim } from '../scripts/references-openthesaurus.mjs';
 import { candidates, lookUpWordNet } from '../src/server/references/wordnet.mjs';
 import { checked, load as loadWordNet, trim as trimWordNet } from '../scripts/references-wordnet.mjs';
 import { createReferences } from '../src/server/references/index.mjs';
+import { lookUpCedict } from '../src/server/references/cedict.mjs';
+import { checked as checkedCedict, load as loadCedict, trim as trimCedict } from '../scripts/references-cedict.mjs';
 
 const RECORDED = 'tests/fixtures/references/wiktionary';
 const offline = { cache: RECORDED, offline: true };
@@ -323,4 +326,63 @@ test('an English card with no database reads the English Wiktionary alone; a fai
   hosts.length = 0;
   await createReferences({ fetch: noPages(hosts) }).forSelection('Bank', 'german');
   assert.deepEqual([...new Set(hosts)].sort(), ['de.wiktionary.org', 'en.wiktionary.org']);
+});
+
+const cedictCopy = () => trimCedict(readFileSync('tests/fixtures/references/cedict-mini.txt', 'utf8'));
+
+test('the trimmed CC-CEDICT copy keeps the export\'s date and every entry in its order, with its forms, numbered reading and glosses', () => {
+  const copy = cedictCopy();
+  assert.equal(copy.exported, '2026-12-01T05:22:39Z');
+  assert.equal(copy.entries.length, 14, 'comments and the header are not entries');
+  assert.deepEqual(copy.entries[0], { traditional: '銀行', simplified: '银行', pinyin: 'yin2 hang2', definitions: ['bank', 'CL:家[jia1],個|个[ge4]'] });
+  assert.deepEqual(copy.entries.filter(each => each.simplified === '东西').map(each => each.pinyin), ['dong1 xi1', 'dong1 xi5']);
+});
+
+databaseTest('the CC-CEDICT copy gives every entry of a word by either form, with its reading in tone marks and as said', async t => {
+  const database = await createTestDatabase(t);
+  const client = new pg.Client({ connectionString: database.databaseUrl });
+  await client.connect();
+  database.resources.push({ close: () => client.end() });
+  assert.equal((await lookUpCedict('银行', client)).status, 'none', 'nothing is found before the copy is loaded');
+  await loadCedict(client, cedictCopy(), { exported: '2026-12-01T05:22:39Z', sha256: 'test' });
+  const bank = await lookUpCedict('银行', client);
+  assert.equal(bank.status, 'found');
+  assert.deepEqual(bank.source, { url: 'https://cc-cedict.org/wiki/', exported: '2026-12-01T05:22:39Z' });
+  assert.deepEqual(bank.entries, [{ traditional: '銀行', simplified: '银行', pinyin: 'yin2 hang2', reading: 'yín háng', definitions: ['bank', 'CL:家[jia1],個|个[ge4]'] }]);
+  assert.deepEqual((await lookUpCedict('銀行', client)).entries.map(entry => entry.simplified), ['银行'], 'a traditional selection finds its entry');
+  // Both readings of a word, in the export's order, so the Context can pick one.
+  assert.deepEqual((await lookUpCedict('行', client)).entries.map(entry => entry.reading), ['háng', 'xíng']);
+  assert.deepEqual((await lookUpCedict('东西', client)).entries.map(entry => [entry.reading, entry.definitions[0]]), [['dōng xī', 'east and west'], ['dōng xi', 'thing']]);
+  // 一 and 不 as said before the next syllable; ü, erhua, a capital and a Latin letter as written.
+  assert.deepEqual((await lookUpCedict('一起', client)).entries.map(entry => [entry.reading, entry.said]), [['yī qǐ', 'yì qǐ']]);
+  assert.deepEqual((await lookUpCedict('不对', client)).entries.map(entry => [entry.reading, entry.said]), [['bù duì', 'bú duì']]);
+  assert.deepEqual((await lookUpCedict('一点儿', client)).entries.map(entry => [entry.reading, entry.said]), [['yī diǎn r', 'yì diǎn r']]);
+  assert.equal((await lookUpCedict('女儿', client)).entries[0].reading, 'nǚ ér');
+  assert.equal((await lookUpCedict('厦门', client)).entries[0].reading, 'Xià mén');
+  assert.equal((await lookUpCedict('AA制', client)).entries[0].reading, 'A A zhì');
+  assert.equal((await lookUpCedict('来了', client)).entries[0].said, undefined, 'only 一 and 不 change tone');
+  // A capture's spaces are not part of the headword; a word the copy lacks is "none".
+  assert.equal((await lookUpCedict(' 银 行 ', client)).status, 'found');
+  assert.equal((await lookUpCedict('你好', client)).status, 'none');
+  assert.equal((await lookUpCedict('  ', client)).status, 'none');
+  // Loading again replaces the copy rather than adding to it.
+  await loadCedict(client, cedictCopy(), { exported: '2026-12-02T05:00:00Z', sha256: 'test' });
+  const again = await lookUpCedict('行', client);
+  assert.deepEqual([again.entries.length, again.source.exported], [2, '2026-12-02T05:00:00Z']);
+});
+
+test('a CC-CEDICT lookup on a database that cannot answer is "failed"', async () => {
+  const broken = { query: async () => { throw new Error('connection refused'); } };
+  assert.deepEqual(await lookUpCedict('银行', broken), { status: 'failed', entries: [], source: { url: 'https://cc-cedict.org/wiki/', exported: null }, reason: 'connection refused' });
+});
+
+test('the CC-CEDICT import refuses a file whose SHA-256 is not the pinned one, and names --repin', async () => {
+  assert.throws(() => checkedCedict(Buffer.from('not the file')), /SHA-256 is .*, not the pinned 1d567b75.*--repin/);
+  const file = Buffer.from('a file');
+  const sha256 = createHash('sha256').update(file).digest('hex');
+  assert.equal(checkedCedict(file, { sha256, downloaded: '2026-12-03' }), file, 'a file is accepted against its own pin');
+  const path = join(tmpdir(), `cedict-${process.pid}.txt.gz`);
+  writeFileSync(path, 'not the file');
+  const run = promisify(execFile)('node', ['scripts/references-cedict.mjs', '--file', path], { env: { ...process.env, MIGRATION_DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/none' } });
+  await assert.rejects(run, /not the pinned 1d567b75/);
 });

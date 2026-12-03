@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { moduleSet } from '../scripts/golden-sets.mjs';
 import { decides, disagreements, grammarLines } from '../scripts/golden-dwds.mjs';
 import { compare, describe } from '../scripts/golden-wordnet.mjs';
-import { cedictReadings, compare as compareCedict, marked, readingsOf } from '../scripts/golden-cedict.mjs';
+import { cedictReadings, compare as compareCedict, readingsOf } from '../scripts/golden-cedict.mjs';
+import { marked } from '../src/server/references/cedict.mjs';
 
 // A small German golden folder, inline, read through the same moduleSet the
 // runners and the catalog test use.

@@ -12,7 +12,8 @@
 // dōngxi), is a disagreement, which a dispute in references.json decides
 // ({ "facet": "pinyin", "cell": "pinyin", "form", "decided" }).
 // The copy is read from .data/sources/ (never committed); the check records its
-// sha256, which the Chinese lookup pins when it is built (step 9, Chinese 3b).
+// sha256, which src/server/references/cedict.json pins, and reads its lines as
+// the lookup does.
 // Usage: npm run golden:cedict -- [words…] [--write] [--source <file>]
 //   --write sets "checked" on each reference with no undecided disagreement.
 import { createHash } from 'node:crypto';
@@ -21,52 +22,21 @@ import { createInterface } from 'node:readline';
 import { createGunzip } from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { moduleSet, reading } from './golden-sets.mjs';
-
-const SOURCE = '.data/sources/cedict_1_0_ts_utf-8_mdbg.txt.gz';
-const MARKS = /** @type {Record<string, readonly string[]>} */ ({
-  a: ['ā', 'á', 'ǎ', 'à'], e: ['ē', 'é', 'ě', 'è'], i: ['ī', 'í', 'ǐ', 'ì'], o: ['ō', 'ó', 'ǒ', 'ò'], u: ['ū', 'ú', 'ǔ', 'ù'], ü: ['ǖ', 'ǘ', 'ǚ', 'ǜ']
-});
-
-/**
- * One numbered syllable in tone marks: lu:4 is lǜ, er2 is ér, r5 is r. The mark
- * goes on a or e, on the o of ou, or else on the last vowel.
- * @param {string} syllable
- */
-export function marked(syllable) {
-  const match = /^([a-zü:]+)([1-5])$/i.exec(syllable.replace(/u:|v/gi, 'ü'));
-  if (!match) return syllable;
-  const [, letters, tone] = match;
-  if (tone === '5') return letters;
-  const lower = letters.toLowerCase();
-  const at = /[ae]/.test(lower) ? lower.search(/[ae]/) : lower.includes('ou') ? lower.indexOf('o') : Math.max(...['a', 'e', 'i', 'o', 'u', 'ü'].map(vowel => lower.lastIndexOf(vowel)));
-  if (at < 0) return letters;
-  const vowel = lower[at];
-  const mark = MARKS[vowel][Number(tone) - 1];
-  return letters.slice(0, at) + (letters[at] === vowel ? mark : mark.toUpperCase()) + letters.slice(at + 1);
-}
+import { CEDICT, entryOf, marked, said } from '../src/server/references/cedict.mjs';
 
 /**
  * The readings a word may be given from one CC-CEDICT reading: the reading in
  * tone marks, and, when it holds 一 or 不, the same with their tone said before
- * the next syllable (一 yí before a fourth tone and yì before the others; 不 bú
- * before a fourth tone). Erhua's r5 joins the syllable before it.
+ * the next syllable, as the lookup gives them. Erhua's r5 joins the syllable
+ * before it.
  * @param {string} characters @param {string} numbered
  * @returns {{ dictionary: string, spoken: string | null }}
  */
 export function readingsOf(characters, numbered) {
   const syllables = numbered.trim().split(/\s+/);
-  const chars = [...characters];
-  const tone = /** @param {string | undefined} each */ each => Number(/([1-5])$/.exec(each ?? '')?.[1] ?? 5);
-  let changed = false;
-  const spoken = syllables.map((syllable, at) => {
-    if (chars.length !== syllables.length) return syllable;
-    const next = tone(syllables[at + 1]);
-    if (chars[at] === '一' && /^yi1$/i.test(syllable) && at + 1 < syllables.length && next !== 5) { changed = true; return next === 4 ? 'yi2' : 'yi4'; }
-    if (chars[at] === '不' && /^bu4$/i.test(syllable) && next === 4) { changed = true; return 'bu2'; }
-    return syllable;
-  });
+  const spoken = said(characters, syllables);
   const join = /** @param {string[]} list */ list => reading(list.map(marked).join(''));
-  return { dictionary: join(syllables), spoken: changed ? join(spoken) : null };
+  return { dictionary: join(syllables), spoken: spoken ? join(spoken) : null };
 }
 
 /**
@@ -79,11 +49,10 @@ export async function cedictReadings(lines) {
   /** @type {Map<string, { dictionary: string, spoken: string | null }[]>} */
   const readings = new Map();
   for await (const line of lines) {
-    const entry = /^(\S+) (\S+) \[([^\]]*)\]/.exec(line);
-    if (!entry || line.startsWith('#')) continue;
-    const [, traditional, simplified, numbered] = entry;
-    for (const word of new Set([simplified, traditional])) {
-      const found = readingsOf(word, numbered);
+    const entry = entryOf(line);
+    if (!entry) continue;
+    for (const word of new Set([entry.simplified, entry.traditional])) {
+      const found = readingsOf(word, entry.pinyin);
       const list = readings.get(word) ?? [];
       if (!list.some(each => each.dictionary === found.dictionary)) list.push(found);
       readings.set(word, list);
@@ -127,7 +96,7 @@ export function compare(cedict, key, reference) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { write: { type: 'boolean', default: false }, source: { type: 'string', default: SOURCE } } });
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { write: { type: 'boolean', default: false }, source: { type: 'string', default: CEDICT.file } } });
   const source = /** @type {string} */ (values.source);
   const file = 'tests/golden/chinese/references.json';
   const raw = JSON.parse(readFileSync(file, 'utf8'));

@@ -1,0 +1,30 @@
+# CC-CEDICT
+# A few lines written by hand in the export's format for tests/references.test.mjs,
+# with shortened glosses; not a copy of the export.
+#
+# License:
+# Creative Commons Attribution-ShareAlike 4.0 International License
+# https://creativecommons.org/licenses/by-sa/4.0/
+#
+#! version=1
+#! subversion=0
+#! format=ts
+#! charset=UTF-8
+#! entries=14
+#! publisher=MDBG
+#! license=https://creativecommons.org/licenses/by-sa/4.0/
+#! date=2026-12-01T05:22:39Z
+銀行 银行 [yin2 hang2] /bank/CL:家[jia1],個|个[ge4]/
+行 行 [hang2] /row/line/commercial firm/
+行 行 [xing2] /to walk/to go/capable/OK/
+東西 东西 [dong1 xi1] /east and west/
+東西 东西 [dong1 xi5] /thing/stuff/person/
+一起 一起 [yi1 qi3] /in the same place/together/
+一點兒 一点儿 [yi1 dian3 r5] /a bit/a little/
+不對 不对 [bu4 dui4] /incorrect/wrong/
+女兒 女儿 [nu:3 er2] /daughter/
+長 长 [chang2] /long/length/
+長 长 [zhang3] /chief/to grow/
+廈門 厦门 [Xia4 men2] /Xiamen, a city in Fujian/
+AA制 AA制 [A A zhi4] /to split the bill/
+來了 来了 [lai2 le5] /here comes/
