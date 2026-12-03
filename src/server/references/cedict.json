@@ -1,0 +1,7 @@
+{
+  "name": "CC-CEDICT",
+  "file": ".data/sources/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+  "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+  "downloaded": "2026-12-01",
+  "sha256": "1d567b7523d9f8cdb71da33764ba541e3687f1804a1831687e1c8bbddd45ae4e"
+}

@@ -188,3 +188,23 @@ export const wordnetForms = pgTable('wordnet_forms', {
 export const wordnetCopy = pgTable('wordnet_copy', {
   id: integer().primaryKey(), edition: text().notNull(), sha256: text().notNull(), loaded_at: text().notNull()
 }, table => [check('wordnet_copy_singleton', sql`${table.id} = 1`)]);
+
+// CC-CEDICT (v0.17.0 step 9), Chinese's local reference beside the English
+// Wiktionary: each headword's readings and English glosses. A pinned copy of
+// MDBG's export is loaded by `npm run references:cedict`. It is source data
+// under CC BY-SA 4.0 (credited in src/server/references/cedict-LICENSE.md),
+// not generated content. One row per entry, in the export's order.
+export const cedictEntries = pgTable('cedict_entries', {
+  // The entry's line among the export's entries, so a word's entries keep their order.
+  id: integer().primaryKey(),
+  // 銀行 and 银行: a selection is found by either.
+  traditional: text().notNull(), simplified: text().notNull(),
+  // The reading as the export writes it, in numbered pinyin per syllable: yin2 hang2, nu:3 er2.
+  pinyin: text().notNull(),
+  // The English glosses, as a JSON array of text.
+  definitions: text().notNull()
+}, table => [index('cedict_entries_simplified').on(table.simplified), index('cedict_entries_traditional').on(table.traditional)]);
+// The copy loaded: the export's date and the SHA-256 of the file it came from.
+export const cedictCopy = pgTable('cedict_copy', {
+  id: integer().primaryKey(), exported: text().notNull(), sha256: text().notNull(), loaded_at: text().notNull()
+}, table => [check('cedict_copy_singleton', sql`${table.id} = 1`)]);
