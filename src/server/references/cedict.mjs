@@ -36,6 +36,14 @@ export function marked(syllable) {
 }
 
 /**
+ * A reading in tone marks as Hanyu Pinyin writes one word: its syllables run
+ * together, an apostrophe before a syllable that starts with a, o or e
+ * ("yín háng" → "yínháng", "hé àn" → "hé'àn").
+ * @param {string} reading
+ */
+export const joinedReading = reading => reading.split(' ').map((syllable, at) => at > 0 && /^[aoeāáǎàōóǒòēéěè]/i.test(syllable) ? `'${syllable}` : syllable).join('');
+
+/**
  * The syllables with 一 and 不 in the tone said before the next syllable (一 yi2
  * before a fourth tone and yi4 before the others; 不 bu2 before a fourth
  * tone), or null when neither changes. Only a word whose characters and

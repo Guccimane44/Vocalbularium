@@ -25,9 +25,9 @@ const samples = Number(count);
 if (!Number.isInteger(samples) || samples < 1) throw new Error('Samples must be a whole number of at least 1.');
 const sets = goldenSets().map(set => ({ types: set.modules.filter(type => !only || type === only), inputs: set.inputs })).filter(set => set.types.length);
 const { provider, model, service, viaClaude } = goldenWriter(process.env);
-// German and English cards are written as generation writes them (D385): from their references, by the fallback
-// when a needed lookup finds nothing. Wiktionary's answers are kept under .data/references/ for reruns;
-// OpenThesaurus and WordNet are read from DATABASE_URL's copies. VOCABULARIUM_REFERENCES=off writes them without.
+// German, English and Chinese cards are written as generation writes them (D385): from their references, by the
+// fallback when a needed lookup finds nothing. Wiktionary's answers are kept under .data/references/ for reruns;
+// OpenThesaurus, WordNet and CC-CEDICT are read from DATABASE_URL's copies. VOCABULARIUM_REFERENCES=off writes them without.
 const withReferences = (process.env.VOCABULARIUM_REFERENCES ?? 'on') !== 'off';
 const database = withReferences && process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2 }) : null;
 const references = withReferences ? createReferences({ database, cache: process.env.VOCABULARIUM_REFERENCE_CACHE ?? '.data/references' }) : null;

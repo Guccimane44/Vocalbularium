@@ -35,6 +35,8 @@ function cases() {
   all['german.references'] = snapshot(moduleInstructions('german', liveFacetsOf('german'), false, 'en', false, true), moduleSchema('german', liveFacetsOf('german'), false, true));
   // An English card written with its references beside it (v0.17.0 step 9).
   all['english.references'] = snapshot(moduleInstructions('english', liveFacetsOf('english'), false, 'en', false, true), moduleSchema('english', liveFacetsOf('english'), false, true));
+  // A Chinese card written with its references beside it (v0.17.0 step 9).
+  all['chinese.references'] = snapshot(moduleInstructions('chinese', liveFacetsOf('chinese'), false, 'en', false, true), moduleSchema('chinese', liveFacetsOf('chinese'), false, true));
   for (const language of INTERFACE_LANGUAGES.filter(language => language !== 'en')) {
     all[`computer-science.${language}`] = snapshot(moduleInstructions('computer-science', [], false, language), moduleSchema('computer-science', []));
   }

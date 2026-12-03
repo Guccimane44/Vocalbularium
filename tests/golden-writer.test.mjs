@@ -78,7 +78,7 @@ test('the bench takes --module english, and refuses what it cannot run before wr
   const bench = (/** @type {string[]} */ args, /** @type {Record<string, string>} */ env = {}) =>
     spawnSync(process.execPath, ['scripts/references-bench.mjs', ...args], { encoding: 'utf8', env: { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '', ...env } });
   const claude = { GOLDEN_MODEL: 'claude-code/claude-haiku-5-5', CLAUDE_CODE_OAUTH_TOKEN: 'test-only' };
-  assert.match(bench(['a', '--module', 'chinese'], claude).stderr, /--module is one with references: german or english/);
+  assert.match(bench(['a', '--module', 'computer-science'], claude).stderr, /--module is one with references: german or english or chinese/);
   assert.match(bench(['b', '--module', 'english', '--routed', 'x.json'], claude).stderr, /run A already writes the routed cards/);
   assert.match(bench(['a', '--module', 'english']).stderr, /GOLDEN_MODEL=claude-code/);
   assert.ok(moduleSet('english').items.length > 0, 'English has a golden set for the bench to read');
