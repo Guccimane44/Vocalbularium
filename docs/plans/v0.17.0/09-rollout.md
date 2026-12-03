@@ -30,6 +30,8 @@ Facets with a reference: etymology (the English Wiktionary), synonyms and antony
 
 Chinese has no synonyms facet. Facets with a reference: pinyin (CC-CEDICT's readings, tone-marked by code), etymology (the English Wiktionary's Chinese sections, which give a word's origin and its characters' glyph origins). The same seven parts as English, with Chinese's own routing: a word CC-CEDICT does not list, or a Wiktionary lookup that fails, routes.
 
+1. **Golden set** (step 1): `catalog/languages/chinese/golden/plan.ts` from each facet's failure points, with reference answers for Pinyin, the one closed facet, scored as a reading. Built 2026-12-03: 62 failure points, 237 items (138 knowledge, 69 reading, 30 simulated captures reused from German's draws) and 94 Pinyin references, among them homographs read by meaning (东西, 地道, 大意), polyphones in a Context (行, 长, 还, 重), the neutral tone, 一 and 不, erhua, ü, place names and sentences. The 54 inputs of the old `parents.json` moved in, so that file runs no module. CC-CEDICT and Wiktionary were out of reach of the cloud run, so the references are checked by hand only; `npm run golden:cedict -- --write` checks them once the copy is loaded. The plan has no frequency bands until the owner chooses a Chinese frequency source.
+
 ## Left for January
 
 - Every Argon run, and Haiku against Argon on the routed cards, for both modules.

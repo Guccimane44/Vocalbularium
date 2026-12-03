@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { moduleSet } from '../scripts/golden-sets.mjs';
 import { decides, disagreements, grammarLines } from '../scripts/golden-dwds.mjs';
 import { compare, describe } from '../scripts/golden-wordnet.mjs';
+import { cedictReadings, compare as compareCedict, marked, readingsOf } from '../scripts/golden-cedict.mjs';
 
 // A small German golden folder, inline, read through the same moduleSet the
 // runners and the catalog test use.
@@ -46,7 +47,7 @@ const german = (raw = {}) => moduleSet('german', { items: items(), references: r
 
 const table = (columns, rows) => ({ columns, rows: Object.entries(rows).map(([label, cells]) => ({ label, cells })) });
 const conjugation = change => table(Object.keys(laufen), Object.fromEntries(persons.map((person, index) => [person, Object.keys(laufen).map(tense => change?.[`${tense}|${person}`] ?? laufen[tense][index])])));
-const card = (id, gramRole, facets, core = {}) => ({ id, parent: 'german', sample: 1, json: { core: { kind: 'word', gramRole, meanings: ['—'], ...core }, facets }, facets: Object.keys(facets) });
+const card = (id, gramRole, facets, core = {}) => ({ id, parent: 'german', sample: 1, json: { core: { kind: 'word', language: 'Deutsch', gramRole, meanings: ['—'], ...core }, facets }, facets: Object.keys(facets) });
 const score = (results, facet, id = results[0].id) => german().score({ results }).scores.find(each => each.id === id && each.facet === facet);
 const points = scored => Object.fromEntries(scored.points.map(point => [point.point, point.verdict]));
 
@@ -103,9 +104,11 @@ test('a form with an optional letter, ritt(e)st, passes only when both spellings
   assert.equal(preterite(references(), 'lief(e)st'), 'fail');
 });
 
-test('a facet the word has is scored as left out when the card omits it, and as routing when the card read another part of speech', () => {
+test('a facet the word has is scored as left out when the card omits it, and as routing when the card read another part of speech or language', () => {
   assert.equal(score([card('joghurt', 'noun', {})], 'article').comparison.whole, 'left-out');
   assert.equal(score([card('joghurt', 'verb', {})], 'article').why, 'routing');
+  // The card's own core decides, as generation does: read as English, it asks for no Article.
+  assert.equal(score([card('joghurt', 'noun', {}, { language: 'Englisch' })], 'article').why, 'routing');
 });
 
 test('a foreign key is scored on the German word the card chose, and left to the judge for any other', () => {
@@ -225,4 +228,66 @@ test('the WordNet check confirms listed and regular forms, sets aside what WordN
   assert.deepEqual(compare(wordnet, 'lie#untruth', lied).open, []);
   assert.match(compare(wordnet, 'go', { pos: 'verb', forms: [{ word: ['go'], thirdPerson: ['goes'], past: ['went'], pastParticiple: ['gone'], ing: ['going'] }] }).line, /lists went, gone; has goes, going by its rules/);
   assert.deepEqual(compare(wordnet, 'must', { pos: 'verb', forms: 'none' }).open.map(each => each.note), ['WordNet has no verb must']);
+});
+
+// Chinese's folder: Pinyin scored as a reading, against references by word.
+const chineseRaw = () => ({ items: JSON.parse(readFileSync(new URL('golden/chinese/items.json', import.meta.url), 'utf8')), references: JSON.parse(readFileSync(new URL('golden/chinese/references.json', import.meta.url), 'utf8')) });
+
+test('Chinese Pinyin is compared as a reading: spaces, apostrophes and capitals aside, every tone mark counts', () => {
+  const chinese = moduleSet('chinese', chineseRaw());
+  const pinyin = (id, lines, core = { kind: 'word', language: '中文', meanings: ['—'] }) => chinese.score({ results: [{ id, parent: 'chinese', sample: 1, json: { core, facets: lines ? { pinyin: lines } : {} }, facets: lines ? ['pinyin'] : [] }] })
+    .scores.find(score => score.facet === 'pinyin');
+  const one = (text, reading) => [{ text, pinyin: reading }];
+  assert.equal(pinyin('nver', one('女儿', "nǚ'ér")).verdict, 'pass');
+  assert.equal(pinyin('nver', one('女儿', 'Nǚ Ér')).verdict, 'pass');
+  assert.equal(pinyin('nver', one('女儿', "nü'ér")).verdict, 'fail', 'a tone mark left off');
+  assert.equal(pinyin('nihao', one('你好', 'nǐ hǎo')).verdict, 'pass');
+  assert.equal(pinyin('nihao', one('你好', 'ní hǎo')).verdict, 'fail', 'the spoken third-tone change is never marked');
+  // 一 and 不: the dictionary tone or the tone said, either one.
+  assert.equal(pinyin('yiqi', one('一起', 'yīqǐ')).verdict, 'pass');
+  assert.equal(pinyin('yiqi', one('一起', 'yìqǐ')).verdict, 'pass');
+  assert.equal(pinyin('yiqi', one('一起', 'yíqǐ')).verdict, 'fail');
+  // A reading picked by the Context, and a second reading beside it.
+  assert.equal(pinyin('dongxi-thing', one('东西', 'dōngxi')).verdict, 'pass');
+  assert.equal(pinyin('dongxi-thing', one('东西', 'dōngxī')).verdict, 'fail');
+  assert.equal(pinyin('hang-trade', one('行', 'xíng / háng')).verdict, 'fail');
+  assert.equal(pinyin('hang-trade', [{ text: '行', pinyin: 'háng' }, { text: '行', pinyin: 'xíng' }]).verdict, 'fail');
+  // A wrong reading fails only the points the item fills; every point of the facet owns the one cell.
+  const wrong = pinyin('chuanzhe', one('穿着', 'chuānzhuó'));
+  assert.deepEqual(wrong.points.map(point => [point.point, point.verdict]), [['particle', 'fail'], ['polyphone', 'fail']]);
+  assert.equal(pinyin('s-ba-shu', one('我把书放在桌子上了。', 'Wǒ bǎ shū fàng zài zhuōzi shàng le.')).verdict, 'pass');
+  // Left out on a Chinese card fails; a card that read the key as Japanese asks for no Pinyin.
+  assert.equal(pinyin('shu', null).comparison.whole, 'left-out');
+  assert.equal(pinyin('shu', null, { kind: 'word', language: '日语', meanings: ['—'] }).why, 'routing');
+});
+
+test('the CC-CEDICT check reads numbered pinyin, accepts 一 and 不 as said, and holds the rest against the reference', async () => {
+  assert.equal(marked('lu:4'), 'lǜ');
+  assert.equal(marked('Xia4'), 'Xià');
+  assert.equal(marked('gou3'), 'gǒu');
+  assert.equal(marked('gui4'), 'guì');
+  assert.equal(marked('liu4'), 'liù');
+  assert.equal(marked('zi5'), 'zi');
+  assert.deepEqual(readingsOf('一起', 'yi1 qi3'), { dictionary: 'yīqǐ', spoken: 'yìqǐ' });
+  assert.deepEqual(readingsOf('一样', 'yi1 yang4'), { dictionary: 'yīyàng', spoken: 'yíyàng' });
+  assert.deepEqual(readingsOf('不对', 'bu4 dui4'), { dictionary: 'bùduì', spoken: 'búduì' });
+  assert.deepEqual(readingsOf('不好', 'bu4 hao3'), { dictionary: 'bùhǎo', spoken: null });
+  assert.deepEqual(readingsOf('一點兒', 'yi1 dian3 r5'), { dictionary: 'yīdiǎnr', spoken: 'yìdiǎnr' });
+  // Lines as the export writes them, written here by hand.
+  const cedict = await cedictReadings([
+    '# CC-CEDICT', '一起 一起 [yi1 qi3] /together/', '東西 东西 [dong1 xi1] /east and west/', '東西 东西 [dong1 xi5] /thing/',
+    '銀行 银行 [yin2 hang2] /bank/', '女兒 女儿 [nu:3 er2] /daughter/'
+  ]);
+  const ref = (pos, ...forms) => ({ pos, disputes: [], pinyin: [{ pinyin: forms }] });
+  assert.deepEqual(compareCedict(cedict, '一起', ref('adverb', 'yīqǐ', 'yìqǐ')).open, []);
+  assert.match(compareCedict(cedict, '一起', ref('adverb', 'yīqǐ', 'yìqǐ')).line, /gives yīqǐ; gives yìqǐ with 一 or 不 in the tone said/);
+  assert.deepEqual(compareCedict(cedict, '銀行', ref('noun', 'yínháng')).open, [], 'a traditional key is found by its traditional form');
+  assert.deepEqual(compareCedict(cedict, '女儿', ref('noun', "nǚ'ér")).open, []);
+  const thing = ref('noun', 'dōngxi');
+  assert.deepEqual(compareCedict(cedict, '东西#thing', thing).open.map(each => each.form), ['dōngxī']);
+  thing.disputes = [{ facet: 'pinyin', cell: 'pinyin', form: 'dōngxī', decided: 'dropped: east and west, the other sense' }];
+  assert.deepEqual(compareCedict(cedict, '东西#thing', thing).open, []);
+  assert.deepEqual(compareCedict(cedict, '一起', ref('adverb', 'yíqǐ')).open.map(each => each.form), ['yíqǐ', 'yīqǐ']);
+  assert.deepEqual(compareCedict(cedict, '你好', ref('phrase', 'nǐhǎo')).open.map(each => each.note), ['CC-CEDICT has no 你好']);
+  assert.match(compareCedict(cedict, '我来了。', ref('sentence', 'wǒ lái le')).line, /does not list sentences/);
 });

@@ -23,7 +23,8 @@ const NO_FORM = new Set(['', '—', '-', '–']);
 // How a module's draft references are checked against its dictionary.
 const CHECKS = /** @type {Record<string, (folder: string) => string>} */ ({
   german: folder => `check it against DWDS (npm run golden:draft -- german --check --pages <dir>) and set "checked" in ${folder}/references.json`,
-  english: folder => `run npm run golden:wordnet -- --write, which sets "checked" in ${folder}/references.json once a dispute decides each disagreement`
+  english: folder => `run npm run golden:wordnet -- --write, which sets "checked" in ${folder}/references.json once a dispute decides each disagreement`,
+  chinese: folder => `run npm run golden:cedict -- --write, which sets "checked" in ${folder}/references.json once a dispute decides each disagreement`
 });
 // A plural cell: the article's plural, or a table's Plural column.
 const PLURAL = /^plural(\|.*)?$/i;
@@ -84,6 +85,10 @@ export function moduleSet(module, raw) {
   // A reference is a word in the module's own language, so the core it stands
   // for names that language: the grammar facets apply only to it (2026-11-27).
   const selects = (pos, facet) => catalog.facets.find(each => each.id === facet)?.when?.({ gramRole: pos, language: plan.language }) ?? false;
+  // Whether a card's own core asks for the facet: a card that read the key as
+  // another part of speech, or another language, left it out by routing.
+  /** @param {any} core @param {string} facet */
+  const asks = (core, facet) => catalog.facets.find(each => each.id === facet)?.when?.(core ?? {}) ?? true;
   const closed = facets.filter(facet => facet.scoring === 'reference');
   const references = parseReferences(`${folder}/references.json`, rawReferences, byFacet);
   const items = parseItems(`${folder}/items.json`, rawItems, byFacet, plan);
@@ -142,7 +147,7 @@ export function moduleSet(module, raw) {
   return {
     module, facets, items, references, coverage, gaps,
     /** @param {{ results: readonly any[] }} run */
-    score: run => scoreRun({ module, closed, items, references, selects }, run)
+    score: run => scoreRun({ module, closed, items, references, selects, asks }, run)
   };
 }
 
@@ -228,7 +233,7 @@ function parseReferences(file, raw, facets) {
 /** A reference alternative in its facet's cell structure, as flat cells. @param {any} alternative @param {CellShape} shape @param {(what: string) => never} wrong @returns {Alternative} */
 function cellsOfReference(alternative, shape, wrong) {
   /** @param {unknown} forms */
-  const formsOf = forms => Array.isArray(forms) && forms.every(form => typeof form === 'string') ? forms.map(form => shape.kind === 'set' ? setForm(form) : normalise(form)) : wrong('each cell is a list of accepted forms');
+  const formsOf = forms => Array.isArray(forms) && forms.every(form => typeof form === 'string') ? forms.map(form => shape.kind === 'set' ? setForm(form) : shape.kind === 'reading' ? reading(form) : normalise(form)) : wrong('each cell is a list of accepted forms');
   if (typeof alternative !== 'object' || alternative === null || Array.isArray(alternative)) wrong('an alternative is an object of cells');
   if (shape.kind !== 'table') return new Map(Object.entries(alternative).map(([cell, forms]) => [cell, formsOf(forms)]));
   return new Map(Object.entries(alternative).flatMap(([column, rows]) => typeof rows === 'object' && rows !== null && !Array.isArray(rows)
@@ -243,6 +248,13 @@ const normalise = text => text.normalize('NFC').replace(/\s+/g, ' ').trim();
 const label = text => normalise(text).replace(/\s*[,/]\s*/g, '/');
 /** @param {string} text */
 const setForm = text => normalise(text).split(/\s*,\s*/).filter(Boolean).sort().join(', ');
+/**
+ * A reading as it is compared: Xī'ān, xī ān and XĪ’ĀN are the same, while a
+ * tone mark or a letter that differs is not. A slash between two readings stays,
+ * so a card that writes both is read as two.
+ * @param {string} text
+ */
+export const reading = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}/]/gu, '').normalize('NFC');
 
 /** @param {readonly string[]} globs @param {string} cell */
 function matches(globs, cell) {
@@ -288,6 +300,8 @@ function spelledOut(text) {
  */
 function cellsOfCard(value, shape, bare = false) {
   if (shape.kind === 'set') return new Map([[shape.of, setForm([...new Set((Array.isArray(value) ? value : []).map(each => String(each?.[shape.of] ?? '')))].join(', '))]]);
+  // Lines beyond the first are a second reading, as "xíng / háng" in one line is.
+  if (shape.kind === 'reading') return new Map([[shape.of, reading((Array.isArray(value) ? value : []).map(each => String(each?.[shape.of] ?? '')).join('/'))]]);
   if (shape.kind === 'fields') return new Map(Object.entries(value ?? {}).filter(([, form]) => typeof form === 'string').map(([field, form]) => [field, normalise(form)]));
   const columns = Array.isArray(value?.columns) ? value.columns.map(String) : [];
   return new Map((Array.isArray(value?.rows) ? value.rows : []).flatMap((/** @type {any} */ row) =>
@@ -350,10 +364,10 @@ function chosenWord(core, candidates) {
  * A run's closed facets against the references as they are now, so a fixed
  * reference rescores old runs. Every closed facet the card's word has is
  * scored; the item's `fills` decide which points each verdict counts for.
- * @param {{ module: string, closed: readonly Facet[], items: readonly Item[], references: ReadonlyMap<string, Reference>, selects: (pos: string, facet: string) => boolean }} set
+ * @param {{ module: string, closed: readonly Facet[], items: readonly Item[], references: ReadonlyMap<string, Reference>, selects: (pos: string, facet: string) => boolean, asks: (core: any, facet: string) => boolean }} set
  * @param {{ results: readonly any[] }} run
  */
-function scoreRun({ module, closed, items, references, selects }, run) {
+function scoreRun({ module, closed, items, references, selects, asks }, run) {
   const byId = new Map(items.map(item => [item.id, item]));
   const ours = run.results.filter(result => result.parent === module && result.id);
   const unknown = ours.filter(result => !byId.has(result.id)).map(result => result.id);
@@ -379,7 +393,7 @@ function scoreRun({ module, closed, items, references, selects }, run) {
       let comparison;
       if (answer === 'none') comparison = shown ? { verdict: 'fail', whole: 'invented' } : { verdict: 'pass' };
       else if (!shown) {
-        if (String(result.json?.core?.gramRole ?? '').toLowerCase() !== reference?.pos) return unscored('routing');
+        if (!asks(result.json?.core, facet.facet)) return unscored('routing');
         comparison = { verdict: 'fail', whole: 'left-out' };
       } else comparison = compareCells(cellsOfCard(value, /** @type {CellShape} */ (facet.shape), reference?.pos === 'adjective'), answer);
       const points = (item.fills[facet.facet] ?? []).map(id => {
