@@ -10,7 +10,7 @@
 #! subversion=0
 #! format=ts
 #! charset=UTF-8
-#! entries=14
+#! entries=15
 #! publisher=MDBG
 #! license=https://creativecommons.org/licenses/by-sa/4.0/
 #! date=2026-12-01T05:22:39Z
@@ -28,3 +28,4 @@
 廈門 厦门 [Xia4 men2] /Xiamen, a city in Fujian/
 AA制 AA制 [A A zhi4] /to split the bill/
 來了 来了 [lai2 le5] /here comes/
+經濟 经济 [jing1 ji4] /economy/economic/

@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { route } from '../src/server/references/route.mjs';
 import { facetFromTable, principalForms, withForms } from '../src/server/references/forms.mjs';
 import { cleaned, isSentence } from '../src/server/references/index.mjs';
+import { withReading } from '../src/server/references/writer.mjs';
+import { joinedReading } from '../src/server/references/cedict.mjs';
 import { fixture, finish, session } from './helpers/generation.mjs';
 import { confirmed, useModules } from './helpers/pages.mjs';
 import { randomUUID } from 'node:crypto';
@@ -230,4 +232,62 @@ test('an English card is looked up as English and credits WordNet for its synony
   assert.deepEqual(english.sources.synonyms, ['https://en.wiktionary.org/wiki/mouse', 'https://en-word.net']);
   assert.deepEqual(english.sources.etymology, ['https://en.wiktionary.org/wiki/mouse']);
   assert.equal(english.sources.forms, undefined, 'no form came from a table');
+});
+
+unit('a Chinese card routes only when a word in Chinese characters has no CC-CEDICT reading and Pinyin is asked', () => {
+  const chinese = (/** @type {Partial<{ han: boolean, reading: boolean }>} */ flags, facets = ['pinyin', 'etymology'], status = { en: 'found', cedict: 'found' }) =>
+    route(facets, /** @type {any} */ ({ status, chinese: { han: true, reading: true, ...flags } })).reasons;
+  assert.deepEqual(chinese({}), []);
+  assert.deepEqual(chinese({ reading: false }), ['no-reading'], 'a word CC-CEDICT does not list');
+  assert.deepEqual(chinese({ reading: false }, ['etymology']), [], 'Pinyin not asked');
+  assert.deepEqual(chinese({ han: false, reading: false }), [], 'tea on a Chinese card has no Pinyin');
+  assert.deepEqual(chinese({}, ['pinyin'], { en: 'failed', cedict: 'found' }), ['lookup-failed'], 'a failed Wiktionary lookup routes');
+  assert.deepEqual(chinese({ reading: false }, ['pinyin'], { en: 'none', cedict: 'failed' }), ['lookup-failed', 'no-reading']);
+});
+
+unit("a Chinese card's Pinyin takes CC-CEDICT's one reading, written as one word", () => {
+  assert.deepEqual(['yín háng', 'hé àn', 'yì diǎn r', 'Xià mén', 'nǚ ér', 'xíng'].map(joinedReading), ['yínháng', "hé'àn", 'yìdiǎnr', 'Xiàmén', "nǚ'ér", 'xíng']);
+  const chineseReply = (/** @type {string} */ text, /** @type {string} */ pinyin) => ({ core: { kind: 'word', language: '中文', key: text, meanings: ['银行'] }, facets: { pinyin: [{ text, pinyin }] } });
+  const references = (/** @type {string} */ word, /** @type {string[]} */ readings) => /** @type {any} */ ({ word, readings });
+  const one = withReading(chineseReply('银行', 'yínhàng'), references('银行', ['yín háng']));
+  assert.deepEqual([one.filled, one.reply.facets.pinyin], [true, [{ text: '银行', pinyin: 'yínháng' }]]);
+  assert.equal(withReading(chineseReply('一点儿', 'yīdiǎnr'), references('一点儿', ['yì diǎn r'])).reply.facets.pinyin[0].pinyin, 'yìdiǎnr', 'the reading as said');
+  // Left to the model: several readings, no reading, a line that is not the selection, a Latin letter, no Pinyin.
+  assert.equal(withReading(chineseReply('行', 'háng'), references('行', ['háng', 'xíng'])).filled, false);
+  assert.equal(withReading(chineseReply('你好', 'nǐhǎo'), references('你好', [])).filled, false);
+  assert.equal(withReading(chineseReply('银行卡', 'yínhángkǎ'), references('银行', ['yín háng'])).filled, false);
+  assert.equal(withReading(chineseReply('AA制', 'AA zhì'), references('AA制', ['A A zhì'])).filled, false);
+  assert.equal(withReading({ core: {}, facets: { etymology: {} } }, references('银行', ['yín háng'])).filled, false);
+  assert.equal(withReading(chineseReply(' 银 行', 'yínhàng'), references('银行', ['yín háng'])).filled, true, 'spaces in the line do not count');
+});
+
+/** A Chinese card's references: CC-CEDICT's one reading of 银行, and its English Wiktionary page. */
+const chineseFound = () => ({
+  word: '银行',
+  request: { references: [{ entry: 1, source: 'en.wiktionary.org', language: 'Chinese', heading: 'Chinese, Noun', etymology: 'Borrowed from Japanese 銀行 (ginkō).' }],
+    cedict: [{ simplified: '银行', traditional: '銀行', reading: 'yín háng', glosses: ['bank'] }] },
+  tables: [null], headings: ['Chinese, Noun'], sources: ['https://en.wiktionary.org/wiki/%E9%8A%80%E8%A1%8C'],
+  credits: { synonyms: [], antonyms: [], pinyin: ['https://cc-cedict.org/wiki/'] },
+  status: { en: 'found', cedict: 'found' }, chinese: { han: true, reading: true }, readings: ['yín háng']
+});
+
+test("a Chinese card's Pinyin comes from CC-CEDICT and is credited to it; its etymology to Wiktionary", async t => {
+  /** @type {string[]} */
+  const modules = [];
+  const main = provider({ model: 'claude-haiku-5-5', replies: [() => ({
+    core: { kind: 'word', language: '中文', key: '银行', meanings: ['经营存款、贷款等业务的金融机构'], entry: 1 },
+    facets: { pinyin: [{ text: '银行', pinyin: 'yínhàng' }], etymology: { origins: ['日语'], text: '借自日语「銀行」。' } } })] });
+  const references = { forSelection: async (/** @type {string} */ _key, /** @type {string} */ module) => { modules.push(module); return chineseFound(); } };
+  const { store, generation, capture } = await fixture(t, main, [], { references });
+  await useModules(store, ['chinese']);
+  const page = await capture('银行');
+  await finish(store, generation);
+  assert.deepEqual(modules, ['chinese']);
+  assert.deepEqual(main.requests[0].references, chineseFound().request, "CC-CEDICT's entries go into the request beside Wiktionary's");
+  const chinese = /** @type {any} */ ((await store.page(page.id)).components.find(component => component.moduleType === 'chinese'));
+  assert.equal(chinese?.status, 'completed');
+  assert.match(JSON.stringify(chinese.content ?? chinese), /yínháng/, "the model's wrong tone is replaced by CC-CEDICT's reading");
+  assert.doesNotMatch(JSON.stringify(chinese.content ?? chinese), /yínhàng/);
+  assert.deepEqual(chinese.sources.pinyin, ['https://cc-cedict.org/wiki/']);
+  assert.deepEqual(chinese.sources.etymology, ['https://en.wiktionary.org/wiki/%E9%8A%80%E8%A1%8C']);
 });

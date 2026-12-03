@@ -18,6 +18,8 @@ const SPLIT = '\n\nVOCABULARIUM-SPLIT\n\n';
 const MAX_SECTIONS = 6;
 const MAX_ETYMOLOGY = 1500;
 const EN_PARTS = ['Noun', 'Proper noun', 'Verb', 'Adjective', 'Adverb', 'Preposition', 'Pronoun', 'Conjunction', 'Interjection', 'Numeral', 'Particle', 'Determiner', 'Article', 'Phrase', 'Prepositional phrase', 'Idiom', 'Proverb', 'Prefix', 'Suffix'];
+// A Chinese section also has classifiers, and a single character's senses under "Definitions".
+const ZH_PARTS = ['Classifier', 'Definitions'];
 
 /** @typedef {{ senses: string, words: string[] }} Words */
 /**
@@ -202,7 +204,9 @@ async function germanWiktionary(page, client) {
 
 /**
  * The English Wiktionary's entries for every language but German, up to six:
- * one per part of speech, with the etymology above it.
+ * one per part of speech, with the etymology above it. A Chinese section's
+ * "Glyph origin", which says how a character was formed, goes before each of
+ * its etymologies.
  * @param {{ title: string, revision: number, text: string }} page @param {ReturnType<typeof wiktionaryClient>} client
  * @returns {Promise<Entry[]>}
  */
@@ -213,14 +217,17 @@ async function englishWiktionary(page, client) {
   for (const section of languages) {
     const language = section.split('\n')[0].replace(/^=+\s*|\s*=+$/g, '');
     let etymology = '';
+    let glyph = '';
     /** @type {Entry | null} */
     let entry = null;
     for (const part of section.split(/\n(?====+[^=])/)) {
       const heading = part.split('\n')[0].replace(/^=+\s*|\s*=+$/g, '');
       const body = part.split('\n').slice(1).join('\n');
+      if (language === 'Chinese' && heading === 'Glyph origin') { glyph = body.trim(); continue; }
       if (/^Etymology( \d+)?$/.test(heading)) { etymology = body.trim(); continue; }
-      if (EN_PARTS.includes(heading)) {
-        entry = { host: 'en', language, heading: `${language}, ${heading}`, partOfSpeech: heading, etymology: etymology || undefined, synonyms: inline(body, 'syn'), antonyms: inline(body, 'ant') };
+      if (EN_PARTS.includes(heading) || (language === 'Chinese' && ZH_PARTS.includes(heading))) {
+        const history = [glyph && `Glyph origin: ${glyph}`, etymology].filter(Boolean).join('\n\n');
+        entry = { host: 'en', language, heading: `${language}, ${heading}`, partOfSpeech: heading, etymology: history || undefined, synonyms: inline(body, 'syn'), antonyms: inline(body, 'ant') };
         entries.push(entry);
         continue;
       }

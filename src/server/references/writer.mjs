@@ -2,9 +2,11 @@
 // One card's writing with its references (D385), shared by generation and the
 // golden set, so the gate measures cards as users get them: the route, the
 // request with the entries, the fallback tried once more on the default model,
-// the forms from the entry's table, and an assisted facet written empty dropped.
+// the forms from the entry's table, a Chinese word's one reading, and an
+// assisted facet written empty dropped.
 import { route } from './route.mjs';
 import { withForms } from './forms.mjs';
+import { joinedReading } from './cedict.mjs';
 
 /** @typedef {{ generate(request: any, signal?: AbortSignal): Promise<unknown>, model?: string | null }} Writer */
 
@@ -15,10 +17,29 @@ const emptyAssisted = (facet, value) => facet === 'etymology' ? !value || typeof
   : ['synonyms', 'antonyms'].includes(facet) ? Array.isArray(value) && !value.length : false;
 
 /**
+ * A Chinese card's Pinyin from CC-CEDICT: when the selection has exactly one
+ * reading there, its one line takes that reading, as said and written as one
+ * word, in place of the model's. With several readings (行, 东西) the model's
+ * choice by the Context stays, as does a line that is not the selection.
+ * @param {any} reply @param {import('./index.mjs').SelectionReferences} references
+ * @returns {{ reply: any, filled: boolean }}
+ */
+export function withReading(reply, references) {
+  const lines = reply?.facets?.pinyin;
+  const [reading] = references.readings ?? [];
+  if (references.readings?.length !== 1 || !Array.isArray(lines) || lines.length !== 1) return { reply, filled: false };
+  const [line] = lines;
+  if (typeof line?.text !== 'string' || line.text.replace(/[\s　]/g, '') !== references.word.replace(/[\s　]/g, '')) return { reply, filled: false };
+  // Only a reading of syllables alone: a selection with a Latin letter or digit (AA制, 3D), or a proverb's comma, is left to the model.
+  if (/[\p{Script=Latin}\d]/u.test(references.word) || !reading.split(' ').every(syllable => /^\p{Script=Latin}+$/u.test(syllable) && /[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]|^r$/i.test(syllable))) return { reply, filled: false };
+  return { reply: { ...reply, facets: { ...reply.facets, pinyin: [{ ...line, pinyin: joinedReading(reading) }] } }, filled: true };
+}
+
+/**
  * The model that writes a card and a `generate` for the domain's module
  * functions, which sends the references and reads the reply. `state` tells,
  * once it has run, which model wrote the card, which facets came from a
- * table, and which entry the core named.
+ * table or CC-CEDICT, and which entry the core named.
  * @param {{
  *   references: import('./index.mjs').SelectionReferences | null, asked: readonly string[],
  *   provider: Writer, fallback?: Writer | null,
@@ -45,10 +66,11 @@ export function referencedWriter({ references, asked, provider, fallback = null,
     if (!references) return reply;
     // The forms of the entry the core names replace the model's; the core's "entry" goes.
     const formed = withForms(reply, references, request.facets ?? []);
-    state.filled = formed.filled;
+    const read = withReading(formed.reply, references);
+    state.filled = [...formed.filled, ...(read.filled ? ['pinyin'] : [])];
     state.entry = formed.entry;
-    const facets = Object.fromEntries(Object.entries(/** @type {any} */ (formed.reply).facets ?? {}).filter(([facet, value]) => !emptyAssisted(facet, value)));
-    return { ...formed.reply, facets };
+    const facets = Object.fromEntries(Object.entries(/** @type {any} */ (read.reply).facets ?? {}).filter(([facet, value]) => !emptyAssisted(facet, value)));
+    return { ...read.reply, facets };
   }
   return { generate, state };
 }

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -311,7 +311,7 @@ databaseTest('an English card reads the English Wiktionary and the WordNet copy,
   // A sentence, and a module without references, make no lookup.
   hosts.length = 0;
   assert.equal(await references.forSelection('The mice ran away.', 'english'), null);
-  assert.equal(await references.forSelection('mouse', 'chinese'), null);
+  assert.equal(await references.forSelection('mouse', 'computer-science'), null);
   assert.deepEqual(hosts, []);
 });
 
@@ -333,7 +333,7 @@ const cedictCopy = () => trimCedict(readFileSync('tests/fixtures/references/cedi
 test('the trimmed CC-CEDICT copy keeps the export\'s date and every entry in its order, with its forms, numbered reading and glosses', () => {
   const copy = cedictCopy();
   assert.equal(copy.exported, '2026-12-01T05:22:39Z');
-  assert.equal(copy.entries.length, 14, 'comments and the header are not entries');
+  assert.equal(copy.entries.length, 15, 'comments and the header are not entries');
   assert.deepEqual(copy.entries[0], { traditional: '銀行', simplified: '银行', pinyin: 'yin2 hang2', definitions: ['bank', 'CL:家[jia1],個|个[ge4]'] });
   assert.deepEqual(copy.entries.filter(each => each.simplified === '东西').map(each => each.pinyin), ['dong1 xi1', 'dong1 xi5']);
 });
@@ -385,4 +385,86 @@ test('the CC-CEDICT import refuses a file whose SHA-256 is not the pinned one, a
   writeFileSync(path, 'not the file');
   const run = promisify(execFile)('node', ['scripts/references-cedict.mjs', '--file', path], { env: { ...process.env, MIGRATION_DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/none' } });
   await assert.rejects(run, /not the pinned 1d567b75/);
+});
+
+/**
+ * A Wiktionary that serves one page's wikitext and expands templates by
+ * returning the text as it is, keeping the titles it was asked.
+ * @param {string} title @param {string} text @param {string[]} asked
+ */
+const onePage = (title, text, asked) => /** @type {typeof fetch} */ (async (_url, init) => {
+  const params = new URLSearchParams(String(init?.body));
+  if (params.get('action') === 'expandtemplates') return Response.json({ expandtemplates: { wikitext: params.get('text') } });
+  const wanted = String(params.get('titles'));
+  asked.push(wanted);
+  return Response.json({ query: { pages: [wanted === title ? { title, revisions: [{ revid: 1, slots: { main: { content: text } } }] } : { title: wanted, missing: true }] } });
+});
+
+test('a Chinese character\'s glyph origin goes before each etymology, and its senses under "Definitions" are an entry', async () => {
+  const text = [
+    '==Translingual==', '===Han character===', '{{Han char|rn=144|rad=行}}',
+    '==Chinese==', '===Glyph origin===', 'Pictogram of a crossroads.',
+    '===Etymology 1===', 'From Old Chinese *ɡraːŋ.', '====Pronunciation====', '{{zh-pron|m=háng}}', '====Definitions====', '# row; line',
+    '===Etymology 2===', 'Uncertain.', '====Pronunciation====', '{{zh-pron|m=xíng}}', '====Definitions====', '# to walk',
+    '==Japanese==', '===Kanji===', '# go'
+  ].join('\n');
+  /** @type {string[]} */
+  const asked = [];
+  const { en } = await lookUp('行', { fetch: onePage('行', text, asked), hosts: ['en'] });
+  assert.equal(en.status, 'found');
+  assert.deepEqual(en.entries.map(entry => [entry.heading, entry.etymology]), [
+    ['Chinese, Definitions', 'Glyph origin: Pictogram of a crossroads. From Old Chinese *ɡraːŋ.'],
+    ['Chinese, Definitions', 'Glyph origin: Pictogram of a crossroads. Uncertain.']
+  ], 'a Translingual or Japanese section has no such entry');
+  // Another language's "Definitions" is not an entry, nor is a glyph origin outside Chinese.
+  const other = await lookUp('x', { fetch: onePage('x', '==Translingual==\n===Glyph origin===\nA letter.\n===Definitions===\n# x', []), hosts: ['en'] });
+  assert.equal(other.en.status, 'none');
+});
+
+databaseTest('a Chinese card reads CC-CEDICT first, then the English Wiktionary, and reads a long unlisted selection as a sentence', async t => {
+  const database = await createTestDatabase(t);
+  const client = new pg.Client({ connectionString: database.databaseUrl });
+  await client.connect();
+  database.resources.push({ close: () => client.end() });
+  await loadCedict(client, cedictCopy(), { exported: '2026-12-01T05:22:39Z', sha256: 'test' });
+  /** @type {string[]} */
+  const hosts = [];
+  // 经济's Wiktionary pages are the recorded ones, read from a copy so the run adds nothing to them; any other title finds no page.
+  const cache = mkdtempSync(join(tmpdir(), 'wiktionary-'));
+  t.after(() => rmSync(cache, { recursive: true, force: true }));
+  cpSync(RECORDED, cache, { recursive: true });
+  const references = createReferences({ database: client, cache, fetch: noPages(hosts) });
+  const economy = /** @type {any} */ (await references.forSelection('「经济」', 'chinese'));
+  assert.equal(economy.word, '经济', 'the brackets of a capture are not looked up');
+  assert.deepEqual(economy.status, { en: 'found', cedict: 'found' });
+  assert.deepEqual(economy.request.references.map((/** @type {any} */ entry) => entry.heading), ['Chinese, Noun', 'Chinese, Adjective', 'Chinese, Verb']);
+  assert.match(economy.request.references[0].etymology, /borrowed from Japanese 経済/);
+  assert.deepEqual(economy.request.cedict, [{ simplified: '经济', traditional: '經濟', reading: 'jīng jì', glosses: ['economy', 'economic'] }]);
+  assert.deepEqual([economy.readings, economy.chinese, economy.credits.pinyin], [['jīng jì'], { han: true, reading: true }, ['https://cc-cedict.org/wiki/']]);
+  assert.deepEqual(economy.sources, ['https://en.wiktionary.org/wiki/%E7%B6%93%E6%BF%9F']);
+  // Two readings both go to the model; 一 and 不 are offered as said.
+  const row = /** @type {any} */ (await references.forSelection('行', 'chinese'));
+  assert.deepEqual([row.readings, row.status], [['háng', 'xíng'], { en: 'none', cedict: 'found' }]);
+  assert.deepEqual(/** @type {any} */ (await references.forSelection('一起', 'chinese')).request.cedict[0].said, 'yì qǐ');
+  // A short word CC-CEDICT lacks has no reading, which routing reads.
+  const hello = /** @type {any} */ (await references.forSelection('你好', 'chinese'));
+  assert.deepEqual([hello.chinese, hello.status.cedict, hello.credits.pinyin], [{ han: true, reading: false }, 'none', []]);
+  assert.equal(hello.request.cedict, undefined);
+  // A word in another language is not asked of CC-CEDICT, only of Wiktionary.
+  const tea = /** @type {any} */ (await references.forSelection('tea', 'chinese'));
+  assert.deepEqual([tea.chinese, tea.status], [{ han: false, reading: false }, { en: 'none', cedict: 'none' }]);
+  // A long selection CC-CEDICT lacks, a clause mark, or a sentence's end is a sentence: nothing goes to Wiktionary.
+  hosts.length = 0;
+  for (const sentence of ['我今天去银行取钱', '银行，邮局', '我们走吧。'])
+    assert.equal(await references.forSelection(sentence, 'chinese'), null, sentence);
+  assert.deepEqual(hosts, []);
+});
+
+test('a Chinese card whose CC-CEDICT copy cannot answer still reads Wiktionary, and the failure routes', async () => {
+  const broken = { query: async () => { throw new Error('connection refused'); } };
+  /** @type {string[]} */
+  const hosts = [];
+  const found = /** @type {any} */ (await createReferences({ database: broken, fetch: noPages(hosts) }).forSelection('我今天去银行取钱', 'chinese'));
+  assert.deepEqual(found.status, { en: 'none', cedict: 'failed' }, 'with no answer from the copy, a long selection is not taken for a sentence');
+  assert.deepEqual([...new Set(hosts)], ['en.wiktionary.org']);
 });

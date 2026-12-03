@@ -40,8 +40,9 @@ function existingContent(component) {
 
 /**
  * The sources of a card's assisted parts, for its credit links: the Wiktionary
- * pages for an etymology, antonyms or forms from a table, and a local copy
- * too (OpenThesaurus, WordNet) for the lists it had a sense for.
+ * pages for an etymology, antonyms or forms from a table, a local copy
+ * too (OpenThesaurus, WordNet) for the lists it had a sense for, and
+ * CC-CEDICT for a Chinese word's Pinyin.
  * @param {any} content @param {import('./references/index.mjs').SelectionReferences} references @param {string[]} filled @param {number} entry
  * @returns {Record<string, string[]>}
  */
@@ -57,7 +58,9 @@ function sourcesOf(content, references, filled, entry) {
     const all = [...pages, ...references.credits[facet]];
     if (all.length && has(facet)) sources[facet] = all;
   }
-  for (const facet of filled) if (pages.length && has(facet)) sources[facet] = pages;
+  // A Chinese card's Pinyin is credited to CC-CEDICT alone, whether it took the one reading or chose among several.
+  if (references.credits.pinyin?.length && has('pinyin')) sources.pinyin = references.credits.pinyin;
+  for (const facet of filled) if (pages.length && has(facet) && !sources[facet]) sources[facet] = pages;
   return sources;
 }
 

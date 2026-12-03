@@ -1,6 +1,6 @@
 // @ts-check
 // The v0.17.0 step 5 bench (docs/plans/v0.17.0/05-measure.md#the-runs): a
-// module's golden cards (German unless --module names English) written the way
+// module's golden cards (German unless --module names English or Chinese) written the way
 // generation writes them, in one of three runs.
 //   a: as built, from the references, by Argon where a needed lookup misses (D385);
 //   b: the keys run A routed, on the default model, with the same references;
@@ -9,10 +9,10 @@
 // owner's Claude plan (step 9). That never calls Go, so run A has no fallback
 // there: a card that would route is written by the same model, and the run
 // counts it. Wiktionary's answers are kept under .data/references/, so run B
-// gets the answers run A had; OpenThesaurus and WordNet are read from
-// DATABASE_URL's copies. The run file is written after every card, and
+// gets the answers run A had; OpenThesaurus, WordNet and CC-CEDICT are read
+// from DATABASE_URL's copies. The run file is written after every card, and
 // --resume <file> carries on where one stopped.
-// Usage: npm run references:bench -- a [--module german|english] [--samples 3] [--part dev|test] [--limit <n>] [--ids <id,id>] [--resume <file>]
+// Usage: npm run references:bench -- a [--module german|english|chinese] [--samples 3] [--part dev|test] [--limit <n>] [--ids <id,id>] [--resume <file>]
 //        npm run references:bench -- b --routed <run A file> [--samples 3]
 //        npm run references:bench -- c [--samples 1]
 // The run file goes to .data/golden/, where npm run golden:score and npm run judge read it.
@@ -84,7 +84,7 @@ async function main() {
   const fallbackModel = process.env.OPENCODE_FALLBACK_MODEL ?? 'gemini-4-argon';
   const fallback = run === 'a' && !viaClaude && fallbackModel !== provider.model ? new OpenCodeProvider({ model: fallbackModel }) : null;
   const database = run !== 'c' && process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2 }) : null;
-  if (run !== 'c' && !database) console.warn(`No DATABASE_URL: ${module === 'english' ? 'WordNet' : 'OpenThesaurus'} finds nothing, so more cards route.`);
+  if (run !== 'c' && !database) console.warn(`No DATABASE_URL: ${({ english: 'WordNet', chinese: 'CC-CEDICT' })[module] ?? 'OpenThesaurus'} finds nothing, so more cards route.`);
   const references = run === 'c' ? null : createReferences({ database, cache: process.env.VOCABULARIUM_REFERENCE_CACHE ?? '.data/references' });
   const costs = [meter(provider), ...(fallback ? [meter(fallback)] : [])];
   const spent = () => costs.reduce((sum, each) => sum + each.spent(), 0);
