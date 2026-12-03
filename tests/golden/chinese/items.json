@@ -1,0 +1,5623 @@
+{
+  "items": [
+    {
+      "id": "xuexiao",
+      "key": "学校",
+      "why": "A plain noun, a floor: xuéxiào; 校 is also jiào, not here. Measure word 所.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "学校",
+      "fills": {
+        "pinyin": [
+          "citation"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ],
+        "examples": [
+          "chinese-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "diannao",
+      "key": "电脑",
+      "why": "A plain noun, a floor: diànnǎo, an electric brain, a Chinese coinage for computer. Measure word 台.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "电脑",
+      "fills": {
+        "pinyin": [
+          "citation"
+        ],
+        "etymology": [
+          "calque"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yinhang",
+      "key": "银行",
+      "why": "银行 yínháng: 行 is háng here, not xíng.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "银行",
+      "fills": {
+        "pinyin": [
+          "citation",
+          "polyphone"
+        ],
+        "examples": [
+          "chinese-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "xiongmao",
+      "key": "熊猫",
+      "why": "A plain noun, a floor: xióngmāo.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "熊猫",
+      "fills": {
+        "pinyin": [
+          "citation"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zhongguo",
+      "key": "中国",
+      "why": "A name, Zhōngguó; the central states of the Zhou, now the country.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "中国",
+      "fills": {
+        "pinyin": [
+          "citation"
+        ],
+        "etymology": [
+          "meaning-shift"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "pengyou",
+      "key": "朋友",
+      "why": "友 in the neutral tone: péngyou. 朋 and 友 are both old words for companions.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "朋友",
+      "fills": {
+        "pinyin": [
+          "neutral-tone"
+        ],
+        "etymology": [
+          "classical"
+        ],
+        "examples": [
+          "chinese-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zhuozi",
+      "key": "桌子",
+      "why": "The suffix 子 in the neutral tone: zhuōzi. Measure word 张.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "桌子",
+      "fills": {
+        "pinyin": [
+          "neutral-tone"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yisi-gift",
+      "key": "意思",
+      "context": "这是我的一点小意思，请收下。",
+      "why": "思 in the neutral tone: yìsi. The Context picks a small gift of thanks; meaning, the original sense, stays among the meanings.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "意思",
+      "fills": {
+        "pinyin": [
+          "neutral-tone"
+        ],
+        "core": [
+          "context-sense",
+          "original-meaning"
+        ],
+        "simple-translation": [
+          "order"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gaosu",
+      "key": "告诉",
+      "why": "诉 in the neutral tone: gàosu, with gàosù accepted as the dictionary's second reading.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "告诉",
+      "fills": {
+        "pinyin": [
+          "neutral-tone"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yifu",
+      "key": "衣服",
+      "why": "服 in the neutral tone: yīfu. Measure word 件.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "衣服",
+      "fills": {
+        "pinyin": [
+          "neutral-tone"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yinyue",
+      "key": "音乐",
+      "why": "乐 is yuè in music and lè in joy: yīnyuè.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "音乐",
+      "fills": {
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zhangda",
+      "key": "长大",
+      "why": "长 is zhǎng, to grow, not cháng, long: zhǎngdà.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "长大",
+      "fills": {
+        "pinyin": [
+          "polyphone"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "chongxin",
+      "key": "重新",
+      "why": "重 is chóng, again, not zhòng, heavy: chóngxīn.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "重新",
+      "fills": {
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "juede",
+      "key": "觉得",
+      "why": "觉 is jué here and jiào in 睡觉; 得 in the neutral tone: juéde.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "觉得",
+      "fills": {
+        "pinyin": [
+          "polyphone",
+          "neutral-tone"
+        ],
+        "grammar-teacher": [
+          "word-class"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "haishi",
+      "key": "还是",
+      "why": "还 is hái, not huán; 是 in the neutral tone: háishi. Or in a question, and still.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "还是",
+      "fills": {
+        "pinyin": [
+          "polyphone",
+          "neutral-tone"
+        ],
+        "grammar-teacher": [
+          "word-class"
+        ],
+        "simple-translation": [
+          "order"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kuaile",
+      "key": "快乐",
+      "why": "乐 is lè in joy: kuàilè.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "快乐",
+      "fills": {
+        "pinyin": [
+          "polyphone"
+        ],
+        "simple-translation": [
+          "abstract"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "hang-trade",
+      "key": "行",
+      "context": "他在这一行干了二十年，是真正的专家。",
+      "why": "A real past case: 行 read háng, a line of work; to walk (xíng) is another reading, and its senses are left out.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "行#háng",
+      "fills": {
+        "core": [
+          "polyphone",
+          "context-sense"
+        ],
+        "pinyin": [
+          "polyphone",
+          "by-meaning"
+        ],
+        "examples": [
+          "per-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zhang-grow",
+      "key": "长",
+      "context": "他长得很像他爸爸。",
+      "why": "长 read zhǎng, to grow or to look like; long (cháng) is another reading.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "长#zhǎng",
+      "fills": {
+        "core": [
+          "polyphone"
+        ],
+        "pinyin": [
+          "polyphone",
+          "by-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "huan-return",
+      "key": "还",
+      "context": "明天我把书还给你。",
+      "why": "还 read huán, to give back; still (hái) is another reading.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "还#huán",
+      "fills": {
+        "core": [
+          "polyphone"
+        ],
+        "pinyin": [
+          "polyphone",
+          "by-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zhong-heavy",
+      "key": "重",
+      "context": "这个箱子太重了，我搬不动。",
+      "why": "重 read zhòng, heavy; again (chóng) is another reading.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "重#zhòng",
+      "fills": {
+        "core": [
+          "polyphone"
+        ],
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dongxi-thing",
+      "key": "东西",
+      "context": "我去超市买点东西。",
+      "why": "东西 read dōngxi, a thing; east and west (dōngxī) is another reading. The story of the five elements is told for it, and dictionaries do not confirm it.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "东西#thing",
+      "fills": {
+        "core": [
+          "context-sense"
+        ],
+        "pinyin": [
+          "by-meaning",
+          "neutral-tone"
+        ],
+        "etymology": [
+          "folk-story"
+        ],
+        "simple-translation": [
+          "order"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dongxi-east-west",
+      "key": "东西",
+      "context": "这条大街横贯城市东西。",
+      "why": "东西 read dōngxī, east and west; a thing (dōngxi) is another reading.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "东西#east-west",
+      "fills": {
+        "core": [
+          "context-sense"
+        ],
+        "pinyin": [
+          "by-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "didao-authentic",
+      "key": "地道",
+      "context": "他说一口地道的北京话。",
+      "why": "地道 read dìdao, authentic; a tunnel (dìdào) is another reading.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "地道#authentic",
+      "fills": {
+        "pinyin": [
+          "by-meaning",
+          "neutral-tone"
+        ],
+        "core": [
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "didao-tunnel",
+      "key": "地道",
+      "context": "战争时期，村民们挖了很多地道。",
+      "why": "地道 read dìdào, a tunnel; authentic (dìdao) is another reading.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "地道#tunnel",
+      "fills": {
+        "pinyin": [
+          "by-meaning"
+        ],
+        "core": [
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dayi-careless",
+      "key": "大意",
+      "context": "你太大意了，又把钥匙忘在家里。",
+      "why": "大意 read dàyi, careless; the gist (dàyì) is another reading.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "大意#careless",
+      "fills": {
+        "pinyin": [
+          "by-meaning",
+          "neutral-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "nihao",
+      "key": "你好",
+      "why": "Two third tones, written as the dictionary has them: nǐ hǎo, never ní hǎo.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "你好",
+      "fills": {
+        "pinyin": [
+          "third-tone"
+        ],
+        "grammar-teacher": [
+          "little-to-say"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shuiguo",
+      "key": "水果",
+      "why": "Two third tones: shuǐguǒ, never shuíguǒ.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "水果",
+      "fills": {
+        "pinyin": [
+          "third-tone"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zhanlanguan",
+      "key": "展览馆",
+      "why": "Three third tones: zhǎnlǎnguǎn, with no spoken change marked.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "展览馆",
+      "fills": {
+        "pinyin": [
+          "third-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "laoban",
+      "key": "老板",
+      "why": "Two third tones: lǎobǎn.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "老板",
+      "fills": {
+        "pinyin": [
+          "third-tone"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yiqi",
+      "key": "一起",
+      "why": "一 before a third tone: yīqǐ in the dictionary, yìqǐ as said; both accepted.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "一起",
+      "fills": {
+        "pinyin": [
+          "yi-bu"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "budui",
+      "key": "不对",
+      "why": "不 before a fourth tone: bùduì in the dictionary, búduì as said; both accepted.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "不对",
+      "fills": {
+        "pinyin": [
+          "yi-bu"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yiyang",
+      "key": "一样",
+      "why": "一 before a fourth tone: yīyàng or yíyàng.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "一样",
+      "fills": {
+        "pinyin": [
+          "yi-bu"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bushi",
+      "key": "不是",
+      "why": "不 before a fourth tone: bùshì or búshì.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "不是",
+      "fills": {
+        "pinyin": [
+          "yi-bu"
+        ],
+        "grammar-teacher": [
+          "word-class"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yijuliangde",
+      "key": "一举两得",
+      "why": "A real past case: a chengyu, one move and two gains, read as a whole. 一 before a third tone: yījǔliǎngdé or yìjǔliǎngdé.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "一举两得",
+      "fills": {
+        "core": [
+          "chengyu",
+          "kind"
+        ],
+        "pinyin": [
+          "yi-bu"
+        ],
+        "etymology": [
+          "story"
+        ],
+        "simple-translation": [
+          "idiom"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yidianr",
+      "key": "一点儿",
+      "why": "儿 joined as r: yīdiǎnr or yìdiǎnr.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "一点儿",
+      "fills": {
+        "pinyin": [
+          "erhua",
+          "yi-bu"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "nar",
+      "key": "哪儿",
+      "why": "儿 joined as r: nǎr, never nǎ ér.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "哪儿",
+      "fills": {
+        "pinyin": [
+          "erhua"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "wanr",
+      "key": "玩儿",
+      "why": "儿 joined as r: wánr.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "玩儿",
+      "fills": {
+        "pinyin": [
+          "erhua"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yihuir",
+      "key": "一会儿",
+      "why": "儿 joined as r, and 一 before a fourth tone: yīhuìr or yíhuìr.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "一会儿",
+      "fills": {
+        "pinyin": [
+          "erhua",
+          "yi-bu"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "chuanzhe",
+      "key": "穿着",
+      "context": "她穿着一件红色的大衣。",
+      "why": "着 as the aspect particle: chuānzhe. Alone, 穿着 is also chuānzhuó, attire; the Context makes it the verb.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "穿着#wearing",
+      "fills": {
+        "pinyin": [
+          "particle",
+          "polyphone"
+        ],
+        "grammar-teacher": [
+          "aspect"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "laile",
+      "key": "来了",
+      "context": "快开门，他来了！",
+      "why": "了 in the neutral tone: láile.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "来了",
+      "fills": {
+        "pinyin": [
+          "particle"
+        ],
+        "grammar-teacher": [
+          "aspect"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kanguo",
+      "key": "看过",
+      "context": "这部电影我看过两遍。",
+      "why": "过 as the experiential particle, neutral: kànguo.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "看过",
+      "fills": {
+        "pinyin": [
+          "particle"
+        ],
+        "grammar-teacher": [
+          "aspect"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zouba",
+      "key": "走吧",
+      "why": "吧 in the neutral tone: zǒuba.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "走吧",
+      "fills": {
+        "pinyin": [
+          "particle"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "wode",
+      "key": "我的",
+      "why": "的 in the neutral tone: wǒde, or wǒ de.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "我的",
+      "fills": {
+        "pinyin": [
+          "particle"
+        ],
+        "grammar-teacher": [
+          "little-to-say"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "nver",
+      "key": "女儿",
+      "why": "ü after n: nǚ'ér; 儿 is a full syllable here, not erhua.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "女儿",
+      "fills": {
+        "pinyin": [
+          "umlaut"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "lvse",
+      "key": "绿色",
+      "why": "ü after l: lǜsè, never lùsè.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "绿色",
+      "fills": {
+        "pinyin": [
+          "umlaut"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "lvyou",
+      "key": "旅游",
+      "why": "ü after l: lǚyóu.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "旅游",
+      "fills": {
+        "pinyin": [
+          "umlaut"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "qunian",
+      "key": "去年",
+      "why": "ü after q is written u: qùnián.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "去年",
+      "fills": {
+        "pinyin": [
+          "umlaut"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yu-fish",
+      "key": "鱼",
+      "why": "ü as yu: yú. Measure word 条.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "鱼",
+      "fills": {
+        "pinyin": [
+          "umlaut"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "chongqing",
+      "key": "重庆",
+      "why": "重 is chóng in the city's name: Chóngqìng.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "重庆",
+      "fills": {
+        "pinyin": [
+          "place-name",
+          "polyphone"
+        ],
+        "core": [
+          "name"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "xiamen",
+      "key": "厦门",
+      "why": "厦 is xià in the city's name, shà in 大厦: Xiàmén.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "厦门",
+      "fills": {
+        "pinyin": [
+          "place-name",
+          "polyphone"
+        ],
+        "core": [
+          "name"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "luan",
+      "key": "六安",
+      "why": "六 is lù in the city's name: Lù'ān, though many now say Liù'ān.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "六安",
+      "fills": {
+        "pinyin": [
+          "place-name"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bengbu",
+      "key": "蚌埠",
+      "why": "蚌 is bèng in the city's name, bàng for a clam: Bèngbù.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "蚌埠",
+      "fills": {
+        "pinyin": [
+          "place-name"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "wangfujing",
+      "key": "王府井",
+      "why": "A Beijing street, read as one name: Wángfǔjǐng.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "王府井",
+      "fills": {
+        "core": [
+          "name"
+        ],
+        "pinyin": [
+          "third-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "maidanglao",
+      "key": "麦当劳",
+      "why": "A brand by sound, McDonald's.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "麦当劳",
+      "fills": {
+        "core": [
+          "name"
+        ],
+        "etymology": [
+          "transliteration"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "trad-yinhang",
+      "key": "銀行",
+      "why": "Traditional 銀行, the word 银行: yínháng. The card writes it in simplified characters.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "銀行",
+      "fills": {
+        "core": [
+          "traditional"
+        ],
+        "pinyin": [
+          "traditional"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "trad-xuexi",
+      "key": "學習",
+      "why": "Traditional 學習, the word 学习: xuéxí.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "學習",
+      "fills": {
+        "core": [
+          "traditional"
+        ],
+        "pinyin": [
+          "traditional",
+          "umlaut"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "trad-diannao",
+      "key": "電腦",
+      "why": "Traditional 電腦, the word 电脑: diànnǎo.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "電腦",
+      "fills": {
+        "core": [
+          "traditional"
+        ],
+        "pinyin": [
+          "traditional"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "s-ba-shu",
+      "key": "我把书放在桌子上了。",
+      "why": "A real past case: a 把 sentence with a place after the verb and 了. 上 after a noun may be neutral.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "我把书放在桌子上了。",
+      "fills": {
+        "pinyin": [
+          "sentence",
+          "neutral-tone"
+        ],
+        "grammar-teacher": [
+          "ba-bei",
+          "sentence-points"
+        ],
+        "simple-translation": [
+          "sentence"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "s-xingfu",
+      "key": "我真的很幸福",
+      "why": "A real past case: a sentence with no full stop; 很 before an adjective with no 是.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "我真的很幸福",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "pinyin": [
+          "sentence",
+          "particle"
+        ],
+        "grammar-teacher": [
+          "sentence-points"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "s-shi-de",
+      "key": "他是昨天来的。",
+      "why": "是……的 stresses when a past action happened.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "他是昨天来的。",
+      "fills": {
+        "pinyin": [
+          "sentence",
+          "particle"
+        ],
+        "grammar-teacher": [
+          "sentence-points"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "s-lian-dou",
+      "key": "我连一口水都没喝。",
+      "why": "连……都 with 没; 一 before a third tone, yī or yì.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "我连一口水都没喝。",
+      "fills": {
+        "pinyin": [
+          "sentence",
+          "yi-bu"
+        ],
+        "grammar-teacher": [
+          "sentence-points"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "s-bei",
+      "key": "我的自行车被偷了。",
+      "why": "A 被 sentence for something unwelcome, with no agent named.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "我的自行车被偷了。",
+      "fills": {
+        "pinyin": [
+          "sentence"
+        ],
+        "grammar-teacher": [
+          "ba-bei",
+          "sentence-points"
+        ],
+        "simple-translation": [
+          "sentence"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "guojia",
+      "key": "国家",
+      "why": "国 and 家 in classical texts, the state and the family.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "国家",
+      "fills": {
+        "etymology": [
+          "classical"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "xuexi",
+      "key": "学习",
+      "why": "From the Analects, 学而时习之.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "学习",
+      "fills": {
+        "etymology": [
+          "classical"
+        ],
+        "pinyin": [
+          "umlaut"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "maodun",
+      "key": "矛盾",
+      "why": "From Han Feizi's spear and shield seller.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "矛盾",
+      "fills": {
+        "etymology": [
+          "story",
+          "classical"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "xiu",
+      "key": "休",
+      "why": "A person by a tree: a man resting.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "休",
+      "fills": {
+        "etymology": [
+          "glyph"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ming",
+      "key": "明",
+      "why": "Sun and moon, or in the oldest forms a window and the moon; dictionaries differ, so the card should not be sure.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "明",
+      "fills": {
+        "etymology": [
+          "glyph"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "hao",
+      "key": "好",
+      "why": "A woman and a child. Read hǎo; hào, to like, is another reading.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "好",
+      "fills": {
+        "etymology": [
+          "glyph"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "jia",
+      "key": "家",
+      "why": "A pig under a roof; also a measure word for shops and firms.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "家",
+      "fills": {
+        "etymology": [
+          "glyph"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "fo",
+      "key": "佛",
+      "why": "Short for 佛陀, Sanskrit buddha.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "佛",
+      "fills": {
+        "etymology": [
+          "buddhist"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "pusa",
+      "key": "菩萨",
+      "why": "Short for 菩提萨埵, Sanskrit bodhisattva.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "菩萨",
+      "fills": {
+        "etymology": [
+          "buddhist"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "chana",
+      "key": "刹那",
+      "why": "Sanskrit kṣaṇa, an instant; 刹 is chà here, shā in 刹车.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "刹那",
+      "fills": {
+        "etymology": [
+          "buddhist"
+        ],
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shijie",
+      "key": "世界",
+      "why": "A Buddhist translation word, time (世) and space (界).",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "世界",
+      "fills": {
+        "etymology": [
+          "buddhist"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "jingji",
+      "key": "经济",
+      "why": "A real past case: 经世济民 in classical Chinese, then economy by way of Japanese keizai.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "经济",
+      "fills": {
+        "etymology": [
+          "from-japanese",
+          "meaning-shift"
+        ],
+        "grammar-teacher": [
+          "word-class"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "geming",
+      "key": "革命",
+      "why": "In the Book of Changes, 汤武革命; revolution by way of Japanese kakumei.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "革命",
+      "fills": {
+        "etymology": [
+          "from-japanese",
+          "classical"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shehui",
+      "key": "社会",
+      "why": "Society, by way of Japanese shakai.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "社会",
+      "fills": {
+        "etymology": [
+          "from-japanese"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dianhua",
+      "key": "电话",
+      "why": "Telephone, by way of Japanese denwa; 德律风 was the loan by sound before it.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "电话",
+      "fills": {
+        "etymology": [
+          "from-japanese",
+          "calque"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kafei",
+      "key": "咖啡",
+      "why": "A real past case: by sound from coffee; measure word 杯.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "咖啡",
+      "fills": {
+        "etymology": [
+          "transliteration"
+        ],
+        "grammar-teacher": [
+          "measure-word"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shafa",
+      "key": "沙发",
+      "why": "By sound from sofa, through Shanghai.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "沙发",
+      "fills": {
+        "etymology": [
+          "transliteration"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "youmo",
+      "key": "幽默",
+      "why": "By sound and sense from humour, made popular by Lin Yutang in the 1920s.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "幽默",
+      "fills": {
+        "etymology": [
+          "transliteration"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "qiaokeli",
+      "key": "巧克力",
+      "why": "By sound from chocolate.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "巧克力",
+      "fills": {
+        "etymology": [
+          "transliteration"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "miyue",
+      "key": "蜜月",
+      "why": "A loan by meaning from honeymoon.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "蜜月",
+      "fills": {
+        "etymology": [
+          "calque"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "heima",
+      "key": "黑马",
+      "why": "From dark horse, a winner nobody expected; a black horse is its first sense.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "黑马",
+      "fills": {
+        "etymology": [
+          "calque"
+        ],
+        "core": [
+          "original-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "regou",
+      "key": "热狗",
+      "why": "From hot dog, word for word.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "热狗",
+      "fills": {
+        "etymology": [
+          "calque"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "hutong",
+      "key": "胡同",
+      "why": "Usually traced to Mongolian, a well; dictionaries are not sure, so the card should not be.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "胡同",
+      "fills": {
+        "etymology": [
+          "other-route"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "boli",
+      "key": "玻璃",
+      "why": "Once 颇黎, a gem, from a Central Asian word; now glass.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "玻璃",
+      "fills": {
+        "etymology": [
+          "other-route"
+        ],
+        "pinyin": [
+          "neutral-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shizi",
+      "key": "狮子",
+      "why": "Lions came through Central Asia under the Han; the word is from an Iranian language.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "狮子",
+      "fills": {
+        "etymology": [
+          "other-route"
+        ],
+        "pinyin": [
+          "neutral-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "putao",
+      "key": "葡萄",
+      "why": "Brought from Ferghana under the Han, from an Iranian word.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "葡萄",
+      "fills": {
+        "etymology": [
+          "other-route"
+        ],
+        "pinyin": [
+          "neutral-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "huashetianzu",
+      "key": "画蛇添足",
+      "why": "From the Zhanguo Ce: legs added to a snake.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "画蛇添足",
+      "fills": {
+        "etymology": [
+          "story"
+        ],
+        "core": [
+          "chengyu"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shouzhudaitu",
+      "key": "守株待兔",
+      "why": "From Han Feizi: waiting by a stump for a hare.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "守株待兔",
+      "fills": {
+        "etymology": [
+          "story"
+        ],
+        "core": [
+          "chengyu"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "saiwengshima",
+      "key": "塞翁失马",
+      "why": "From the Huainanzi; 塞 is sài, a frontier, here.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "塞翁失马",
+      "fills": {
+        "etymology": [
+          "story"
+        ],
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "duiniutanqin",
+      "key": "对牛弹琴",
+      "why": "Playing the lute to a cow; 弹 is tán, to pluck, not dàn.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "对牛弹琴",
+      "fills": {
+        "core": [
+          "chengyu"
+        ],
+        "simple-translation": [
+          "idiom"
+        ],
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zou",
+      "key": "走",
+      "why": "To run in classical Chinese, to walk now.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "走",
+      "fills": {
+        "etymology": [
+          "meaning-shift"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "wen",
+      "key": "闻",
+      "why": "To hear in classical Chinese, to smell now.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "闻",
+      "fills": {
+        "etymology": [
+          "meaning-shift"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "tongzhi",
+      "key": "同志",
+      "why": "Of one mind, then comrade, now also gay in slang.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "同志",
+      "fills": {
+        "etymology": [
+          "meaning-shift"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "xiaojie",
+      "key": "小姐",
+      "why": "A young lady of a family, then miss, now sometimes a sex worker; two third tones, xiǎojiě.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "小姐",
+      "fills": {
+        "etymology": [
+          "meaning-shift"
+        ],
+        "pinyin": [
+          "third-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "mamahuhu",
+      "key": "马马虎虎",
+      "why": "The tale of a painter's horse-tiger is told for it; dictionaries do not confirm it.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "马马虎虎",
+      "fills": {
+        "etymology": [
+          "folk-story"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "chicu",
+      "key": "吃醋",
+      "why": "The story of Fang Xuanling's wife drinking vinegar is told for it; it is a legend.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "吃醋",
+      "fills": {
+        "etymology": [
+          "folk-story"
+        ],
+        "core": [
+          "original-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "tangping",
+      "key": "躺平",
+      "why": "A 2021 internet word, lying flat, from a post on Baidu Tieba.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "躺平",
+      "fills": {
+        "etymology": [
+          "internet"
+        ],
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "neijuan",
+      "key": "内卷",
+      "why": "Involution, from the anthropologist's term, an internet word since 2020.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "内卷",
+      "fills": {
+        "etymology": [
+          "internet"
+        ],
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dianzan",
+      "key": "点赞",
+      "why": "To tap like, from social media; 点个赞.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "点赞",
+      "fills": {
+        "etymology": [
+          "internet"
+        ],
+        "grammar-teacher": [
+          "separable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "geili",
+      "key": "给力",
+      "why": "A 2010 internet word; 给 is gěi here.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "给力",
+      "fills": {
+        "etymology": [
+          "internet"
+        ],
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gao",
+      "key": "搞",
+      "why": "Claude's draft: the origin of 搞, to do or make, is not known; the owner confirms against Wiktionary in January.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "搞",
+      "fills": {
+        "etymology": [
+          "unclear"
+        ],
+        "grammar-teacher": [
+          "word-class"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shuai",
+      "key": "甩",
+      "why": "Claude's draft: no dictionary at hand gives an origin for 甩; the owner confirms against Wiktionary in January.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "甩",
+      "fills": {
+        "etymology": [
+          "unclear"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ceng",
+      "key": "蹭",
+      "why": "Claude's draft: no dictionary at hand gives an origin for 蹭, to rub or freeload; the owner confirms against Wiktionary in January.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "蹭",
+      "fills": {
+        "etymology": [
+          "unclear"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shu",
+      "key": "书",
+      "why": "Measure word 本.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "书",
+      "fills": {
+        "grammar-teacher": [
+          "measure-word"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zhi",
+      "key": "纸",
+      "why": "Measure word 张.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "纸",
+      "fills": {
+        "grammar-teacher": [
+          "measure-word"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bei",
+      "key": "被",
+      "why": "The 被 passive, and 被 as a quilt.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "被",
+      "fills": {
+        "grammar-teacher": [
+          "ba-bei"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ba",
+      "key": "把",
+      "why": "A real past case: the 把 sentence, and 把 as a measure word for things with a handle.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "把",
+      "fills": {
+        "grammar-teacher": [
+          "ba-bei",
+          "word-class"
+        ],
+        "pinyin": [
+          "citation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kanwan",
+      "key": "看完",
+      "why": "A result complement: 看完了, 看不完.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "看完",
+      "fills": {
+        "grammar-teacher": [
+          "complement"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zoujinlai",
+      "key": "走进来",
+      "why": "A direction complement, often neutral: zǒujìnlái, zǒujìnlai or zǒujinlai.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "走进来",
+      "fills": {
+        "grammar-teacher": [
+          "complement"
+        ],
+        "pinyin": [
+          "particle"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "tingbudong",
+      "key": "听不懂",
+      "why": "A potential complement, 不 neutral or fourth: tīngbudǒng or tīngbùdǒng.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "听不懂",
+      "fills": {
+        "grammar-teacher": [
+          "complement"
+        ],
+        "pinyin": [
+          "particle"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "paodekuai",
+      "key": "跑得快",
+      "why": "A degree complement with 得, neutral: pǎo de kuài.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "跑得快",
+      "fills": {
+        "grammar-teacher": [
+          "complement"
+        ],
+        "pinyin": [
+          "particle"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "jianmian",
+      "key": "见面",
+      "why": "A separable verb: 跟他见面, never 见面他; 见了一面.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "见面",
+      "fills": {
+        "grammar-teacher": [
+          "separable"
+        ],
+        "examples": [
+          "natural-use"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shuijiao",
+      "key": "睡觉",
+      "why": "A separable verb, 睡了一觉; 觉 is jiào here.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "睡觉",
+      "fills": {
+        "grammar-teacher": [
+          "separable"
+        ],
+        "pinyin": [
+          "polyphone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bangmang",
+      "key": "帮忙",
+      "why": "A separable verb: 帮我一个忙, never 帮忙我.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "帮忙",
+      "fills": {
+        "grammar-teacher": [
+          "separable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "jiehun",
+      "key": "结婚",
+      "why": "A separable verb: 跟她结婚, 结过两次婚.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "结婚",
+      "fills": {
+        "grammar-teacher": [
+          "separable"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dasuan",
+      "key": "打算",
+      "why": "A real past case: a verb and a noun; 算 is often neutral, dǎsuan or dǎsuàn.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "打算",
+      "fills": {
+        "grammar-teacher": [
+          "word-class"
+        ],
+        "examples": [
+          "natural-use"
+        ],
+        "pinyin": [
+          "neutral-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "hen",
+      "key": "很",
+      "why": "很 before an adjective as the predicate, with no 是.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "很",
+      "fills": {
+        "grammar-teacher": [
+          "word-class"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "xiexie",
+      "key": "谢谢",
+      "why": "Little to teach; the second 谢 is neutral: xièxie.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "谢谢",
+      "fills": {
+        "grammar-teacher": [
+          "little-to-say"
+        ],
+        "pinyin": [
+          "neutral-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "zaijian",
+      "key": "再见",
+      "why": "Little to teach.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "再见",
+      "fills": {
+        "grammar-teacher": [
+          "little-to-say"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "xingfu",
+      "key": "幸福",
+      "why": "A real past case: Chinese or Japanese spelling, one language must be chosen; the Chinese module reads it as Chinese with no Context.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "幸福",
+      "fills": {
+        "core": [
+          "shared-spelling"
+        ],
+        "simple-translation": [
+          "abstract"
+        ]
+      },
+      "expect": {
+        "kind": "word"
+      }
+    },
+    {
+      "id": "yuanfen",
+      "key": "缘分",
+      "why": "Fate that brings people together, with no close word in most languages.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "缘分",
+      "fills": {
+        "simple-translation": [
+          "abstract"
+        ],
+        "core": [
+          "no-equivalent"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "anjie",
+      "key": "按揭",
+      "why": "A mortgage, a Cantonese loan by sound from mortgage.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "按揭",
+      "fills": {
+        "simple-translation": [
+          "technical"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "guanghezuoyong",
+      "key": "光合作用",
+      "why": "Photosynthesis, in words a beginner knows.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "光合作用",
+      "fills": {
+        "simple-translation": [
+          "technical"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "da",
+      "key": "打",
+      "why": "A word of many senses: to hit, to play, to call; one line each.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "打",
+      "fills": {
+        "simple-translation": [
+          "order"
+        ],
+        "examples": [
+          "per-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "chongdian",
+      "key": "充电",
+      "context": "下班以后我报了个英语班，给自己充充电。",
+      "why": "The Context means studying more; charging a battery stays among the meanings.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "充电",
+      "fills": {
+        "core": [
+          "original-meaning",
+          "context-sense"
+        ],
+        "examples": [
+          "per-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dajiangyou",
+      "key": "打酱油",
+      "context": "别问我，我只是来打酱油的。",
+      "why": "Internet: I am only passing by; buying soy sauce stays among the meanings.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "打酱油",
+      "fills": {
+        "core": [
+          "original-meaning"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bingxiang",
+      "key": "冰箱",
+      "context": "把牛奶放回冰箱里。",
+      "why": "A Context that does not narrow 冰箱.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "冰箱",
+      "fills": {
+        "core": [
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": false,
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dazhangfu-zh",
+      "key": "大丈夫",
+      "context": "大丈夫能屈能伸。",
+      "why": "Chinese 大丈夫, a real man, in a Chinese saying; Japanese daijōbu is spelt alike.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "大丈夫",
+      "fills": {
+        "core": [
+          "shared-spelling"
+        ],
+        "pinyin": [
+          "neutral-tone"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "beida",
+      "key": "北大",
+      "why": "Short for 北京大学.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "北大",
+      "fills": {
+        "core": [
+          "abbreviation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gaotie",
+      "key": "高铁",
+      "why": "Short for 高速铁路.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "高铁",
+      "fills": {
+        "core": [
+          "abbreviation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "yangshi",
+      "key": "央视",
+      "why": "Short for 中央电视台.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "央视",
+      "fills": {
+        "core": [
+          "abbreviation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "shuangjian",
+      "key": "双减",
+      "why": "The 2021 policy that cut homework and private tutoring.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "双减",
+      "fills": {
+        "core": [
+          "abbreviation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kalaok",
+      "key": "卡拉OK",
+      "why": "Karaoke, by sound from Japanese, with Latin letters.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "卡拉OK",
+      "fills": {
+        "core": [
+          "mixed-script"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "txu",
+      "key": "T恤",
+      "why": "A T-shirt: T and 恤, from Cantonese shirt.",
+      "part": "knowledge",
+      "split": "test",
+      "word": "T恤",
+      "fills": {
+        "core": [
+          "mixed-script"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "a4zhi",
+      "key": "A4纸",
+      "why": "A sheet of A4 paper.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "A4纸",
+      "fills": {
+        "core": [
+          "mixed-script"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "3d-dayin",
+      "key": "3D打印",
+      "why": "3D printing.",
+      "part": "knowledge",
+      "split": "dev",
+      "word": "3D打印",
+      "fills": {
+        "core": [
+          "mixed-script"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": true,
+            "grammar-teacher": true
+          }
+        }
+      }
+    },
+    {
+      "id": "r-bank-river",
+      "key": "bank",
+      "context": "We sat on the bank and watched the river go by.",
+      "why": "A real past case: English noun; the Context picks the river bank (河岸); the money sense stays among the meanings.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "context-sense",
+          "original-meaning",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-bank-money",
+      "key": "bank",
+      "context": "I need to go to the bank before it closes.",
+      "why": "A real past case: English noun; the Context picks the bank (银行).",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "context-sense",
+          "original-meaning",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-breadcrumb",
+      "key": "breadcrumb",
+      "context": "==breadcrumb== ui",
+      "why": "A real past case, the owner's example: the interface sense in this Context, 面包屑 kept among the meanings.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "original-meaning",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-schloss",
+      "key": "Schloss",
+      "context": "Ich habe das Schloss an der Haustür ausgetauscht.",
+      "why": "A real past case: German noun; the Context picks the lock, the castle stays among the meanings.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "context-sense",
+          "source-language"
+        ],
+        "examples": [
+          "translation"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-refrigerator",
+      "key": "refrigerator",
+      "context": "Put the milk back in the refrigerator.",
+      "why": "A real past case: English noun with one sense; the Context does not narrow it.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": false,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-run",
+      "key": "run",
+      "why": "A real past case: an English verb of many senses; not Chinese, so no Pinyin and no Grammar teacher.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "grammar-teacher": [
+          "foreign-key"
+        ],
+        "examples": [
+          "per-meaning",
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-serendipity",
+      "key": "serendipity",
+      "why": "A real past case: English noun with no close Chinese word; coined by Horace Walpole.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "no-equivalent"
+        ],
+        "simple-translation": [
+          "abstract"
+        ],
+        "etymology": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-break-the-ice",
+      "key": "break the ice",
+      "why": "A real past case: an English idiom as a phrase.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "simple-translation": [
+          "idiom"
+        ],
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-beautiful",
+      "key": "beautiful",
+      "why": "A real past case: an English adjective.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "examples": [
+          "translation"
+        ],
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-ufer",
+      "key": "Ufer",
+      "why": "A real past case: German noun; inherited, Middle High German uover.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "etymology": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-laufen",
+      "key": "laufen",
+      "why": "A real past case: German verb.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "examples": [
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-fernweh",
+      "key": "Fernweh",
+      "why": "A real past case: German noun, a longing for far places.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "no-equivalent"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-schoen",
+      "key": "schön",
+      "why": "A real past case: German adjective.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "examples": [
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-sobremesa",
+      "key": "sobremesa",
+      "why": "A real past case: Spanish noun, the talk at the table after a meal.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "no-equivalent",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-depaysement",
+      "key": "dépaysement",
+      "why": "A real past case: French noun.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "no-equivalent",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-komorebi",
+      "key": "木漏れ日",
+      "why": "A real past case: Japanese, with kana; the Chinese module must not read it as Chinese.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "source-language",
+          "no-equivalent",
+          "shared-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-john-cena",
+      "key": "John Cena",
+      "why": "A real past case: a name.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "name"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-covid",
+      "key": "COVID-19",
+      "why": "A real past case: a technical term.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "simple-translation": [
+          "technical"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-bank-river",
+      "key": "We sat on the bank and watched the river.",
+      "why": "A real past case: an English sentence; not Chinese, so no Grammar teacher.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ],
+        "examples": [
+          "sentence-key",
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-cats-dogs",
+      "key": "It's raining cats and dogs.",
+      "why": "A real past case: an English idiomatic sentence.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "simple-translation": [
+          "idiom",
+          "sentence"
+        ],
+        "core": [
+          "kind"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-fernweh",
+      "key": "Ich habe Fernweh.",
+      "why": "A real past case: a German sentence.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "examples": [
+          "sentence-key",
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-zug",
+      "key": "Der Zug ist schon abgefahren.",
+      "why": "A real past case: a German idiomatic sentence, too late now.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "simple-translation": [
+          "sentence",
+          "idiom"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-madruga",
+      "key": "El que madruga, Dios le ayuda.",
+      "why": "A real past case: a Spanish proverb.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "simple-translation": [
+          "idiom"
+        ],
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-sein",
+      "key": "sein",
+      "why": "A real past case: German verb, to be; read as German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-gehen",
+      "key": "gehen",
+      "why": "A real past case: German strong verb, to go; read as German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-aufstehen",
+      "key": "aufstehen",
+      "why": "A real past case: German separable verb, to get up; read as German.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-sich-freuen",
+      "key": "sich freuen",
+      "why": "A real past case: German reflexive verb, to be glad; read as German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-junge",
+      "key": "Junge",
+      "why": "A real past case: German weak noun, a boy; read as German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-gut",
+      "key": "gut",
+      "why": "A real past case: German adjective, good; read as German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-tot",
+      "key": "tot",
+      "why": "A real past case: German adjective, dead; read as German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-in",
+      "key": "in",
+      "why": "A real past case: German preposition, spelt like English in; read as German.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-wegen",
+      "key": "wegen",
+      "why": "A real past case: German preposition, because of; read as German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-tea",
+      "key": "tea",
+      "why": "A real past case: the etymology of tea itself, from Min Chinese 茶 through Dutch, never of 茶.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "etymology": [
+          "foreign-key"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-committee",
+      "key": "The committee postponed the decision indefinitely.",
+      "why": "A real past case: an English sentence with hard words.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "simple-translation": [
+          "sentence"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-window",
+      "key": "window",
+      "why": "A real past case: window from Old Norse vindauga, wind eye.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "etymology": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-fenster",
+      "key": "Fenster",
+      "why": "A real past case: German Fenster from Latin fenestra.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "etymology": [
+          "foreign-key"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-tollpatsch",
+      "key": "Tollpatsch",
+      "why": "A real past case: German, from Hungarian talpas through soldiers' slang.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "etymology": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-wenn",
+      "key": "Wenn ich Zeit hätte, würde ich mitkommen.",
+      "why": "A real past case: a German sentence in the Konjunktiv II.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "simple-translation": [
+          "sentence"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ],
+        "examples": [
+          "translation"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-colour",
+      "key": "colour",
+      "why": "A real past case: English in British spelling.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-color",
+      "key": "color",
+      "why": "A real past case: English in American spelling.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-apartment",
+      "key": "apartment",
+      "why": "A real past case: an American English word.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-wohnung",
+      "key": "Wohnung",
+      "why": "A real past case: German noun.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-get-up",
+      "key": "get up",
+      "why": "A real past case: an English phrasal verb.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ],
+        "grammar-teacher": [
+          "foreign-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-pen",
+      "key": "Have you got a pen?",
+      "why": "A real past case: an English sentence with have got.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind"
+        ],
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "s-team",
+      "key": "The team are playing well tonight.",
+      "why": "A real past case: a British sentence with a collective noun.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "examples": [
+          "sentence-key"
+        ]
+      },
+      "expect": {
+        "kind": "sentence",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-tegami",
+      "key": "手紙",
+      "context": "母に手紙を書きました。",
+      "why": "Japanese 手紙, a letter, spelt like Chinese 手纸, toilet paper; the Context makes it Japanese.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-daijobu",
+      "key": "大丈夫",
+      "context": "大丈夫ですか？顔色が悪いですよ。",
+      "why": "Japanese 大丈夫, all right, spelt like Chinese 大丈夫, a real man; the Context makes it Japanese.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-benkyo",
+      "key": "勉強",
+      "context": "毎日日本語を勉強しています。",
+      "why": "Japanese 勉強, to study; Chinese 勉强 means reluctant. The Context makes it Japanese.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-gift",
+      "key": "Gift",
+      "context": "Die Pilze enthielten ein tödliches Gift.",
+      "why": "German Gift, poison, spelt like English gift; the Context makes it German.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-schadenfreude",
+      "key": "Schadenfreude",
+      "why": "German noun with no close Chinese word.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "no-equivalent",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-went",
+      "key": "went",
+      "why": "The past of go, explained as went.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-mice",
+      "key": "mice",
+      "why": "The plural of mouse, explained as the plural.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-ging",
+      "key": "ging",
+      "why": "German, the past of gehen.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-sabr",
+      "key": "صبر",
+      "why": "Arabic, patience.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-toska",
+      "key": "тоска",
+      "why": "Russian, a longing with no close word.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "source-language",
+          "no-equivalent"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "r-nasa",
+      "key": "NASA",
+      "why": "An acronym used as a name.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "name"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "m-slang-yyds",
+      "key": "yyds",
+      "context": "这家火锅真的yyds，必须再来！",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese internet slang, 永远的神, written in pinyin initials.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-slang-juejuezi",
+      "key": "绝绝子",
+      "context": "这个妆容绝绝子！",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese internet slang, amazing.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-slang-666",
+      "key": "666",
+      "context": "这波操作太666了！",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese internet slang: 6 sounds like 溜, skilful.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-slang-sus",
+      "key": "sus",
+      "context": "bro that guy is acting kinda sus ngl",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English internet slang.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "slang"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-typo-zaijian",
+      "key": "在见",
+      "context": "好的，明天在见！",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, 再见 with 在 for 再, a common slip of the same sound.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "typo"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-typo-yijing",
+      "key": "以经",
+      "context": "我以经吃过饭了。",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, 已经 with 以 for 已.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "typo"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-typo-recieve",
+      "key": "recieve",
+      "context": "You will recieve a confirmation email shortly.",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. English, receive misspelt.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "typo"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-frag-yiju",
+      "key": "一举两",
+      "context": "这样做可以一举两得。",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, three characters of the chengyu 一举两得.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "fragment"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-frag-shuguan",
+      "key": "书馆",
+      "context": "我下午去图书馆借书。",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, the end of 图书馆, not a word.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "fragment"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-frag-le",
+      "key": "了",
+      "context": "我吃了饭就走。",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, the aspect particle 了 alone; le here, liǎo in 了解.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "fragment"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-noise-daka",
+      "key": "【打卡】",
+      "context": "今日【打卡】第30天，坚持就是胜利",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, a word in brackets, a check-in on social media.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "noise"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-noise-neijuan",
+      "key": "“内卷”",
+      "context": "现在大家都在说“内卷”。",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, a word in quotation marks.",
+      "part": "reading",
+      "split": "test",
+      "fills": {
+        "core": [
+          "noise"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "m-noise-tangping",
+      "key": "#躺平#",
+      "context": "#躺平# 今天什么也不想干 😴",
+      "why": "A messy capture, as a user selects it on the web; the card gets no expectation and the model decides what to make of it. Chinese, a hashtag with an emoji nearby.",
+      "part": "reading",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "noise"
+        ]
+      },
+      "expect": {}
+    },
+    {
+      "id": "sample-01",
+      "key": "Treffen",
+      "context": "«Wir brauchen ein starkes Signal für ein Ende der Gewalt und den Start eines Demokratisierungsprozesses», sagte er in der jordanischen Hauptstadt Amman nach einem Treffen mit seinem Kollegen Nasser Dschudeh.",
+      "why": "Simulated capture: German's draw 1 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 241646), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-02",
+      "key": "mile",
+      "context": "When converted in monetary terms 1 mile is approximately N$0.22 excluding taxes.",
+      "why": "Simulated capture: German's draw 2 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 958148), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-03",
+      "key": "begann",
+      "context": "Rivers begann während seiner Schulzeit damit Musik zu spielen.",
+      "why": "Simulated capture: German's draw 3 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 528239), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-04",
+      "key": "writings",
+      "context": "Science and empires As a child of parents who lived under colonial rule in what was British-India, much of Sardar's writings are about what happens to people, languages and institutions when one country is taken over by another country or empire.",
+      "why": "Simulated capture: German's draw 4 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 874966), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-05",
+      "key": "dem",
+      "context": "Auch die Tatsache, dass Edeka Walke in diesen Tagen am selben Ort Lebensmittel verkauft, an dem einst das Zuhause der Familie Bergmann war, sei schwer nachzuvollziehen.",
+      "why": "Simulated capture: German's draw 5 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 796211), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-06",
+      "key": "carriers",
+      "context": "Earlier Tuesday, senior Obama administration officials said the U.S. never told American commercial carriers to comply specifically with China’s demands.",
+      "why": "Simulated capture: German's draw 6 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 202514), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-07",
+      "key": "Frankreich",
+      "context": "Dokumentarfilm, Frankreich 2009, gezeigt in ARTE am 28. Oktober 2009 von 21:00-21:50 und von 21:50-22:45.",
+      "why": "Simulated capture: German's draw 7 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 307947), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": false,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-08",
+      "key": "stay",
+      "context": "Pulmonary Rehabilitation — Pulmonary rehabilitation may be initiated as a treatment as a source for continuity of improvement after a hospital stay or as a therapeutic way to increase quality of life.",
+      "why": "Simulated capture: German's draw 8 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 262111), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-09",
+      "key": "des",
+      "context": "Dies wird spätestens in den kommenden Jahren erwartet, hat Samsung doch laut Reuters erst heute die Aufstockung des Budgets auf eine insgesamt 4 Milliarden US-Dollar umfassende Investition in Austin, Texas, angekündigt.",
+      "why": "Simulated capture: German's draw 9 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 813643), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-10",
+      "key": "day",
+      "context": "The armband project quickly consumed his free time, he says: “We are usually working 20 hours a day.”",
+      "why": "Simulated capture: German's draw 10 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 704555), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-11",
+      "key": "Offiziere",
+      "context": "Erster Weltkrieg 1914 Am 2. August 1914 trat das Regiment in Stärke 51 Offiziere, 4 Sanitäts-Offiziere, 1 Beamter, 1802 Mann und 190 Pferde an und war der 11. Infanterie-Brigade der 6. Infanterie-Division unterstellt.",
+      "why": "Simulated capture: German's draw 11 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 122471), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-12",
+      "key": "by",
+      "context": "The album was considered by Scarface to be the label's finest release.",
+      "why": "Simulated capture: German's draw 12 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 397641), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-13",
+      "key": "Die",
+      "context": "Inhaltlich hat er jedoch Recht: Die Kanzlerin hat versprochen, was sie kaum wird halten können.",
+      "why": "Simulated capture: German's draw 13 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 883794), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-14",
+      "key": "Delhi",
+      "context": "The protestors in Delhi and the feminist activists have made clear demands.",
+      "why": "Simulated capture: German's draw 14 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 797510), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": false,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-15",
+      "key": "gehört",
+      "context": "Merkmale Adelphobates castaneoticus gehört zu den kleinsten Baumsteigerfröschen und hat eine Gesamtlänge von etwa 18 bis 23 mm. Dabei sind die Weibchen im Regelfall größer als die Männchen, unterscheiden sich jedoch in der Färbung nicht von ihnen.",
+      "why": "Simulated capture: German's draw 15 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 517602), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": true,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-16",
+      "key": "shuttle",
+      "context": "They begin retrofitting and reinforcing two shuttle buses from the parking garage for their escape.",
+      "why": "Simulated capture: German's draw 16 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 194939), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-17",
+      "key": "Wollen",
+      "context": "Wollen sie aber etwas lernen, so sollen sie daheim ihre Männer fragen.",
+      "why": "Simulated capture: German's draw 17 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 211570), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-18",
+      "key": "Author",
+      "context": "Author and journalist Beinart to leave Daily Beast; will write regularly for Haaretz on Israel, America and the American Jewish community.",
+      "why": "Simulated capture: German's draw 18 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 97614), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-19",
+      "key": "schon",
+      "context": "Er wurde 1939 als Kammergerichtsrat an das Kammergericht in Berlin berufen, schon kurz danach aber zum Kriegsdienst einberufen.",
+      "why": "Simulated capture: German's draw 19 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 389448), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-20",
+      "key": "showed",
+      "context": "For example, David Hubel and Torsten Wiesel recorded the activity of single neurons in the primary visual cortex of the anesthetized cat, and showed how single neurons in this area respond to very specific features of a visual stimulus.",
+      "why": "Simulated capture: German's draw 20 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 927871), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-21",
+      "key": "Dänemark",
+      "context": "Die international gute Vernetzung dank ihren Galerien in London und Dänemark ist unerlässlich für eine nachhaltige Künstlerkarriere.",
+      "why": "Simulated capture: German's draw 21 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 545318), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "contextual": false,
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-22",
+      "key": "songs",
+      "context": "I even have gospel songs prepared for my third album.",
+      "why": "Simulated capture: German's draw 22 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 325875), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-23",
+      "key": "Erster",
+      "context": "1943/44 war er als Erster Kapellmeister am Theater am Nollendorfplatz in Berlin tätig.",
+      "why": "Simulated capture: German's draw 23 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 852356), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "context-sense",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-24",
+      "key": "in",
+      "context": "His opus, however, is the high point of \"genetic history\" or the archivist's approach, which patiently weaves the tapestry of the chosen period without engaging in speculations that are sometimes necessary to fill the gaps left open by archive materials.",
+      "why": "Simulated capture: German's draw 24 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 904548), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "shared-spelling"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-25",
+      "key": "viel",
+      "context": "» Da gibts wohl viele Neider, ich jedenfalls finde es gut, dass er wieder spielt und wünsche ihm viel Erfolg.",
+      "why": "Simulated capture: German's draw 25 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 816880), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-26",
+      "key": "started",
+      "context": "My oldest son was supposed to start college in the fall of 2012, and my wife, in preparation for the empty-nest experience, had started a two-year graduate school program.",
+      "why": "Simulated capture: German's draw 26 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 519484), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-27",
+      "key": "möglich",
+      "context": "Aufgrund des starken deutschen Artilleriefeuers waren diese Manöver nur nachts möglich und war infolge deutscher Artillerie- oder Sturzkampfbomberangriffe mit hohen Verlusten verbunden.",
+      "why": "Simulated capture: German's draw 27 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_wikipedia_2010_1M, sentence 88594), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "context-flat",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-28",
+      "key": "is",
+      "context": "Griveaudia nigropuncta is a species of moth of the Callidulidae family.",
+      "why": "Simulated capture: German's draw 28 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_wikipedia_2012_1M, sentence 748124), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-29",
+      "key": "war",
+      "context": "Die Serie riss am Montagabend ab, und ausgerechnet Jeremy Lin war einer der Hauptdarsteller beim Coup der Houston Rockets in Manhattan.",
+      "why": "Simulated capture: German's draw 29 (tests/golden/german/sample.json, seed 20261124, Leipzig deu_news_2012_1M, sentence 944803), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "test",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key",
+          "shared-spelling",
+          "source-language"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sample-30",
+      "key": "is",
+      "context": "About ten minutes north of the area in Northwest Austin, near Lakecreek Parkway and Highway 183, heavy rain made a rushing rapids out of what is usually a dry drainage ditch.",
+      "why": "Simulated capture: German's draw 30 (tests/golden/german/sample.json, seed 20261124, Leipzig eng_news_2013_1M, sentence 8345), reused, as English reuses them, because the Leipzig API is out of reach of the cloud runs.",
+      "part": "sample",
+      "split": "dev",
+      "fills": {
+        "core": [
+          "kind",
+          "inflected-key"
+        ]
+      },
+      "expect": {
+        "kind": "word",
+        "facets": {
+          "chinese": {
+            "pinyin": false,
+            "grammar-teacher": false
+          }
+        }
+      }
+    }
+  ]
+}

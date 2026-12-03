@@ -1,0 +1,1433 @@
+{
+  "words": {
+    "学校": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "xuéxiào"
+          ]
+        }
+      ]
+    },
+    "电脑": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "diànnǎo"
+          ]
+        }
+      ]
+    },
+    "银行": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yínháng"
+          ]
+        }
+      ]
+    },
+    "熊猫": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "xióngmāo"
+          ]
+        }
+      ]
+    },
+    "中国": {
+      "pos": "name",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "Zhōngguó"
+          ]
+        }
+      ]
+    },
+    "朋友": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "péngyou"
+          ]
+        }
+      ]
+    },
+    "桌子": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zhuōzi"
+          ]
+        }
+      ]
+    },
+    "意思": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yìsi"
+          ]
+        }
+      ]
+    },
+    "告诉": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "gàosu",
+            "gàosù"
+          ]
+        }
+      ]
+    },
+    "衣服": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yīfu"
+          ]
+        }
+      ]
+    },
+    "音乐": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yīnyuè"
+          ]
+        }
+      ]
+    },
+    "长大": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zhǎngdà"
+          ]
+        }
+      ]
+    },
+    "重新": {
+      "pos": "adverb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "chóngxīn"
+          ]
+        }
+      ]
+    },
+    "觉得": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "juéde"
+          ]
+        }
+      ]
+    },
+    "还是": {
+      "pos": "adverb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "háishi",
+            "háishì"
+          ]
+        }
+      ]
+    },
+    "快乐": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "kuàilè"
+          ]
+        }
+      ]
+    },
+    "行#háng": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "háng"
+          ]
+        }
+      ]
+    },
+    "长#zhǎng": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zhǎng"
+          ]
+        }
+      ]
+    },
+    "还#huán": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "huán"
+          ]
+        }
+      ]
+    },
+    "重#zhòng": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zhòng"
+          ]
+        }
+      ]
+    },
+    "东西#thing": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "dōngxi"
+          ]
+        }
+      ]
+    },
+    "东西#east-west": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "dōngxī"
+          ]
+        }
+      ]
+    },
+    "地道#authentic": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "dìdao"
+          ]
+        }
+      ]
+    },
+    "地道#tunnel": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "dìdào"
+          ]
+        }
+      ]
+    },
+    "大意#careless": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "dàyi"
+          ]
+        }
+      ]
+    },
+    "你好": {
+      "pos": "phrase",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "nǐhǎo"
+          ]
+        }
+      ]
+    },
+    "水果": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "shuǐguǒ"
+          ]
+        }
+      ]
+    },
+    "展览馆": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zhǎnlǎnguǎn"
+          ]
+        }
+      ]
+    },
+    "老板": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "lǎobǎn"
+          ]
+        }
+      ]
+    },
+    "一起": {
+      "pos": "adverb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yīqǐ",
+            "yìqǐ"
+          ]
+        }
+      ]
+    },
+    "不对": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "bùduì",
+            "búduì"
+          ]
+        }
+      ]
+    },
+    "一样": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yīyàng",
+            "yíyàng"
+          ]
+        }
+      ]
+    },
+    "不是": {
+      "pos": "phrase",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "bùshì",
+            "búshì"
+          ]
+        }
+      ]
+    },
+    "一举两得": {
+      "pos": "chengyu",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yījǔliǎngdé",
+            "yìjǔliǎngdé"
+          ]
+        }
+      ]
+    },
+    "一点儿": {
+      "pos": "numeral",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yīdiǎnr",
+            "yìdiǎnr"
+          ]
+        }
+      ]
+    },
+    "哪儿": {
+      "pos": "pronoun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "nǎr"
+          ]
+        }
+      ]
+    },
+    "玩儿": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "wánr"
+          ]
+        }
+      ]
+    },
+    "一会儿": {
+      "pos": "numeral",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yīhuìr",
+            "yíhuìr"
+          ]
+        }
+      ]
+    },
+    "穿着#wearing": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "chuānzhe"
+          ]
+        }
+      ]
+    },
+    "来了": {
+      "pos": "phrase",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "láile"
+          ]
+        }
+      ]
+    },
+    "看过": {
+      "pos": "phrase",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "kànguo"
+          ]
+        }
+      ]
+    },
+    "走吧": {
+      "pos": "phrase",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zǒuba"
+          ]
+        }
+      ]
+    },
+    "我的": {
+      "pos": "pronoun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "wǒde"
+          ]
+        }
+      ]
+    },
+    "女儿": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "nǚ'ér"
+          ]
+        }
+      ]
+    },
+    "绿色": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "lǜsè"
+          ]
+        }
+      ]
+    },
+    "旅游": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "lǚyóu"
+          ]
+        }
+      ]
+    },
+    "去年": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "qùnián"
+          ]
+        }
+      ]
+    },
+    "鱼": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yú"
+          ]
+        }
+      ]
+    },
+    "重庆": {
+      "pos": "name",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "Chóngqìng"
+          ]
+        }
+      ]
+    },
+    "厦门": {
+      "pos": "name",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "Xiàmén"
+          ]
+        }
+      ]
+    },
+    "六安": {
+      "pos": "name",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "Lù'ān",
+            "Liù'ān"
+          ]
+        }
+      ]
+    },
+    "蚌埠": {
+      "pos": "name",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "Bèngbù"
+          ]
+        }
+      ]
+    },
+    "王府井": {
+      "pos": "name",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "Wángfǔjǐng"
+          ]
+        }
+      ]
+    },
+    "銀行": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "yínháng"
+          ]
+        }
+      ]
+    },
+    "學習": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "xuéxí"
+          ]
+        }
+      ]
+    },
+    "電腦": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "diànnǎo"
+          ]
+        }
+      ]
+    },
+    "我把书放在桌子上了。": {
+      "pos": "sentence",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "wǒ bǎ shū fàng zài zhuōzi shang le",
+            "wǒ bǎ shū fàng zài zhuōzi shàng le"
+          ]
+        }
+      ]
+    },
+    "我真的很幸福": {
+      "pos": "sentence",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "wǒ zhēnde hěn xìngfú"
+          ]
+        }
+      ]
+    },
+    "他是昨天来的。": {
+      "pos": "sentence",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "tā shì zuótiān lái de"
+          ]
+        }
+      ]
+    },
+    "我连一口水都没喝。": {
+      "pos": "sentence",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "wǒ lián yī kǒu shuǐ dōu méi hē",
+            "wǒ lián yì kǒu shuǐ dōu méi hē"
+          ]
+        }
+      ]
+    },
+    "我的自行车被偷了。": {
+      "pos": "sentence",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "wǒ de zìxíngchē bèi tōu le"
+          ]
+        }
+      ]
+    },
+    "国家": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "guójiā"
+          ]
+        }
+      ]
+    },
+    "学习": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "xuéxí"
+          ]
+        }
+      ]
+    },
+    "矛盾": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "máodùn"
+          ]
+        }
+      ]
+    },
+    "休": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "xiū"
+          ]
+        }
+      ]
+    },
+    "明": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "míng"
+          ]
+        }
+      ]
+    },
+    "好": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "hǎo"
+          ]
+        }
+      ]
+    },
+    "佛": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "fó"
+          ]
+        }
+      ]
+    },
+    "菩萨": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "púsà"
+          ]
+        }
+      ]
+    },
+    "刹那": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "chànà"
+          ]
+        }
+      ]
+    },
+    "咖啡": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "kāfēi"
+          ]
+        }
+      ]
+    },
+    "沙发": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "shāfā"
+          ]
+        }
+      ]
+    },
+    "巧克力": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "qiǎokèlì"
+          ]
+        }
+      ]
+    },
+    "胡同": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "hútòng",
+            "hútong"
+          ]
+        }
+      ]
+    },
+    "玻璃": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "bōli"
+          ]
+        }
+      ]
+    },
+    "狮子": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "shīzi"
+          ]
+        }
+      ]
+    },
+    "葡萄": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "pútao",
+            "pútáo"
+          ]
+        }
+      ]
+    },
+    "画蛇添足": {
+      "pos": "chengyu",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "huàshétiānzú"
+          ]
+        }
+      ]
+    },
+    "塞翁失马": {
+      "pos": "chengyu",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "sàiwēngshīmǎ"
+          ]
+        }
+      ]
+    },
+    "对牛弹琴": {
+      "pos": "chengyu",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "duìniútánqín"
+          ]
+        }
+      ]
+    },
+    "走": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zǒu"
+          ]
+        }
+      ]
+    },
+    "闻": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "wén"
+          ]
+        }
+      ]
+    },
+    "小姐": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "xiǎojiě"
+          ]
+        }
+      ]
+    },
+    "给力": {
+      "pos": "adjective",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "gěilì"
+          ]
+        }
+      ]
+    },
+    "书": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "shū"
+          ]
+        }
+      ]
+    },
+    "纸": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zhǐ"
+          ]
+        }
+      ]
+    },
+    "把": {
+      "pos": "preposition",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "bǎ"
+          ]
+        }
+      ]
+    },
+    "走进来": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "zǒujìnlái",
+            "zǒujìnlai",
+            "zǒujinlai"
+          ]
+        }
+      ]
+    },
+    "听不懂": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "tīngbudǒng",
+            "tīngbùdǒng"
+          ]
+        }
+      ]
+    },
+    "跑得快": {
+      "pos": "phrase",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "pǎodekuài"
+          ]
+        }
+      ]
+    },
+    "睡觉": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "shuìjiào"
+          ]
+        }
+      ]
+    },
+    "打算": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "dǎsuan",
+            "dǎsuàn"
+          ]
+        }
+      ]
+    },
+    "谢谢": {
+      "pos": "verb",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "xièxie"
+          ]
+        }
+      ]
+    },
+    "大丈夫": {
+      "pos": "noun",
+      "source": {
+        "drafted": "Claude, 2026-12-03, from standard Hanyu Pinyin as the Xiandai Hanyu Cidian writes it; CC-CEDICT and Wiktionary were out of reach of the cloud run, so no entry or revision"
+      },
+      "checked": "by hand only, Claude, 2026-12-03: CC-CEDICT was out of reach of the cloud run; npm run golden:cedict -- --write replaces this line once the copy is loaded",
+      "disputes": [],
+      "pinyin": [
+        {
+          "pinyin": [
+            "dàzhàngfu",
+            "dàzhàngfū"
+          ]
+        }
+      ]
+    }
+  }
+}

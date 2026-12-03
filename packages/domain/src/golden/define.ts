@@ -19,9 +19,11 @@ type Point = Readonly<{
 type NonEmpty<T> = readonly [T, ...T[]];
 
 // The cells a closed facet's value and its references are compared in: a
-// table's `column|row`, an object's fields, or the sorted values of one field
-// across a list (Case's governed cases).
-export type CellShape = Readonly<{ kind: 'table' } | { kind: 'fields' } | { kind: 'set'; of: string }>;
+// table's `column|row`, an object's fields, the sorted values of one field
+// across a list (Case's governed cases), or one field of a list read as a
+// reading (Chinese Pinyin): its lines in order, compared without spaces,
+// apostrophes, punctuation or capitals, so only the syllables and their tones count.
+export type CellShape = Readonly<{ kind: 'table' } | { kind: 'fields' } | { kind: 'set'; of: string } | { kind: 'reading'; of: string }>;
 
 export type GoldenFacet = Readonly<{
   // Every point needs an item in each band it has words in.

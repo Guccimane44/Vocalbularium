@@ -1,5 +1,5 @@
 {
-  "about": "The silver set: a tenth of the golden set's cards (63 of 624), one or more from every content module that has golden cards, and each kind of hard case (a Context that picks a sense, a sentence, a foreign key, an unrelated key, a Chinese grammar word, a messy capture such as slang, a typo or a broken selection). Each pick names a golden input by its set, key and Context, and the one module it runs on; the input's expectation comes from the golden file, so the two never drift apart. It is for quick comparisons, such as the reasoning experiment (npm run silver), not for a module's gate.",
+  "about": "The silver set: a tenth of the golden set's cards (79 of 807), one or more from every content module that has golden cards, and each kind of hard case (a Context that picks a sense, a sentence, a foreign key, an unrelated key, a Chinese grammar word, a messy capture such as slang, a typo or a broken selection). Each pick names a golden input by its set, key and Context, and the one module it runs on; the input's expectation comes from the golden file, so the two never drift apart. It is for quick comparisons, such as the reasoning experiment (npm run silver), not for a module's gate.",
   "picks": [
     {
       "set": "english",
@@ -8,7 +8,7 @@
       "module": "english"
     },
     {
-      "set": "parents",
+      "set": "chinese",
       "key": "行",
       "context": "他在这一行干了二十年，是真正的专家。",
       "module": "chinese"
@@ -19,12 +19,12 @@
       "module": "english"
     },
     {
-      "set": "parents",
+      "set": "chinese",
       "key": "幸福",
       "module": "chinese"
     },
     {
-      "set": "parents",
+      "set": "chinese",
       "key": "打算",
       "module": "chinese"
     },
@@ -34,12 +34,12 @@
       "module": "english"
     },
     {
-      "set": "parents",
+      "set": "chinese",
       "key": "我真的很幸福",
       "module": "chinese"
     },
     {
-      "set": "parents",
+      "set": "chinese",
       "key": "把",
       "module": "chinese"
     },
@@ -334,6 +334,94 @@
       "key": "mile",
       "context": "When converted in monetary terms 1 mile is approximately N$0.22 excluding taxes.",
       "module": "english"
+    },
+    {
+      "set": "chinese",
+      "key": "东西",
+      "context": "我去超市买点东西。",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "地道",
+      "context": "战争时期，村民们挖了很多地道。",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "长",
+      "context": "他长得很像他爸爸。",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "一点儿",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "我连一口水都没喝。",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "學習",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "重庆",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "手紙",
+      "context": "母に手紙を書きました。",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "tea",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "serendipity",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "yyds",
+      "context": "这家火锅真的yyds，必须再来！",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "在见",
+      "context": "好的，明天在见！",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "书馆",
+      "context": "我下午去图书馆借书。",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "“内卷”",
+      "context": "现在大家都在说“内卷”。",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "听不懂",
+      "module": "chinese"
+    },
+    {
+      "set": "chinese",
+      "key": "见面",
+      "module": "chinese"
     }
   ]
 }
