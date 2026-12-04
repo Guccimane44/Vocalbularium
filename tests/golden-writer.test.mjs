@@ -67,6 +67,46 @@ test('an English golden card is written by Haiku through Claude Code, with its r
   assert.equal(request.references[0].heading, 'English, Noun', 'and the Wiktionary entries');
 });
 
+/** Chinese references for 银行: CC-CEDICT's one reading and its English Wiktionary entry; with `listed` false, CC-CEDICT has no entry. */
+const yinhang = (listed = true) => ({
+  word: '银行',
+  request: { references: [{ entry: 1, source: 'en.wiktionary.org', language: 'Chinese', heading: 'Chinese, Noun', etymology: 'Borrowed from Japanese 銀行 (ginkō).' }],
+    cedict: listed ? [{ simplified: '银行', traditional: '銀行', reading: 'yín háng', glosses: ['bank'] }] : [] },
+  tables: [null], headings: ['Chinese, Noun'], sources: ['https://en.wiktionary.org/wiki/%E9%8A%80%E8%A1%8C'],
+  credits: { synonyms: [], antonyms: [], ...(listed ? { pinyin: ['https://cc-cedict.org/wiki/'] } : {}) },
+  status: { en: 'found', cedict: listed ? 'found' : 'none' }, chinese: { han: true, reading: listed }, readings: listed ? ['yín háng'] : []
+});
+
+/** Haiku's 银行 card, with the wrong tone on 行. */
+const bank = { core: { kind: 'word', language: '中文', key: '银行', meanings: ['经营存款、贷款等业务的金融机构'], entry: 1 },
+  facets: { pinyin: [{ text: '银行', pinyin: 'yínhàng' }], etymology: { origins: ['日语'], text: '借自日语「銀行」。' } } };
+
+test('a Chinese golden card is written through Claude Code from CC-CEDICT, its Pinyin filled by code and scored as filled', async t => {
+  const fake = await fakeClaude(bank);
+  const { provider } = goldenWriter({ GOLDEN_MODEL: 'claude-code/claude-haiku-5-5', CLAUDE_CODE_OAUTH_TOKEN: 'test-only' }, { command: fake.command, folder: fake.folder });
+  t.mock.method(globalThis, 'fetch', async (/** @type {unknown} */ url) => { throw new Error(`no request expected, got ${url}`); });
+  const item = moduleSet('chinese').items.find(each => each.id === 'yinhang');
+  assert.ok(item, 'the golden set has 银行');
+  const write = async (/** @type {boolean} */ listed) => runCard({ provider, input: { id: item.id, key: item.key, split: item.split }, type: 'chinese', language: 'en', sample: 1, sessionId: 'session',
+    references: { forSelection: async (/** @type {string} */ key, /** @type {string} */ module) => (key === '银行' && module === 'chinese' ? yinhang(listed) : null) }, fallback: null });
+
+  const result = await write(true);
+  assert.equal(result.error, undefined, result.error);
+  assert.deepEqual([result.references.reasons, result.references.filled, result.references.lookups], [[], ['pinyin'], { en: 'found', cedict: 'found' }]);
+  assert.deepEqual(result.json.facets.pinyin, [{ text: '银行', pinyin: 'yínháng' }], "the run file keeps the card as filled, CC-CEDICT's reading in place of Haiku's");
+  const request = JSON.parse((await fake.seen()).stdin);
+  assert.equal(request.cedict[0].reading, 'yín háng', "CC-CEDICT's entries go to the model");
+  const [score] = moduleSet('chinese').score({ results: [result] }).scores.filter(each => each.facet === 'pinyin');
+  assert.deepEqual([score.word, score.verdict], ['银行', 'pass'], 'golden:score rates the filled Pinyin against the reference');
+
+  const unlisted = await write(false);
+  assert.deepEqual([unlisted.references.reasons, unlisted.references.model, unlisted.references.filled], [['no-reading'], 'claude-haiku-5-5', []],
+    'a word CC-CEDICT does not list would route, and is written by the same model, its Pinyin left as written');
+  const [kept] = moduleSet('chinese').score({ results: [unlisted] }).scores.filter(each => each.facet === 'pinyin');
+  assert.equal(kept.verdict, 'fail', "Haiku's own yínhàng is scored as written");
+  assert.deepEqual(routeCount({ results: [result, unlisted] }), { cards: 1, of: 2, keys: 1, reasons: { 'no-reading': 1 } });
+});
+
 test('a run counts the cards and keys that would route, by reason', () => {
   const result = (/** @type {string} */ id, /** @type {number} */ sample, /** @type {string[]} */ reasons) => ({ id, sample, references: { reasons } });
   const run = { results: [result('mouse', 1, ['no-synonym-list']), result('mouse', 2, ['no-synonym-list']), result('put-up-with', 1, ['no-forms', 'no-synonym-list']), result('hope', 1, []), { id: 'gone', sample: 1, error: 'timeout' }] };
@@ -74,12 +114,14 @@ test('a run counts the cards and keys that would route, by reason', () => {
   assert.deepEqual(routedIds(run), ['mouse', 'put-up-with']);
 });
 
-test('the bench takes --module english, and refuses what it cannot run before writing anything', () => {
+test('the bench takes --module english and chinese, and refuses what it cannot run before writing anything', () => {
   const bench = (/** @type {string[]} */ args, /** @type {Record<string, string>} */ env = {}) =>
     spawnSync(process.execPath, ['scripts/references-bench.mjs', ...args], { encoding: 'utf8', env: { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '', ...env } });
   const claude = { GOLDEN_MODEL: 'claude-code/claude-haiku-5-5', CLAUDE_CODE_OAUTH_TOKEN: 'test-only' };
   assert.match(bench(['a', '--module', 'computer-science'], claude).stderr, /--module is one with references: german or english or chinese/);
   assert.match(bench(['b', '--module', 'english', '--routed', 'x.json'], claude).stderr, /run A already writes the routed cards/);
   assert.match(bench(['a', '--module', 'english']).stderr, /GOLDEN_MODEL=claude-code/);
-  assert.ok(moduleSet('english').items.length > 0, 'English has a golden set for the bench to read');
+  assert.match(bench(['b', '--module', 'chinese', '--routed', 'x.json'], claude).stderr, /run A already writes the routed cards/);
+  assert.match(bench(['a', '--module', 'chinese']).stderr, /GOLDEN_MODEL=claude-code/);
+  for (const module of ['english', 'chinese']) assert.ok(moduleSet(module).items.length > 0, `${module} has a golden set for the bench to read`);
 });
