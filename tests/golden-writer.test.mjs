@@ -44,6 +44,7 @@ test('GOLDEN_MODEL=claude-code/… writes through Claude Code under its own name
   const claude = goldenWriter({ GOLDEN_MODEL: 'claude-code/claude-haiku-5-5', CLAUDE_CODE_OAUTH_TOKEN: 'test-only' });
   assert.deepEqual([claude.viaClaude, claude.service, claude.model, claude.provider.model], [true, 'Claude Code', 'claude-code/claude-haiku-5-5', 'claude-haiku-5-5'],
     'the run records claude-code/, so it stays apart from the same model on Go');
+  assert.throws(() => goldenWriter({ GOLDEN_MODEL: 'claude-code/claude-haiku-5-5' }), /CLAUDE_CODE_OAUTH_TOKEN/, 'without the token the run stops before its first card');
   assert.throws(() => goldenWriter({}), /GOLDEN_MODEL=claude-code\/claude-haiku-5-5/, 'without a Go key the error names the way through Claude Code');
   const go = goldenWriter({ OPENCODE_API_KEY: 'test-only', GOLDEN_MODEL: 'gemini-4-argon' });
   assert.deepEqual([go.viaClaude, go.service, go.model], [false, 'OpenCode Go', 'gemini-4-argon']);

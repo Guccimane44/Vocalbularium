@@ -183,6 +183,8 @@ async function main() {
   const name = judgeModel(process.env);
   const viaClaude = name?.startsWith(CLAUDE_CODE);
   if (!viaClaude && !process.env.OPENCODE_API_KEY) throw new Error('Configure OPENCODE_API_KEY in the ignored .env file first.');
+  // Without the token every card would come back an error; stop before the first.
+  if (viaClaude && !process.env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error(`Put CLAUDE_CODE_OAUTH_TOKEN from \`claude setup-token\` in the ignored .env file first: JUDGE_MODEL=${name} judges through Claude Code.`);
   const parallel = Number(parallelGiven ?? (viaClaude ? 4 : 1));
   // Judging a card with many facets reasons longer than generating it.
   const provider = viaClaude && name ? new ClaudeCodeProvider({ model: name.slice(CLAUDE_CODE.length), timeout: 300000 }) : new OpenCodeProvider({ timeout: 180000, model: name });

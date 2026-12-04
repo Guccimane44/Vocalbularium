@@ -37,7 +37,8 @@ const fallback = withReferences && !viaClaude && fallbackModel !== provider.mode
 // The fallback's calls count too: a routed card costs what Argon spent on it.
 const meters = [meter(provider), ...(fallback ? [meter(fallback)] : [])];
 const spent = () => meters.reduce((sum, each) => sum + each.spent(), 0);
-const evidence = { date: new Date().toISOString(), provider: service, model, ...(references ? { references: true, fallback: fallback?.model ?? null } : {}), language, samples, results: [] };
+// A run of one module names it, so the step 5 report reads a gate's run by that module's rubric.
+const evidence = { date: new Date().toISOString(), provider: service, model, ...(only ? { module: only } : {}), ...(references ? { references: true, fallback: fallback?.model ?? null } : {}), language, samples, results: [] };
 for (const { types, inputs } of sets) for (const input of inputs) for (let sample = 1; sample <= samples; sample++) {
   const sessionId = randomUUID();
   for (const type of types) {

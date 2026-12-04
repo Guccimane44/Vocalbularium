@@ -57,6 +57,8 @@ export class ClaudeCodeProvider extends OpenCodeProvider {
  * fallback, so a card that would route is written by the same model and its route is
  * only recorded. Any other GOLDEN_MODEL, or none, writes through OpenCode as before.
  * The model's name keeps claude-code/ so a run on the plan stays apart from Go's.
+ * Without the service's key or token it stops before any card, so a run never
+ * makes lookups for cards that cannot be written (step 8).
  * @param {Record<string, string | undefined>} env
  * @param {{ command?: string, folder?: string }} [options] a fake `claude` for the tests
  * @returns {{ provider: OpenCodeProvider, model: string, service: string, viaClaude: boolean }}
@@ -64,6 +66,7 @@ export class ClaudeCodeProvider extends OpenCodeProvider {
 export function goldenWriter(env, options = {}) {
   const name = env.GOLDEN_MODEL || undefined;
   if (name?.startsWith(CLAUDE_CODE)) {
+    if (!env.CLAUDE_CODE_OAUTH_TOKEN) throw new Error(`Put CLAUDE_CODE_OAUTH_TOKEN from \`claude setup-token\` in the ignored .env file first: GOLDEN_MODEL=${name} writes through Claude Code.`);
     // A card is shorter than a judgement, but Haiku through `claude -p` starts slower than over HTTP.
     const provider = new ClaudeCodeProvider({ model: name.slice(CLAUDE_CODE.length), token: env.CLAUDE_CODE_OAUTH_TOKEN, timeout: 180000, ...options });
     return { provider, model: name, service: 'Claude Code', viaClaude: true };
